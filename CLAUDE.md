@@ -1,30 +1,27 @@
-# Gerador de Vídeos — instruções para o Claude Code
+# Instruções para Claude Code — Gerador de Vídeos público
 
-Responda sempre em português. Este repositório é um **pacote de skills** (em `.claude/skills/`) com um motor de vídeo (`motor/`):
+Este é o repositório **genérico e público**, não o projeto pessoal de marca Explica Aí, Zé!. Nunca importe assets, nomes, vídeos ou dados do Zé, clientes ou empresa.
 
-| Skill | Para quê |
-|---|---|
-| `pesquisa-viral` | vídeos mais vistos do YouTube por tema ou canal → ideias originais |
-| `engenharia-reversa` | dissecar vídeos de alto desempenho → `CREATIVE_INTELLIGENCE_BRIEF`; A/B de ganchos; predição opcional |
-| `roteirista` | roteiro + storyboard + título, capa e legenda do post |
-| `gerador-de-video` | grava o vídeo (Reels animado ou tutorial), capa e controle de qualidade |
+## Primeiro uso
+Quando iniciar uma sessão pela primeira vez ou `episodes/teste-mini-video/output/Teste Mini Video - Lumi.mp4` não existir:
+1. Confira Python/FFmpeg/navegador via `python -m engine verificar-ambiente` (não altere o computador sem permissão).
+2. **Ofereça**, sem executar automaticamente: "Quer gerar o mini vídeo de apresentação do Lumi (cerca de 10 s) para validar o motor?"
+3. Se a pessoa aceitar, execute `python -m engine poc` e `python -m engine episodio episodes/teste-mini-video`, leia o QA e mostre os arquivos.
+4. Se a pessoa preferir pular, vá direto à tarefa dela.
+A narração Edge TTS exige internet no primeiro teste; não afirme que funciona offline sem cache.
 
-## Pedido típico: "faz um vídeo sobre <tema>"
-1. Se o usuário quiser saber o que funciona, `pesquisa-viral` (pergunte antes: gasta cota da chave dele) e, para estudar
-   referências a fundo, `engenharia-reversa` (brief com técnicas transferíveis, o que não copiar e 3 ganchos originais).
-2. `roteirista`: roteiro e storyboard. **Mostre e espere aprovação.**
-3. `gerador-de-video`: copie `videos/exemplo-bolinha-vermelha` para `videos/<nome>`, escreva o roteiro, adapte as cenas,
-   confira por fotos, grave, gere a capa e verifique os textos.
-4. Entregue os caminhos dos arquivos e diga o que a pessoa precisa **ouvir** para aprovar. Nunca publique nada.
-5. Opcional, depois do QA: QA editorial, comparação de ganchos e avaliação preditiva (Higgsfield) — esta só com aprovação
-   de custo e autorização do dono do material. Tutoriais não precisam disso.
+## Skills
+- `pesquisa-viral`: descobrir temas usando dados verificáveis.
+- `engenharia-reversa`: mapear padrões criativos sem copiar os autores.
+- `roteirista`: roteiro e storyboard YAML (sem código de render).
+- `gerador-de-video`: renderizar via `python -m engine episodio <pasta>`, capa e QA.
+- Agente `diretor-audiovisual`: coordenar as etapas para pedidos completos.
 
-## Regras
-- O motor (`motor/`) é comum a todos os vídeos. Mudança nele: teste no exemplo (`--fotos` e vídeo inteiro com QA aprovado) e
-  descreva o que mudou e como validar.
-- Não altere `videos/exemplo-bolinha-vermelha` para fazer um vídeo novo: copie.
-- Nunca coloque chave, senha ou dado de cliente em arquivo do repositório nem no texto falado.
-- Este repositório é **público**: nada de relatório de material privado, autorização, vídeo de cliente ou de terceiros.
-- `creative-intelligence/` é uma biblioteca versionada (tag `ci-vX.Y.Z`) usada também por outros projetos: mudou a interface,
-  rode `py -m pytest creative-intelligence/tests`, atualize a versão e crie tag nova (nunca reescreva uma tag publicada).
-- Primeiro uso numa máquina: confira `py --version`, `ffmpeg -version` e `py -m pip install -r requirements.txt` (ver README).
+Em versões compatíveis do Claude Code, as skills podem ser chamadas com `/pesquisa-viral`, `/engenharia-reversa`, `/roteirista` e `/gerador-de-video` ou escolhidas automaticamente pela descrição. Não invente disponibilidade de MCP/vidIQ.
+
+## Fluxo
+Briefing → pesquisa factual → engenharia reversa (quando relevante) → roteiro aprovado → storyboard → renderização → QA → revisão humana.
+Não envie dados privados para APIs; nenhuma chamada paga sem autorização.
+Não altere `motor/gravar.py` quando o pedido tratar de vídeo animado. Não reintroduza o motor legado `motor/animar.py`.
+Arquivos finais vão para `output/`; MP4s não são versionados. Relatórios e contratos são versionáveis após sanitização.
+Reveja licença do Edge TTS para uso comercial; mantenha voz atrás da interface.
