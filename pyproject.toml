@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gerador-de-videos-deterministico"
+version = "0.4.0"
+description = "Motor genérico para animação 2D, narração e QA de vídeos verticais"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+authors = [{ name = "Gabriel Campos" }]
+# limites compatíveis; as versões exatas testadas estão em requirements.lock
+dependencies = [
+  "playwright>=1.49,<2",
+  "edge-tts>=7.0,<8",
+  "numpy>=2.0,<3",
+  "pyyaml>=6.0,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10"]
+
+[project.scripts]
+ze = "engine.cli:main"
+
+[tool.setuptools]
+packages = ["engine", "engine.shared", "engine.audio", "engine.animation", "engine.renderer", "engine.assets", "engine.qa"]
+
+[tool.setuptools.package-data]
+"engine.renderer" = ["runtime.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "navegador: precisa do navegador (Edge ou Chromium do Playwright)",
+  "lento: grava vídeo (cerca de 1 minuto)",
+]
