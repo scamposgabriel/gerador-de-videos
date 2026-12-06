@@ -1,3 +1,8 @@
 episodio: TESTE-MINI-VIDEO
-afirmacoes: []
-limitacoes: ["demonstração do produto; sem afirmações científicas externas"]
+afirmacoes:
+  - id: A01
+    texto: "O projeto oferece skills de pesquisa, roteiro, renderização e controle de qualidade técnico."
+    status: verificado
+    fontes:
+      - {titulo: "README do próprio Gerador de Vídeos", url: "https://github.com/scamposgabriel/gerador-de-videos"}
+limitacoes: ["Demonstração de funcionalidades, sem afirmações sobre o desempenho de vídeos."]
