@@ -1,0 +1,17 @@
+nome: "Lumi — Gerador de Vídeos"
+retrato: lumi-retrato.svg
+poses_pasta: poses
+prefixo_pose: "lumi-"
+extensao_pose: "svg"
+poses: [apresentando, apontando, pensando, rindo]
+tamanho_pose: [941, 1672]
+maos: {apresentando_direita: [765, 875]}
+cores:
+  fundo: "#FFC857"
+  tinta: "#173C55"
+  destaque: "#F27059"
+  alerta: "#F27059"
+  azul: "#4285C7"
+  verde: "#19B5A4"
+fundo_claro: "#FFE2A3"
+fundo_escuro: "#F5B94B"
