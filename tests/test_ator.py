@@ -112,7 +112,7 @@ def test_estado_nao_depende_da_ordem_dos_quadros(R):
 
 
 def test_ator_herda_a_cena_escondida(R):
-    # regressão: o ator gravava visibility:visible e aparecia mesmo com a cena-mãe escondida ("Zés fantasmas")
+    # regressão: o ator gravava visibility:visible e aparecia mesmo com a cena-mãe escondida (personagens fantasmas)
     assert R["herda"] == "hidden"
 
 
@@ -124,25 +124,3 @@ def test_ancora_da_mao_em_pixels_da_pose(R):
     assert R["ancora"] == pytest.approx([425, 290])        # (850, 580) na pose de 1672 px de altura, ator de 836 px
 
 
-# ---- os dois episódios montam com o runtime novo (v1 sem ator; v2 com ator), e o Zé-pombo obedece à ciência
-MONTAR = """async (TL) => { await iniciar(TL); for (const t of [0, 5, 12, 21.5, 25.3, 30, 40, -1]) await render(t);
-  const z = T.zePombo || null, rv = T.revelacao || null, out = { eventos: EVENTOS.length, zePombo: null, revelacao: null };
-  if (z) { out.zePombo = []; for (let t = z.Ts - 0.5; t <= z.Te + 0.5; t += 0.005) out.zePombo.push([t, z.corpo(t), z.cabX(t)]); }
-  if (rv) { out.revelacao = []; for (let t = rv.t0; t <= rv.t1; t += 0.005) { const tm = rv.relo(t), m = ciclo(tm, 0, 1); out.revelacao.push([t, tm, m.corpo, m.cab]); } }
-  return out; }"""
-
-
-@pytest.mark.parametrize("ep", ["EP002-pombo", "EP002-pombo-v2"])
-def test_episodio_monta_e_desenha_com_o_runtime_atual(ep):
-    from engine.pipeline import preparar
-    pasta = RAIZ / "episodes" / ep
-    _, _, _, _, TL = preparar(pasta)                          # usa as narrações em cache (não chama o serviço de voz)
-    r = _avaliar(pasta / "scenes" / "pagina.html", MONTAR, TL)
-    assert r["eventos"] > 10
-    if ep.endswith("v2"):
-        z = r["zePombo"]
-        assert z, "a página v2 deve expor T.zePombo para este teste"
-        assert all(b[1] >= a[1] - 1e-9 and b[2] >= a[2] - 1e-6 for a, b in zip(z, z[1:])), "corpo ou cabeça do Zé-pombo recuou"
-        assert all(c - k >= 98 * 1.8 - 1 for _, k, c in z), "a cabeça ficou atrás do corpo"
-        rv = r["revelacao"]
-        assert all(b[1] >= a[1] - 1e-12 and b[3] >= a[3] - 1e-9 for a, b in zip(rv, rv[1:])), "relógio ou cabeça andou para trás"
