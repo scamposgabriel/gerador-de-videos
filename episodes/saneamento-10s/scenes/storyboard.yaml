@@ -1,0 +1,17 @@
+episodio: SAN-010
+plataforma: reels
+pagina: pagina.html
+tempos: {intro_s: 0.1, folga_s: 0.12, fim_s: 1.0}
+audio: {musica: false, efeitos: true, silencio_final_intencional: true}
+cenas:
+  - cena: torneira
+    visual: ["torneira e gotinha animada", "Lia apresenta o tema"]
+    gatilhos: [{palavra: "tratamento", acao: "gotinha brilha"}]
+  - cena: esgoto
+    visual: ["dois cartões com tubos e estação de tratamento", "Lia aponta para a coleta e tratamento"]
+    gatilhos: [{palavra: "coletado", acao: "destaca tubulação"}]
+  - cena: saude
+    visual: ["Lia, Gotinha e coração grande", "carimbo SANEAMENTO É SAÚDE!"]
+    gatilhos: [{palavra: "saúde", acao: "carimbo"}]
+capa: {titulo: "SANEAMENTO É SAÚDE!"}
+entrega: {video: "Saneamento em 10 segundos.mp4", capa: "Saneamento - CAPA.png"}

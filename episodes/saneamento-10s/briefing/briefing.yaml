@@ -1,0 +1,12 @@
+id: SAN-010
+titulo: "Saneamento em 10 segundos"
+tema: "tratamento da água e coleta/tratamento do esgoto"
+nicho: "educação ambiental"
+publico: "pessoas interessadas em ciência e serviços essenciais"
+objetivo: "demonstrar personagem novo e animação original 2D em vídeo educativo curto"
+idioma: pt-BR
+plataformas: [reels]
+duracao_alvo_s: [9, 15]
+marca: lia
+musica_de_fundo: false
+restricoes: ["evitar a impressão de que toda água e todo esgoto já são tratados", "não reproduzir a imagem de referência em 3D", "sem música"]

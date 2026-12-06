@@ -1,0 +1,14 @@
+episodio: SAN-010
+afirmacoes:
+  - id: A01
+    texto: "Abastecimento com água potável e esgotamento sanitário são componentes dos serviços de saneamento básico."
+    status: verificado
+    fontes:
+      - {titulo: "Lei federal 11.445/2007, art. 3º, redação atual", url: "https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2007/lei/l11445.htm"}
+  - id: A02
+    texto: "O acesso a abastecimento e esgotamento sanitário seguros protege a saúde."
+    status: verificado
+    fontes:
+      - {titulo: "OMS — Sanitation", url: "https://www.who.int/news-room/fact-sheets/detail/sanitation"}
+limitacoes:
+  - "O vídeo explica como serviços devem funcionar, sem afirmar cobertura universal no Brasil."

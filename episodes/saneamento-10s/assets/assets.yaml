@@ -1,0 +1,6 @@
+itens:
+  - {caminho: brand/lia/poses/lia-apresentando.svg, tipo: personagem, origem: "ilustração SVG original", licenca: MIT}
+  - {caminho: brand/lia/poses/lia-apontando.svg, tipo: personagem, origem: "ilustração SVG original", licenca: MIT}
+  - {caminho: brand/lia/poses/lia-rindo.svg, tipo: personagem, origem: "ilustração SVG original", licenca: MIT}
+  - {caminho: brand/lia/lia-retrato.svg, tipo: marca, origem: "ilustração SVG original", licenca: MIT}
+  - {caminho: episodes/saneamento-10s/scenes/pagina.html, tipo: cenas, origem: "ilustração HTML/SVG/JS original", licenca: MIT}
