@@ -25,6 +25,8 @@ jobs:
           python -m pytest -q tests -m "not lento and not navegador"
       - name: Testes de ator (navegador)
         run: python -m pytest -q tests/test_ator.py
+      - name: Renderização dos exemplos no navegador (sem TTS)
+        run: python -m pytest -q tests/test_examples_browser.py
       - name: Creative Intelligence
         run: python -m pytest -q creative-intelligence/tests
       - name: POC de 4 segundos (determinismo e sincronia)
