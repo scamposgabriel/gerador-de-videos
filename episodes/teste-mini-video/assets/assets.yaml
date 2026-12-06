@@ -1,0 +1,6 @@
+itens:
+  - {caminho: brand/lumi/poses/lumi-apresentando.svg, tipo: personagem, origem: "ilustração SVG original do projeto", licenca: MIT}
+  - {caminho: brand/lumi/poses/lumi-apontando.svg, tipo: personagem, origem: "ilustração SVG original do projeto", licenca: MIT}
+  - {caminho: brand/lumi/poses/lumi-rindo.svg, tipo: personagem, origem: "ilustração SVG original do projeto", licenca: MIT}
+  - {caminho: brand/lumi/lumi-retrato.svg, tipo: marca, origem: "ilustração SVG original do projeto", licenca: MIT}
+  - {caminho: episodes/teste-mini-video/scenes/pagina.html, tipo: cenas, origem: "ilustração HTML/SVG/JS original", licenca: MIT}

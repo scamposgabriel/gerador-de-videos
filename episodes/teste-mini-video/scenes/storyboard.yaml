@@ -1,0 +1,17 @@
+episodio: TESTE-MINI-VIDEO
+plataforma: reels
+pagina: pagina.html
+tempos: {intro_s: 0.15, folga_s: 0.12, fim_s: 0.9}
+audio: {musica: false, efeitos: true, silencio_final_intencional: true}
+cenas:
+  - cena: apresentacao
+    visual: ["Lumi entra em cena, sorri e apresenta a ferramenta", "título forte e personagem grande"]
+    gatilhos: [{palavra: "Lumi", acao: "enfatiza o personagem"}]
+  - cena: processo
+    visual: ["três cartões grandes: pesquisa, roteiro e animação", "Lumi aponta para os cartões"]
+    gatilhos: [{palavra: "animamos", acao: "último cartão brilha"}]
+  - cena: entrega
+    visual: ["cartão final com narração, capa e QA", "Lumi comemora"]
+    gatilhos: [{palavra: "qualidade", acao: "carimbo QA OK"}]
+capa: {titulo: "CRIAR VÍDEOS COM IA?"}
+entrega: {video: "Teste Mini Video - Lumi.mp4", capa: "Teste Mini Video - CAPA.png"}

@@ -1,0 +1,19 @@
+episodio: TESTE-MINI-VIDEO
+titulo: "Conheça o Lumi — sua skill de vídeos"
+voz: {provedor: edge, nome: pt-BR-AntonioNeural, ritmo: "+0%", respiro_ms: 140}
+cenas:
+  - id: "01"
+    cena: apresentacao
+    objetivo: "apresentar o mascote em movimento e a proposta em uma frase"
+    narracao: "Oi! Eu sou o Lumi, seu apresentador de vídeos!"
+    texto_tela: ["OLÁ, EU SOU O LUMI!"]
+  - id: "02"
+    cena: processo
+    objetivo: "mostrar pesquisa, roteiro e animação"
+    narracao: "Pesquisamos, escrevemos e animamos suas ideias!"
+    texto_tela: ["PESQUISA", "ROTEIRO", "ANIMAÇÃO"]
+  - id: "03"
+    cena: entrega
+    objetivo: "mostrar narração, capa e controle de qualidade"
+    narracao: "Com narração, capa e qualidade conferida!"
+    texto_tela: ["NARRAÇÃO", "CAPA", "QA"]

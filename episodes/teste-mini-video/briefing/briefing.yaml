@@ -1,0 +1,12 @@
+id: TESTE-MINI-VIDEO
+titulo: "Conheça o Lumi — sua skill de vídeos"
+tema: "demonstração do gerador audiovisual genérico"
+nicho: "tecnologia e vídeo educativo"
+publico: "pessoas que querem usar o gerador de vídeos"
+objetivo: "demonstrar em cerca de 10 segundos narração, legendas, animação, capa e QA"
+idioma: pt-BR
+plataformas: [reels]
+duracao_alvo_s: [9, 13]
+marca: lumi
+musica_de_fundo: false
+restricoes: ["personagem original; não utilizar Zé ou mídias privadas", "sem música, só narração e efeitos"]
