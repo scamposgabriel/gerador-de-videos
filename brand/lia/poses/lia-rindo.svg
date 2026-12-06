@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="941" height="1672" viewBox="0 0 941 1672">
+<title>Lia — pose rindo</title>
+<g stroke="#283B5D" stroke-linejoin="round" stroke-linecap="round" stroke-width="19">
+<ellipse cx="465" cy="1560" rx="250" ry="28" fill="#283B5D" opacity=".12" stroke="none"/>
+<path d="M368 1220 L335 1480 M560 1220 L590 1480" fill="none" stroke-width="56"/>
+<path d="M265 1490 Q340 1437 400 1510 L405 1560 L254 1560 Z" fill="#F27059"/>
+<path d="M522 1510 Q593 1435 675 1490 L690 1560 L520 1560 Z" fill="#F27059"/>
+<path d="M365 930 Q250 1030 204 920" fill="none" stroke-width="48" stroke="#EFAF85"/>
+<path d="M572 930 Q692 1015 740 905" fill="none" stroke-width="48" stroke="#EFAF85"/>
+<circle cx="200" cy="917" r="34" fill="#EFAF85"/>
+<circle cx="740" cy="905" r="34" fill="#EFAF85"/>
+<path d="M337 905 L604 905 L684 1290 Q468 1390 260 1290 Z" fill="#FFC857"/>
+<path d="M320 1008 L616 1008 L632 1080 L305 1080 Z" fill="#F27059"/>
+<path d="M294 1150 L649 1150 L660 1215 L280 1215 Z" fill="#19B5A4"/>
+<path d="M268 1295 Q464 1380 681 1295" fill="none" stroke="#4285C7" stroke-width="28"/>
+<path d="M294 560 Q293 290 467 281 Q658 280 653 610 L657 801 Q587 866 530 804 L363 807 Q276 833 294 560" fill="#5B3343"/>
+<ellipse cx="470" cy="583" rx="173" ry="222" fill="#F5C198"/>
+<path d="M302 505 Q324 312 460 323 Q604 320 641 511 Q573 462 553 416 Q479 488 302 505" fill="#5B3343"/>
+<path d="M396 571 Q421 549 437 574 M504 574 Q530 549 547 574" fill="none" stroke-width="13"/>
+<circle cx="420" cy="590" r="9" stroke="none" fill="#283B5D"/>
+<circle cx="525" cy="590" r="9" stroke="none" fill="#283B5D"/>
+<path d="M426 685 Q473 748 528 683" stroke-width="14" fill="none"/>
+<ellipse cx="370" cy="653" rx="31" ry="15" stroke="none" fill="#EF9B89"/>
+<ellipse cx="572" cy="653" rx="31" ry="15" stroke="none" fill="#EF9B89"/>
+<path d="M312 440 Q467 345 627 435" stroke="#FFC857" stroke-width="29" fill="none"/>
+<circle cx="470" cy="354" r="31" fill="#FFC857"/>
+</g></svg>

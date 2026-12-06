@@ -1,0 +1,19 @@
+episodio: SAN-010
+titulo: "Saneamento em 10 segundos"
+voz: {provedor: edge, nome: pt-BR-FranciscaNeural, ritmo: "+0%", respiro_ms: 120}
+cenas:
+  - id: "01"
+    cena: torneira
+    objetivo: "mostrar Lia e Gotinha explicando o ciclo da água tratada"
+    narracao: "De onde vem a água da torneira? Ela passa por tratamento!"
+    texto_tela: ["ÁGUA TRATADA"]
+  - id: "02"
+    cena: esgoto
+    objetivo: "diferenciar abastecimento e esgotamento"
+    narracao: "O esgoto também precisa ser coletado e tratado."
+    texto_tela: ["COLETAR", "TRATAR"]
+  - id: "03"
+    cena: saude
+    objetivo: "concluir com benefício do saneamento"
+    narracao: "Saneamento protege a nossa saúde!"
+    texto_tela: ["SANEAMENTO É SAÚDE!"]

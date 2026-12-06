@@ -1,0 +1,40 @@
+# Formatos de saída. "testado" diz se a plataforma já foi renderizada e conferida neste motor.
+# Zonas seguras: áreas que a interface do app costuma cobrir (referência editorial usada pelo QA de textos; confira no app).
+plataformas:
+  reels:
+    descricao: Instagram Reels (vertical)
+    largura: 1080
+    altura: 1920
+    fps: 30
+    densidade: 2              # desenha em 2160 x 3840 e reduz (texto e bordas firmes)
+    testado: true
+    zonas_seguras:
+      titulo_y: [150, 440]
+      legenda_y: 1330
+      legenda_largura_max: 860
+      inferior_max: 1600      # abaixo disso: descrição e nome do perfil
+      botoes_direita: {x: 960, y: [1100, 1750]}
+  shorts:
+    descricao: YouTube Shorts (vertical)
+    largura: 1080
+    altura: 1920
+    fps: 30
+    densidade: 2
+    testado: false
+    zonas_seguras: {titulo_y: [150, 440], legenda_y: 1330, legenda_largura_max: 860, inferior_max: 1550, botoes_direita: {x: 940, y: [1000, 1750]}}
+  tiktok:
+    descricao: TikTok (vertical)
+    largura: 1080
+    altura: 1920
+    fps: 30
+    densidade: 2
+    testado: false
+    zonas_seguras: {titulo_y: [180, 440], legenda_y: 1300, legenda_largura_max: 840, inferior_max: 1500, botoes_direita: {x: 930, y: [950, 1700]}}
+  youtube_longo:
+    descricao: YouTube formato longo (horizontal)
+    largura: 1920
+    altura: 1080
+    fps: 30
+    densidade: 1.5
+    testado: false
+    zonas_seguras: {legenda_y: 880, legenda_largura_max: 1500}

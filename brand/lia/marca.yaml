@@ -1,0 +1,16 @@
+nome: "Lia e Gotinha"
+retrato: lia-retrato.svg
+poses_pasta: poses
+prefixo_pose: "lia-"
+extensao_pose: "svg"
+poses: [apresentando, apontando, rindo]
+tamanho_pose: [941, 1672]
+cores:
+  fundo: "#B8EDEA"
+  tinta: "#283B5D"
+  destaque: "#F27059"
+  alerta: "#F27059"
+  azul: "#4285C7"
+  verde: "#19B5A4"
+fundo_claro: "#E0FAF6"
+fundo_escuro: "#80D4D7"

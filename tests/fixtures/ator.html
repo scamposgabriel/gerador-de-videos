@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>teste do ator</title>
+<!-- Palco mínimo para testar o ATOR do runtime sem episódio: dados de marca e uma "cena" com duas palavras. -->
+<script src="../../engine/renderer/runtime.js"></script>
+</head>
+<body>
+<div id="pai" style="position:absolute; inset:0"></div>
+<script>
+"use strict";
+DADOS = { marca: { poses_url: "../../brand/lumi/poses", prefixo_pose: "lumi-", extensao_pose: "svg", maos: { apresentando_direita: [850, 580] } } };
+C = { fala: { ini: 1.0, dur: 2.0, palavras: [{ w: "um", t: 0.2, d: 0.2 }, { w: "dois", t: 0.9, d: 0.3 }] } };
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Padrões de produção (cada episódio pode sobrescrever em scenes/storyboard.yaml → producao).
+navegador: auto               # auto: Edge no Windows (se houver), senão Chromium do Playwright | msedge | chromium
+navegador_args: [--disable-gpu, --disable-gpu-compositing, --disable-gpu-rasterization]   # sem GPU = quadro idêntico byte a byte (POC)
+densidade: 2
+crf: 16                       # H.264: menor = mais qualidade
+preset: slow
+jpeg_qualidade: 95            # qualidade da foto de cada quadro antes de codificar
+faixas_paralelas: 4           # navegadores gravando ao mesmo tempo (o resultado é o mesmo; só muda a velocidade)
+audio:
+  lufs_alvo: -14              # volume integrado (padrão comum de Reels/Shorts)
+  pico_max_dbfs: -1.5
+  compressor_voz: true
+qa:
+  congelado_s: 1.0            # imagem parada acima disso = problema (exceto pausa intencional declarada)
+  silencio_s: 1.2
+  silencio_db: -40
+  repetidos_pct_max: 25
+  lufs_alvo: -14
+  lufs_tolerancia: 1.5
+  pico_max_dbfs: -0.5
+  dif_duracao_max_s: 0.1

@@ -1,0 +1,56 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Saneamento em 10 segundos</title>
+<script src="../../../engine/renderer/runtime.js"></script></head><body><script>"use strict";
+function title(r,txt,y=305) { return h("div","left:38px; top:"+y+"px; width:1004px; font-size:96px; text-align:center; font-weight:900; line-height:.97",txt,r); }
+function gotinha(p,x,y,k=1) {
+ const s=svg("svg",{width:330*k,height:435*k,viewBox:"0 0 330 435"},p);
+ s.style.cssText="position:absolute; left:"+x+"px; top:"+y+"px; overflow:visible";
+ const g=svg("g",{},s);
+ svg("path",{d:"M165 20 C130 90 36 185 35 269 C32 371 92 410 165 410 C247 410 303 367 297 269 C291 190 203 89 165 20 Z",fill:"#4285C7",stroke:"#283B5D","stroke-width":13},g);
+ svg("path",{d:"M100 277 Q130 236 150 277 M190 277 Q220 236 240 277",stroke:"#283B5D","stroke-width":10,fill:"none","stroke-linecap":"round"},g);
+ svg("path",{d:"M122 333 Q167 366 207 333",stroke:"#283B5D","stroke-width":11,fill:"none","stroke-linecap":"round"},g);
+ anim(t=>{s.style.transform="translateY("+(6*Math.sin(3*t)).toFixed(1)+"px) rotate("+(2*Math.sin(1.5*t)).toFixed(2)+"deg)";});
+ return s;
+}
+function torneira(r,c) {
+ title(r,"DE ONDE VEM A<br><span style='color:var(--destaque)'>ÁGUA?</span>",300);
+ const card=h("div","left:90px; top:600px; width:900px; height:560px; background:#e7fbff","",r,"cartao");
+ const s=svg("svg",{width:900,height:560,viewBox:"0 0 900 560"},card);s.style.cssText="position:absolute;left:0;top:0";
+ svg("path",{d:"M210 190 L580 190 Q660 190 660 250 L660 290",fill:"none",stroke:"#283B5D","stroke-width":82,"stroke-linecap":"round"},s);
+ svg("path",{d:"M210 190 L580 190 Q660 190 660 250 L660 290",fill:"none",stroke:"#bacbd1","stroke-width":60,"stroke-linecap":"round"},s);
+ svg("path",{d:"M370 135 L370 235 M310 135 L430 135",fill:"none",stroke:"#283B5D","stroke-width":32,"stroke-linecap":"round"},s);
+ const drip=svg("path",{d:"M660 310 C630 351 632 378 660 389 C689 380 691 350 660 310 Z",fill:"#4285C7",stroke:"#283B5D","stroke-width":8},s);
+ anim(t=>drip.setAttribute("transform","translate(0,"+(52*((t*0.8)%1)).toFixed(1)+")"));
+ const z=ator(r,{x:240,y:1650,alt:770,pose:"apresentando"});z.falar("torneira").gesto(quando("torneira","tratamento"),"enfase");
+ gotinha(r,650,1170,.75);
+}
+function esgoto(r,c) {
+ title(r,"E O <span style='color:var(--destaque)'>ESGOTO?</span>",340);
+ const c1=h("div","left:75px; top:565px; width:930px; height:340px; background:#e7fbff","",r,"cartao");
+ const s=svg("svg",{width:930,height:340,viewBox:"0 0 930 340"},c1);s.style.cssText="position:absolute;inset:0";
+ svg("path",{d:"M90 180 H430 Q470 180 470 140 Q470 95 520 95 H830",fill:"none",stroke:"#283B5D","stroke-width":70,"stroke-linecap":"round"},s);
+ svg("path",{d:"M90 180 H430 Q470 180 470 140 Q470 95 520 95 H830",fill:"none",stroke:"#4285C7","stroke-width":49,"stroke-linecap":"round"},s);
+ h("div","left:90px; top:215px; width:740px; text-align:center; font-size:55px; font-weight:900","COLETAR → TRATAR",c1);
+ const c2=h("div","left:75px; top:975px; width:930px; height:215px; background:#fff0d0","",r,"cartao");
+ h("div","left:40px; top:55px; width:850px; text-align:center; font-weight:900; font-size:56px","TRATAMENTO É ESSENCIAL",c2);
+ const z=ator(r,{x:250,y:1600,alt:510,pose:"apontando"});z.falar("esgoto").gesto(quando("esgoto","coletado"),"enfase");
+}
+function saude(r,c) {
+ title(r,"SANEAMENTO<br><span style='color:var(--destaque)'>É SAÚDE!</span>",300);
+ const s=svg("svg",{width:760,height:680,viewBox:"0 0 760 680"},r);s.style.cssText="position:absolute;left:160px;top:550px";
+ svg("path",{d:"M380 560 C270 460 80 349 130 190 C170 70 310 80 380 190 C470 70 620 70 657 190 C710 347 500 490 380 560Z",fill:"#F27059",stroke:"#283B5D","stroke-width":18},s);
+ svg("path",{d:"M260 340 L340 415 L505 247",fill:"none",stroke:"#FFF8DE","stroke-width":36,"stroke-linecap":"round"},s);
+ const z=ator(r,{x:180,y:1640,alt:600,pose:"rindo"});z.falar("saude").gesto(quando("saude","saúde"),"comemora");
+ gotinha(r,700,1170,.62);
+}
+function fim(r) {
+ const a=h("div","left:60px; top:470px; width:960px; font-size:105px; font-weight:900; line-height:1.05; text-align:center","ÁGUA + ESGOTO<br><span style='color:var(--destaque)'>CUIDAR DA VIDA</span>",r);
+ const z=ator(r,{x:300,y:1660,alt:660,pose:"rindo"});z.gesto(T.fim+.15,"comemora");
+ return [a];
+}
+function capa(r) {
+ h("div","left:40px; top:285px; width:1000px; text-align:center; font-weight:900; font-size:116px; line-height:1.05","SANEAMENTO<br><span style='color:var(--destaque)'>É SAÚDE!</span>",r);
+ gotinha(r,560,850,.88);
+ const z=ator(r,{x:200,y:1660,alt:830,pose:"apresentando"});
+}
+window.EPISODIO={cenas:{torneira,esgoto,saude},fim,capa,coresPalavras:{esgoto:"#FFC857",saúde:"#19B5A4",tratamento:"#19B5A4"}};
+</script></body></html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Teste mini vídeo — Lumi</title>
+<script src="../../../engine/renderer/runtime.js"></script></head><body>
+<script>"use strict";
+function titulo(r,frase,top=315) { return h("div", "top:"+top+"px; font-size:92px", frase, r, "titulo"); }
+function figura(r,pose,x=240,y=1600,alt=850) {return ator(r,{x,y,alt,pose,fase:1});}
+function caixa(r,frase,y,cor="#fff") {
+ const c=h("div","left:70px; top:"+y+"px; width:940px; height:200px; background:"+cor,"",r,"cartao");
+ h("div","left:0; right:0; top:48px; font-size:66px; font-weight:900; text-align:center",frase,c);
+ return c;
+}
+function apresentacao(r,c) {
+ titulo(r,"OLÁ, EU SOU O <span style='color:var(--destaque)'>LUMI!</span>");
+ const halo=h("div","left:160px; top:555px; width:760px; height:760px; border-radius:50%; background:#fff7df; box-shadow:0 0 0 25px #19B5A4","",r);
+ anim(t=>{halo.style.transform="scale("+(0.98+0.02*Math.sin(t*4)).toFixed(3)+")";});
+ const z=figura(r,"apresentando",260,1620,930);
+ z.entrar(c.ini-0.1,"baixo",0.55).falar("apresentacao").pose(quando("apresentacao","Lumi")-0.1,"rindo").gesto(quando("apresentacao","vídeos"),"comemora");
+}
+function processo(r,c) {
+ titulo(r,"PESQUISA, ROTEIRO,<br><span style='color:var(--destaque)'>ANIMAÇÃO!</span>",285);
+ const itens=[["1","PESQUISA","#B8EDEA"],["2","ROTEIRO","#FFDF98"],["3","ANIMAÇÃO","#FFC6BA"]];
+ itens.forEach(([n,tx,cor],i)=>{
+  const card=h("div","left:65px; top:"+(530+i*245)+"px; width:950px; height:190px; background:"+cor,"",r,"cartao");
+  h("div","left:52px; top:46px; font-size:72px; font-weight:900",n+" · "+tx,card);
+  entra(card,c.ini+i*0.45,{dy:70,s0:0.9,som:"pop",vol:0.25});
+ });
+ const z=figura(r,"apontando",220,1635,565);
+ z.falar("processo").gesto(quando("processo","animamos"),"enfase");
+}
+function entrega(r,c) {
+ titulo(r,"TUDO NO <span style='color:var(--destaque)'>MESMO FLUXO</span>",320);
+ caixa(r,"NARRAÇÃO + CAPA + QA",560,"#fff8e6");
+ const z=figura(r,"rindo",265,1620,850);z.falar("entrega").gesto(c.ini+1,"comemora");
+ carimbo(r,"QA CONFERIDO",940,quando("entrega","qualidade")-0.12,{estilo:"font-size:62px;background:#19B5A4"});
+}
+function fim(r) {
+ const a=h("div","left:55px; top:455px; width:970px; text-align:center; font-weight:900; font-size:112px; line-height:1.05","VÍDEOS QUE<br>GANHAM VIDA!",r);
+ const b=h("div","left:125px; top:820px; width:830px; text-align:center; font-size:66px; font-weight:900; color:var(--destaque)","PESQUISA → ROTEIRO → VÍDEO",r);
+ const z=figura(r,"rindo",302,1660,600);z.gesto(T.fim+0.25,"comemora");
+ return [a,b];
+}
+function capa(r) {
+ h("div","left:50px; top:285px; width:980px; text-align:center; font-weight:900; font-size:120px; line-height:1.0","CRIE VÍDEOS<br><span style='color:var(--destaque)'>COM IA!</span>",r);
+ const z=figura(r,"apresentando",258,1640,950);
+ h("div","left:110px; top:1470px; width:860px; text-align:center; font-weight:900; font-size:64px; color:var(--tinta)","LUMI · VÍDEOS ANIMADOS",r);
+}
+window.EPISODIO={cenas:{apresentacao,processo,entrega},fim,capa,coresPalavras:{lumi:"#19B5A4",animamos:"#FFC857",qualidade:"#19B5A4"}};
+</script></body></html>

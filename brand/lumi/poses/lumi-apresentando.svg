@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="941" height="1672" viewBox="0 0 941 1672">
+<title>Lumi — pose apresentando</title>
+<g fill="none" stroke="#183750" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="470" cy="1570" rx="270" ry="35" fill="#173C55" opacity=".15" stroke="none"/>
+<path d="M386 1280 L345 1502 M549 1280 L600 1502" stroke-width="54"/>
+<path d="M275 1510 Q330 1448 414 1525 L414 1562 L270 1562 Z" fill="#F27059"/>
+<path d="M520 1525 Q612 1440 688 1515 L690 1562 L518 1562 Z" fill="#F27059"/>
+<path d="M366 1022 Q240 1020 184 870" stroke-width="62"/><path d="M366 1022 Q240 1020 184 870" stroke="#19B5A4" stroke-width="41"/>
+<path d="M572 1015 Q720 1000 766 875" stroke-width="62"/><path d="M572 1015 Q720 1000 766 875" stroke="#19B5A4" stroke-width="41"/>
+<ellipse cx="170" cy="870" rx="42" ry="50" fill="#FFC857"/>
+<ellipse cx="766" cy="875" rx="42" ry="50" fill="#FFC857"/>
+<rect x="312" y="876" width="315" height="468" rx="132" fill="#19B5A4"/>
+<path d="M365 1200 Q470 1254 575 1200" stroke="#FAF6E9" stroke-width="24"/>
+<circle cx="470" cy="1080" r="67" fill="#FFC857"/><path d="M440 1070 L462 1090 L503 1040" stroke-width="20" stroke="#173C55"/>
+<rect x="300" y="305" width="340" height="409" rx="165" fill="#FFF4D9"/>
+<rect x="325" y="330" width="290" height="360" rx="140" fill="#B8EDEA"/>
+<path d="M465 302 L465 231" stroke-width="23" stroke="#183750"/><circle cx="465" cy="216" r="37" fill="#FFC857"/>
+<path d="M371 340 Q467 270 568 340" stroke="#fff" stroke-width="16"/>
+<ellipse cx="407" cy="526" rx="20" ry="31" fill="#173C55" stroke="none"/><ellipse cx="533" cy="526" rx="20" ry="31" fill="#173C55" stroke="none"/>
+<path d="M411 602 Q470 649 529 602" stroke-width="16"/>
+<path d="M300 492 L270 482 M640 492 L670 482" stroke-width="14"/>
+<path d="M330 696 Q469 775 609 695" stroke="#183750" stroke-width="21"/>
+<path d="M415 753 L445 806 L470 770 L492 805 L522 755" stroke="#F27059" stroke-width="24"/>
+</g></svg>

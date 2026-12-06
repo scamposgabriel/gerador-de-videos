@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>POC do motor</title>
+<!-- Prova técnica do motor (independe de voz e de internet): texto + SVG em movimento + contador de quadros + clarão de 1 quadro
+     a cada segundo (t = 1, 2, 3) com bipe no mesmo instante. O QA mede o bipe no áudio e o clarão no vídeo e compara. -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #173C55; color: #fff; font-family: "Arial", sans-serif; }
+  #titulo { position: absolute; left: 0; right: 0; top: 220px; text-align: center; font-weight: 800; font-size: 96px; line-height: 1; }
+  #sub { position: absolute; left: 0; right: 0; top: 340px; text-align: center; font-weight: 700; font-size: 44px; color: #FFC857; }
+  #quadro { position: absolute; left: 0; right: 0; top: 1330px; text-align: center; font-weight: 800; font-size: 120px; }
+  #clarao { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  svg { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div id="titulo">PROVA DO MOTOR</div>
+<div id="sub">1080 × 1920 · 30 q/s · determinístico</div>
+<svg width="1080" height="1920" viewBox="0 0 1080 1920">
+  <rect x="90" y="520" width="900" height="700" rx="44" fill="#FFC857" stroke="#fff" stroke-width="8"/>
+  <path d="M140 1100 Q540 560 940 1100" fill="none" stroke="#173C55" stroke-width="10" stroke-dasharray="24 16"/>
+  <circle id="bola" r="60" fill="#F27059" stroke="#22160F" stroke-width="8"/>
+  <g id="estrela"><polygon points="0,-70 20,-20 72,-20 30,12 46,64 0,32 -46,64 -30,12 -72,-20 -20,-20" fill="#F27A1A" stroke="#22160F" stroke-width="6"/></g>
+</svg>
+<div id="quadro"></div>
+<div id="clarao"></div>
+<script>
+"use strict";
+const FPS = 30;
+let TL = null;
+async function iniciar(tl) {
+  TL = tl;
+  try { const f = new FontFace("Arial", `url("${tl.dados.fonte_url}")`, { weight: "400 800" }); document.fonts.add(await f.load()); } catch (e) { }
+  await document.fonts.ready;
+  render(0);
+  return tl.dados.marcas.map((t) => ({ t, som: "beep", nota: 81, dur: 0.12, vol: 0.9 }));      // bipe no instante de cada clarão
+}
+function render(t) {
+  const i = Math.round(t * FPS), p = (t % 2) / 2, ida = p < 0.5 ? p * 2 : 2 - p * 2;
+  const x = 140 + 800 * ida, y = 1100 - 4 * 540 * ida * (1 - ida) * 0.98;
+  const bola = document.getElementById("bola"); bola.setAttribute("cx", x.toFixed(2)); bola.setAttribute("cy", y.toFixed(2));
+  document.getElementById("estrela").setAttribute("transform", `translate(540 820) rotate(${(t * 90).toFixed(2)}) scale(${(1 + 0.15 * Math.sin(t * 4)).toFixed(4)})`);
+  document.getElementById("quadro").textContent = `QUADRO ${String(i).padStart(3, "0")}`;
+  document.getElementById("clarao").style.opacity = TL.dados.marcas.some((m) => Math.round(m * FPS) === i) ? "1" : "0";
+}
+</script>
+</body>
+</html>
