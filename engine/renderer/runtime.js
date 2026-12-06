@@ -189,8 +189,9 @@ function presenca(el, t0, t1 = 1e9, o = {}) {
 // ---- estilo base (fonte local, cores da marca, peças comuns)
 function estiloBase() {
   const m = DADOS.marca || {}; COR = Object.assign(COR, m.cores || {});
+  const fontCSS = m.fonte_url ? `@font-face { font-family: "Baloo 2"; src: url("${m.fonte_url}") format("truetype"); font-weight: 400 800; font-display: block; }` : "";
   const css = `
-  @font-face { font-family: "Baloo 2"; src: url("${m.fonte_url}") format("truetype"); font-weight: 400 800; font-display: block; }
+  ${fontCSS}
   :root { --fundo: ${COR.fundo}; --tinta: ${COR.tinta}; --destaque: ${COR.destaque}; --alerta: ${COR.alerta}; --azul: ${COR.azul}; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: ${TL.dados.plataforma.largura}px; height: ${TL.dados.plataforma.altura}px; overflow: hidden; background: var(--fundo); font-family: "Baloo 2", Arial, sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; }
@@ -260,8 +261,9 @@ function montarLegendas() {
 async function iniciar(tl) {
   TL = tl; DADOS = tl.dados || {}; TL.cenas.forEach((c) => { C[c.cena] = c; });
   estiloBase(); montarPalco();
-  try { await document.fonts.load("800 40px 'Baloo 2'"); await document.fonts.ready; } catch (e) { }
-  if (!document.fonts.check("800 40px 'Baloo 2'")) console.warn("fonte não carregou: Baloo 2");
+  if (DADOS.marca && DADOS.marca.fonte_url) {
+    try { await document.fonts.load("800 40px 'Baloo 2'"); await document.fonts.ready; } catch (e) { console.warn("fonte externa indisponível"); }
+  }
   const E = window.EPISODIO, pai = document.getElementById("cenas");
   TL.cenas.forEach((c, i) => { const raiz = h("div", "", "", pai, "cena");
     if (!E.cenas[c.cena]) throw new Error(`a página não tem a cena '${c.cena}'`);
