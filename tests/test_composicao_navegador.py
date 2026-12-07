@@ -11,6 +11,7 @@ from playwright.async_api import async_playwright
 from engine import produce
 from engine.audio import asr
 from engine.qa import composition_qa as qa
+from engine.qa import determinism
 from engine.renderer import segments
 from engine.shared.paths import RAIZ, ffmpeg
 
@@ -61,6 +62,25 @@ def test_determinismo_2d_e_3d_em_qualquer_ordem(tmp_path):
     b = [p.read_bytes() for p in produce.fotos(ep, list(reversed(ts)), destino=tmp_path / "y", escala=0.3)]
     assert a == list(reversed(b)), "o mesmo instante precisa gerar os mesmos pixels, em qualquer ordem"
     assert a[1] != a[2], "o personagem 3D precisa se mover entre dois instantes"
+
+
+def test_mesmo_instante_repetido_nao_acumula_o_olhar(tmp_path):
+    """O mixer do Three não reescreve o osso quando a pose não muda: o olhar somado por cima acumulava."""
+    ep = criar(tmp_path, com_3d=True)
+    t = round(produce.preparar(ep)["TL"]["total"] - 0.5, 2)
+    p = produce.preparar(ep)
+
+    async def run():
+        async with async_playwright() as pw:
+            nav, _, pg, _ = await segments.abrir_pagina(pw, p["pasta"] / "scenes" / "storyboard.yaml", p["TL"], p["plat"], {**p["prod"], "escala": 0.3})
+            fotos = []
+            for _ in range(4):
+                await pg.evaluate("t => window.render(t)", t)
+                fotos.append(await pg.screenshot())
+            await nav.close()
+            return fotos
+    fotos = asyncio.run(run())
+    assert all(f == fotos[0] for f in fotos), determinism.diferenca(fotos[0], fotos[-1])
 
 
 def test_producao_com_qa_e_formato_horizontal(tmp_path):

@@ -29,7 +29,7 @@ import { actor3d } from "/engine/web/characters/actor3d.js";
 export default async function (ctx) {
   const stage = createStage(ctx.root, { W: ctx.layout.W, H: ctx.layout.H });
   studioLights(stage.scene);
-  const ator = await actor3d(ctx, { parent: stage.scene, url: "/brand/orbi/modelo/orbi.glb", schedule: [{ t: ctx.ini, clip: "acena" }, { t: ctx.ini + 0.4, clip: "fala" }] });
+  const ator = await actor3d(ctx, { parent: stage.scene, url: "/brand/orbi/modelo/orbi.glb", schedule: [{ t: ctx.ini, clip: "acena" }, { t: ctx.ini + 0.4, clip: "fala" }], look: [{ t: ctx.ini, v: [18, -6] }] });
   stage.setCamera({ pos: [0, 1.6, 7], target: [0, 1.3, 0], fov: 30 });
   return { render(t) { ator.update(t); stage.render({ aperture: 8, focus: 7 }); } };
 }

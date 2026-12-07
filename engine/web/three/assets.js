@@ -14,6 +14,31 @@ export async function loadModel(url) {
 }
 
 /**
+ * Propriedades que os clipes animam. O PropertyMixer do Three só reescreve o objeto quando o valor misturado muda em
+ * relação ao quadro anterior; o que a cena somar por cima (olhar da cabeça) ficaria acumulado nesses quadros. Por isso o
+ * valor escrito pelo mixer é guardado e devolvido antes de cada atualização.
+ */
+function mixerTargets(root, animations) {
+  const seen = new Map();
+  for (const clip of animations) {
+    for (const track of clip.tracks) {
+      if (seen.has(track.name)) continue;
+      const { nodeName, propertyName } = THREE.PropertyBinding.parseTrackName(track.name);
+      const node = THREE.PropertyBinding.findNode(root, nodeName);
+      const value = node?.[propertyName];
+      if (value?.isVector3 || value?.isQuaternion) {
+        const saved = value.clone();
+        seen.set(track.name, { restore: () => value.copy(saved), keep: () => saved.copy(value) });
+      } else if (Array.isArray(value)) {                           // pesos de morph targets
+        const saved = value.slice();
+        seen.set(track.name, { restore: () => saved.forEach((v, i) => { value[i] = v; }), keep: () => value.forEach((v, i) => { saved[i] = v; }) });
+      }
+    }
+  }
+  return [...seen.values()];
+}
+
+/**
  * Toca clipes por uma agenda [{t, clip, fade, loop}] — a pose em t depende só de t (inclui a transição entre clipes).
  */
 export function clipPlayer(root, animations, schedule) {
@@ -26,6 +51,7 @@ export function clipPlayer(root, animations, schedule) {
   }
   const plan = schedule.slice().sort((a, b) => a.t - b.t);
   for (const s of plan) if (!actions[s.clip]) throw new Error(`animação '${s.clip}' não existe no modelo (há: ${Object.keys(actions).join(", ")})`);
+  const targets = mixerTargets(root, animations);
   return {
     names: Object.keys(actions),
     update(t) {
@@ -49,7 +75,9 @@ export function clipPlayer(root, animations, schedule) {
         a.setEffectiveWeight(weight[name] || 0);
         a.time = time[name] || 0;
       }
+      for (const x of targets) x.restore();
       mixer.update(0);
+      for (const x of targets) x.keep();
     },
   };
 }

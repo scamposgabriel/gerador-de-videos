@@ -23,6 +23,13 @@
   (reprovação no CI Linux). Fonte padrão fixa (Inter, SIL OFL) e `layout.contentBottom` para as cenas.
 - O QA só reprovava legenda sobre objeto acima de 4% da área; agora reprova qualquer sobreposição além de 4 px.
 
+- O olhar do personagem 3D se acumulava quando a pose da animação não mudava (a cabeça girava além do pedido).
+
+### Pendente de determinismo (backlog)
+- Restam diferenças pequenas em cenas 3D e em transições com desfoque, conforme o histórico de quadros do navegador
+  (máximo de 1 a 25 níveis em poucos pixels). `engine/qa/determinism.py` mede. O teste de ordem 2D/3D falhou de forma
+  intermitente no Linux e continua como está.
+
 ### Sem mudança de comportamento
 - Motor clássico, perfil híbrido experimental, gravador de tutoriais e Creative Intelligence continuam como antes.
 
