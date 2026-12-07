@@ -17,6 +17,7 @@ from pathlib import Path
 
 from playwright.async_api import async_playwright
 
+from ..composition import grupos
 from ..shared.paths import RAIZ, ffmpeg, ffprobe
 from .browser import abrir
 from .local_scene import abrir_cena
@@ -67,9 +68,11 @@ def planejar(TL: dict, plat: dict, prod: dict, digital: dict, de: float = 0.0, a
     dados = {**{k: v for k, v in TL["dados"].items() if k != "storyboard"}, "storyboard": story}
     qualidade = {k: prod.get(k) for k in ("escala", "preset", "crf", "jpeg_qualidade", "perfil_webgl", "densidade", "navegador")}
     segs = []
+    mundos = grupos(TL["cenas"])
     for a, b in zip(cortes, cortes[1:]):
         t0, t1 = a / fps, b / fps
-        vis = [c for c in TL["cenas"] if c["ini"] - MARGEM_TRANSICAO_S < t1 and c["fim"] + MARGEM_TRANSICAO_S > t0]
+        # um grupo contínuo é um mundo só: se qualquer fala dele aparece, TODAS entram na chave do segmento
+        vis = [c for g in mundos if any(x["ini"] - MARGEM_TRANSICAO_S < t1 and x["fim"] + MARGEM_TRANSICAO_S > t0 for x in g) for c in g]
         chave = hashlib.sha256(json.dumps({
             "quadros": [a, b], "fps": fps, "tela": [plat["largura"], plat["altura"]], "zonas": plat.get("zonas_seguras"),
             "qualidade": qualidade, "dados": dados, "total": TL["total"], "cenas": vis,

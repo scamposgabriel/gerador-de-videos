@@ -212,6 +212,80 @@ class PiperTTS(ProvedorVoz):
         return out
 
 
+def palavras_estimadas(texto: str, dur: float) -> list[dict]:
+    """Sem o tempo de cada palavra (voz do Windows): reparte a duração pelo tamanho das palavras. É ESTIMATIVA."""
+    ws = [w for w in texto.split() if w.strip(".,!?;:…\"'—-")]
+    total = sum(len(w) + 2 for w in ws) or 1
+    t, out = 0.0, []
+    for w in ws:
+        d = dur * (len(w) + 2) / total
+        out.append({"t": round(t, 3), "d": round(d, 3), "w": w.strip(".,!?;:…\"'")})
+        t += d
+    return out
+
+
+class WindowsTTS(ProvedorVoz):
+    """Voz que já vem no Windows: offline e sem chave, mas robótica (boa para rascunho e teste).
+    No roteiro: voz: {provedor: windows, nome: Maria}. O tempo das palavras é ESTIMADO e fica marcado no manifesto."""
+    nome = "windows"
+
+    def __init__(self, voz: str = "", ritmo: str = "+0%", idioma: str = "pt"):
+        self.voz = voz or ""
+        self.idioma = "pt-BR" if idioma in ("", "pt", None) else idioma
+        self.taxa = 1.0 + float(str(ritmo or "0").replace("%", "")) / 100
+
+    def sintetizar(self, falas, pasta, refazer=False):
+        pasta.mkdir(parents=True, exist_ok=True)
+        chaves = {f["id"]: hashlib.sha256(f"windows|{self.voz}|{self.idioma}|{self.taxa}|{f['narracao']}".encode()).hexdigest()[:16] for f in falas}
+        arqs = lambda i: (pasta / f"{i}.wav", pasta / f"{i}.palavras.json", pasta / f"{i}.chave")
+        faltam = [f for f in falas if refazer or not (all(a.exists() for a in arqs(f["id"])) and arqs(f["id"])[2].read_text() == chaves[f["id"]])]
+        if faltam:
+            if os.name != "nt":
+                raise RuntimeError("o provedor de voz 'windows' só funciona no Windows (use edge, piper ou arquivo)")
+            entrada, bruto = pasta / "_windows.json", pasta / "_windows"
+            entrada.write_text(json.dumps([{"id": f["id"], "texto": f["narracao"]} for f in faltam], ensure_ascii=False), encoding="utf-8")
+            r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(Path(__file__).with_name("tts_windows.ps1")),
+                                "-Entrada", str(entrada), "-Pasta", str(bruto), "-Voz", self.voz, "-Idioma", self.idioma, "-Taxa", f"{self.taxa:.2f}"],
+                               capture_output=True, text=True, errors="replace")
+            if r.returncode:
+                raise RuntimeError("voz do Windows falhou: " + (r.stderr or r.stdout).strip()[-400:])
+            # o índice do Edge não pode continuar apontando para um WAV que outra voz sobrescreveu
+            indice_arq = pasta / "indice.json"
+            indice = json.loads(indice_arq.read_text(encoding="utf-8")) if indice_arq.exists() else {}
+            for f in faltam:
+                wav, pj, marca = arqs(f["id"])
+                x, _ = _aparar(_ler_pcm(bruto / f"{f['id']}.wav"))
+                _gravar_wav(wav, x)
+                (bruto / f"{f['id']}.wav").unlink(missing_ok=True)
+                pj.write_text(json.dumps(palavras_estimadas(f["narracao"], len(x) / TAXA), ensure_ascii=False), encoding="utf-8")
+                marca.write_text(chaves[f["id"]])
+                indice.pop(f["id"], None)
+            if indice_arq.exists():
+                indice_arq.write_text(json.dumps(indice, indent=1), encoding="utf-8")
+            entrada.unlink(missing_ok=True)
+            if bruto.is_dir() and not any(bruto.iterdir()):
+                bruto.rmdir()
+        out = {}
+        for f in falas:
+            wav, pj, _ = arqs(f["id"])
+            out[f["id"]] = {"wav": wav, "palavras": json.loads(pj.read_text(encoding="utf-8")), "dur": duracao(wav), "tempos_estimados": True}
+        return out
+
+
+def sintetizar_cenas(cfg_voz: dict, cenas: list[dict], pasta: Path, refazer: bool = False) -> dict:
+    """Narração de um roteiro. Cada cena pode ter `voz` própria, que completa ou substitui a voz do episódio."""
+    lotes: dict[str, tuple[dict, list[dict]]] = {}
+    for c in cenas:
+        cfg = {**cfg_voz, **(c.get("voz") or {})}
+        chave = json.dumps(cfg, sort_keys=True, ensure_ascii=False)
+        lotes.setdefault(chave, (cfg, []))[1].append(
+            {"id": c["id"], "narracao": aplicar_pronuncia(c["narracao"], cfg.get("pronuncia")), "audio": c.get("audio")})
+    out = {}
+    for cfg, falas in lotes.values():
+        out.update(provedor(cfg).sintetizar(falas, pasta, refazer))
+    return out
+
+
 def aplicar_pronuncia(texto: str, tabela: dict | None) -> str:
     """Troca grafias só na FALA enviada à voz (a legenda mantém o texto original). Ex.: {"NASA": "nasa"}."""
     for de, para in (tabela or {}).items():
@@ -223,6 +297,8 @@ def provedor(cfg_voz: dict) -> ProvedorVoz:
     p = cfg_voz.get("provedor", "edge")
     if p == "edge":
         return EdgeTTS(cfg_voz["nome"], cfg_voz.get("ritmo", "+0%"), int(cfg_voz.get("respiro_ms", 280)))
+    if p == "windows":
+        return WindowsTTS(cfg_voz.get("nome", ""), cfg_voz.get("ritmo", "+0%"), cfg_voz.get("idioma", "pt"))
     if p == "arquivo":
         return Arquivo(cfg_voz.get("idioma", "pt"))
     if p == "piper":

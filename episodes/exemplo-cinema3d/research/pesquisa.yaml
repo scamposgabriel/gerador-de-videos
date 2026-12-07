@@ -1,0 +1,7 @@
+episodio: exemplo-cinema3d
+afirmacoes:
+  - id: A1
+    texto: "Cenas 2D e um mundo 3D contínuo usam a mesma linha do tempo no modo composicao."
+    status: verificado
+    fontes:
+      - {titulo: "Código deste repositório (engine/composition.py, engine/web/compositor.js e engine/web/cinema3d)", url: "https://github.com/scamposgabriel/gerador-de-videos"}

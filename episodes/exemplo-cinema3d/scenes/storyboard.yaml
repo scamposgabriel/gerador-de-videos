@@ -1,0 +1,37 @@
+episodio: exemplo-cinema3d
+plataforma: vertical_universal
+pagina: compositor
+# cenas cinema 3D usam a GPU (medido: cerca de 30x mais rápida que a CPU neste tipo de cena)
+producao: {motor: composicao, fps: 30, perfil_webgl: gpu, faixas_paralelas: 2}
+tempos: {intro_s: 0.15, folga_s: 0.3, fim_s: 0.8}
+audio: {musica: false, efeitos: true, trilha: cinema}
+cenas:
+  - cena: abertura
+    tecnica: 2d
+    modulo: cartao.js
+    params: {titulo: "2D e 3D no mesmo vídeo"}
+    visual: ["cartão com título e destaque"]
+  - cena: campo
+    tecnica: 3d
+    modulo: mundo.js
+    continua: true
+    transicao: {tipo: fade, dur: 0.4}
+    visual: ["campo 3D com pessoa e mascote", "câmera aproxima"]
+  - cena: pessoa
+    tecnica: 3d
+    modulo: mundo.js
+    continua: true
+    visual: ["pessoa fala olhando para a câmera"]
+  - cena: mascote
+    tecnica: 3d
+    modulo: mundo.js
+    continua: true
+    visual: ["mascote genérico responde"]
+  - cena: fecho
+    tecnica: 2d
+    modulo: cartao.js
+    params: {titulo: "Tudo na mesma linha do tempo"}
+    transicao: {tipo: fade, dur: 0.4}
+    visual: ["cartão final"]
+capa: {titulo: "2D e 3D no mesmo vídeo", instante_s: 1.2}
+entrega: {video: "Exemplo - Cinema 3D.mp4", capa: "Exemplo - Cinema 3D - capa.png"}

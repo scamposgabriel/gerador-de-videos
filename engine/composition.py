@@ -13,6 +13,19 @@ from .shared.contracts import ContratoInvalido
 TECNICAS = ("2d", "3d", "hibrido")
 
 
+def grupos(cenas: list[dict]) -> list[list[dict]]:
+    """Cenas seguidas com `continua: true` e o mesmo módulo formam um grupo: um mundo só, montado uma vez.
+    A mesma regra existe em engine/web/compositor.js (agrupar)."""
+    out: list[list[dict]] = []
+    for c in cenas:
+        antes = out[-1][-1] if out else None
+        if antes and c.get("continua") and antes.get("continua") and antes["modulo"] == c["modulo"]:
+            out[-1].append(c)
+        else:
+            out.append([c])
+    return out
+
+
 def validar_cenas(storyboard: dict, pasta: Path) -> list[str]:
     erros = []
     anterior = -1.0
@@ -34,6 +47,11 @@ def validar_cenas(storyboard: dict, pasta: Path) -> list[str]:
         tr = c.get("transicao") or {}
         if tr and tr.get("tipo") not in ("corte", "fade", "zoom", "deslizar", "iris"):
             erros.append(f"storyboard.cenas[{nome}].transicao.tipo inválido: {tr.get('tipo')}")
+        if "continua" in c and not isinstance(c["continua"], bool):
+            erros.append(f"storyboard.cenas[{nome}].continua: use true ou false")
+    trilha = (storyboard.get("audio") or {}).get("trilha")
+    if trilha not in (None, False, "cinema"):
+        erros.append(f"storyboard.audio.trilha: use cinema (ou omita), não {trilha!r}")
     return erros
 
 
@@ -75,10 +93,17 @@ def construir(roteiro: dict, storyboard: dict, audios: dict, dados: dict) -> dic
             "id": c["id"], "cena": c["cena"], "tecnica": s["tecnica"], "modulo": s["modulo"], "params": s.get("params", {}),
             "transicao": s.get("transicao"), "ini": round(ini, 3), "voz_ini": voz_ini, "dur": round(a["dur"], 3),
             "fim_fala": round(fim_fala, 3), "pausa_depois": pausa, "fala": c["narracao"],
-            "palavras": grafia_original(palavras, (roteiro.get("voz") or {}).get("pronuncia"), c["narracao"]),
+            "palavras": grafia_original(palavras, {**(roteiro.get("voz") or {}), **(c.get("voz") or {})}.get("pronuncia"), c["narracao"]),
             "texto_tela": c.get("texto_tela", []), "visemas": trilha, "amp": envelope(a["wav"]), "ampFps": 60,
             "lipsync": {**info, **visemes.metricas(trilha, a["wav"], voz_ini)},
         })
+        # chaves opcionais só entram quando usadas: episódios antigos continuam com a mesma linha do tempo
+        if s.get("continua"):
+            cenas[-1]["continua"] = True
+        if c.get("quem"):
+            cenas[-1]["quem"] = c["quem"]
+        if a.get("tempos_estimados"):
+            cenas[-1]["palavras_estimadas"] = True
         t_auto = fim_fala + float(cfg.get("folga_s", 0.2)) + pausa
     total = float(storyboard.get("duracao_s") or (cenas[-1]["fim_fala"] + float(cfg.get("fim_s", 0.6))))
     erros = []
@@ -90,6 +115,12 @@ def construir(roteiro: dict, storyboard: dict, audios: dict, dados: dict) -> dic
                          "(encurte o texto ou mude ini_s/duracao_s; a voz não é acelerada)")
         if c["fim"] <= c["ini"]:
             erros.append(f"cena '{c['cena']}': duração não positiva")
+    for grupo in grupos(cenas):
+        for c in grupo[1:]:
+            if (c.get("transicao") or {}).get("tipo", "corte") != "corte":
+                erros.append(f"cena '{c['cena']}': dentro de um grupo contínuo não há transição (a câmera é do mundo 3D)")
+            if c["tecnica"] != grupo[0]["tecnica"]:
+                erros.append(f"cena '{c['cena']}': todas as cenas de um grupo contínuo usam a mesma tecnica")
     if erros:
         raise ContratoInvalido("linha do tempo:\n  - " + "\n  - ".join(erros))
     return {"cenas": cenas, "total": round(total, 3), "dados": dados}

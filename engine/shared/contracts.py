@@ -20,7 +20,8 @@ ESQUEMAS = {
     "roteiro": {
         "episodio": str, "titulo": str,
         "voz": {"provedor": str, "nome?": str, "ritmo?": str, "respiro_ms?": int, "idioma?": str, "pronuncia?": dict},
-        "cenas": [{"id": str, "cena": str, "objetivo": str, "narracao": str, "texto_tela?": [str], "audio?": str}],
+        "cenas": [{"id": str, "cena": str, "objetivo": str, "narracao": str, "texto_tela?": [str], "audio?": str, "quem?": str,
+                   "voz?": {"provedor?": str, "nome?": str, "ritmo?": str, "respiro_ms?": int, "idioma?": str, "pronuncia?": dict}}],
     },
     "storyboard": {
         "episodio": str, "plataforma": str, "pagina": str,
@@ -104,6 +105,10 @@ def validar(nome: str, dados) -> list[str]:
         if nome == "roteiro":
             if dados["voz"]["provedor"] in ("edge", "piper") and not dados["voz"].get("nome"):
                 erros.append("roteiro.voz.nome: obrigatório para este provedor")
+            for c in dados["cenas"]:
+                v = {**dados["voz"], **(c.get("voz") or {})}
+                if c.get("voz") and v["provedor"] in ("edge", "piper") and not v.get("nome"):
+                    erros.append(f"roteiro.cenas[{c['id']}].voz.nome: obrigatório para este provedor")
             ids = [c["id"] for c in dados["cenas"]]
             if len(set(ids)) != len(ids):
                 erros.append("roteiro.cenas: ids repetidos")

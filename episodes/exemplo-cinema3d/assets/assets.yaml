@@ -1,0 +1,3 @@
+itens:
+  - {caminho: episodes/exemplo-cinema3d/scenes/mundo.js, tipo: cena-3d, origem: "código original deste repositório", licenca: "licença deste repositório"}
+  - {caminho: episodes/exemplo-cinema3d/scenes/cartao.js, tipo: cena-2d, origem: "código original deste repositório", licenca: "licença deste repositório"}

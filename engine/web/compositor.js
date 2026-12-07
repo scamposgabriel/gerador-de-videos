@@ -33,15 +33,33 @@ async function loadFont(brand) {
   for (const f of faces) { await f.load(); document.fonts.add(f); }
 }
 
-function sceneContext(cena, root) {
+// Grupo contínuo: cenas seguidas com `continua: true` e o mesmo módulo são montadas uma vez só (um mundo, várias falas).
+// A mesma regra existe em engine/composition.py (grupos), que a usa na chave do cache.
+function agrupar(cenas) {
+  const out = [];
+  for (const c of cenas) {
+    const antes = out.length ? out[out.length - 1].at(-1) : null;
+    if (antes && c.continua && antes.continua && antes.modulo === c.modulo) out[out.length - 1].push(c);
+    else out.push([c]);
+  }
+  return out;
+}
+
+/** A fala do grupo que está valendo no instante t. */
+const falaEm = (falas, t) => falas.reduce((atual, c) => (t >= c.ini ? c : atual), falas[0]);
+
+function sceneContext(cena, root, falas = [cena]) {
   const brand = TL.dados.marca || {};
   const subjects = [];
   return {
-    root, cena, brand, layout: LAYOUT, params: cena.params || {}, el, svg, TL,
+    root, cena, falas, brand, layout: LAYOUT, params: cena.params || {}, el, svg, TL,
     ini: cena.ini, fim: cena.fim, dur: cena.fim - cena.ini,
-    cue(palavra, n = 1, fallback = 0.5) { return wordTime(cena, palavra, n) ?? cena.ini + fallback * (cena.fim - cena.ini); },
+    cue(palavra, n = 1, fallback = 0.5) {
+      for (const f of falas) { const t = wordTime(f, palavra, n); if (t != null) return t; }
+      return cena.ini + fallback * (cena.fim - cena.ini);
+    },
     sfx(t, som, extra = {}) { EVENTS.push({ t: +Math.max(0, t).toFixed(3), som, ...extra }); },
-    mouth: (t) => mouthAt(cena, t),
+    mouth: (t) => mouthAt(falaEm(falas, t), t),
     asset: (p) => `/episode/${p}`,
     /** Declara um objeto principal que precisa ficar enquadrado (verificado pelo QA visual). */
     subject(name, element, opts = {}) { subjects.push({ name, element, ...opts }); return element; },
@@ -137,10 +155,11 @@ function liberar(s) {
 async function montar(s) {
   const antes = EVENTS.length, display = s.root.style.display;
   s.root.style.display = "block";
-  s.ctx = sceneContext(s.cena, s.root);
+  s.ctx = sceneContext(s.cena, s.root, s.falas);
   const mod = await import(`/episode/${s.cena.modulo}`);
   s.api = await mod.default(s.ctx);
   if (!s.api || typeof s.api.render !== "function") throw new Error(`o módulo ${s.cena.modulo} não devolveu render(t)`);
+  if (s.api.relatorio) s.relatorio = s.api.relatorio();   // guardado: a cena pode ser liberada depois
   await Promise.all([...s.root.querySelectorAll("img")].map((im) => im.decode().catch(() => { throw new Error("imagem não carregou: " + im.src); })));
   if (s.montada) EVENTS.length = antes;               // os efeitos sonoros já foram agendados na primeira montagem
   s.montada = true;
@@ -161,8 +180,9 @@ window.iniciar = async (tl) => {
   const cover = el("div", "", "", stage); cover.id = "capa";
 
   let cenas3d = 0;
-  for (const cena of tl.cenas) {
-    const s = { cena, root: el("div", "", "", layer, "cena"), ctx: null, api: null, vis: 0, montada: false, usada: 0 };
+  for (const falas of agrupar(tl.cenas)) {
+    const cena = falas.length === 1 ? falas[0] : { ...falas[0], fim: falas.at(-1).fim };
+    const s = { cena, falas, root: el("div", "", "", layer, "cena"), ctx: null, api: null, vis: 0, montada: false, usada: 0 };
     await montar(s);
     if (tem3d(s)) { s.e3d = true; if (++cenas3d > MAX_VIVAS_3D) liberar(s); }
     SCENES.push(s);
@@ -246,8 +266,8 @@ async function draw(t) {
   for (const s of vivas.slice(MAX_VIVAS_3D)) if (!s.vis) liberar(s);
   const badge = overlay._badge;
   if (badge) {
-    const cur = SCENES.find((s) => t >= s.cena.ini && t < s.cena.fim);
-    badge.style.display = cur?.cena.params?.selo === false ? "none" : "";
+    const cur = TL.cenas.find((c) => t >= c.ini && t < c.fim);
+    badge.style.display = cur?.params?.selo === false ? "none" : "";
   }
   renderCaptions(t);
 }
@@ -266,7 +286,7 @@ window.__qa = () => {
       found.push({ name: sub.name, rect: { x0: r.left, y0: r.top, x1: r.right, y1: r.bottom }, bleed: sub.bleed || 0 });
     }
     for (const x of s.api.subjects ? s.api.subjects(lastT) : []) found.push(x);
-    for (const f of found) out.push({ scene: s.cena.cena, t: lastT, ...f });
+    for (const f of found) out.push({ scene: falaEm(s.falas, lastT).cena, t: lastT, ...f });
   }
   const captions = [];
   for (const c of CAPS) {
@@ -276,6 +296,8 @@ window.__qa = () => {
   }
   return { subjects: out, captions, safe: LAYOUT.safe, W: LAYOUT.W, H: LAYOUT.H, buttons: LAYOUT.buttons, bottom: LAYOUT.bottom };
 };
+/** Relatórios que as cenas fornecem (câmera, planos, validação) para o QA e o manifesto. */
+window.__relatorios = () => SCENES.filter((s) => s.relatorio).map((s) => ({ cenas: s.falas.map((c) => c.cena), ini: s.cena.ini, fim: s.cena.fim, ...s.relatorio }));
 window.__info = () => {
   const c = document.createElement("canvas").getContext("webgl2");
   if (!c) return { webgl: null };

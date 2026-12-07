@@ -1,0 +1,11 @@
+id: exemplo-cinema3d
+titulo: "2D e 3D no mesmo vídeo"
+tema: "Demonstração do motor cinema 3D dentro do modo composicao"
+nicho: "exemplo do motor"
+publico: "quem vai usar o motor"
+objetivo: "mostrar cartões 2D e um mundo 3D contínuo com várias falas na mesma linha do tempo, sem internet"
+idioma: pt-BR
+plataformas: [vertical_universal, youtube_longo]
+duracao_alvo_s: [12, 22]
+marca: orbi
+musica_de_fundo: false
