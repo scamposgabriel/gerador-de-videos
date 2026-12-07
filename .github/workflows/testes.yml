@@ -30,7 +30,11 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: "22"}
       - name: Dependencia Three.js
-        run: npm install --ignore-scripts --no-audit --no-fund
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Bibliotecas do modo composicao (Node)
+        run: node --test tests/js/*.test.mjs
+      - name: Modo composicao no navegador (render, retomada, determinismo, QA)
+        run: python -m pytest -q tests/test_composicao_navegador.py
       - name: Teste de navegador hibrido
         run: python -m pytest -q tests/test_hybrid.py
       - name: Render de homologacao hibrido (10 segundos)
