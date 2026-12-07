@@ -7,6 +7,7 @@ Leia `README.md` e `CLAUDE.md`. Este repositório é **público**.
 - Não use personagens/arquivos do repositório privado do Zé.
 - Rode `python -m pytest tests`, `node --test tests/js/*.test.mjs`, `python -m pytest creative-intelligence/tests` e, com navegador, `python -m engine poc`.
 - As skills ficam em `.claude/skills/*/SKILL.md` (fonte única) e o agente em `.claude/agents/`. `.agents/skills/` são atalhos para o Codex descobrir as mesmas skills; edite só a fonte.
+- O provedor de voz é decisão de cada projeto; regras na skill `gerador-de-video`, seção Narração.
 - O QA técnico é distinto de revisão editorial e de uma pontuação preditiva.
 - Não faça publicação em redes sociais, gastos com API ou envio externo sem autorização.
 

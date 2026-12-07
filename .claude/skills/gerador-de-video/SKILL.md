@@ -63,3 +63,10 @@ As saídas `output/` ficam fora do Git; para demonstrar um MP4 público, gerar e
 ## Motor híbrido experimental
 Isto vale só para o perfil experimental `motor: hibrido` (no modo composição a técnica é livre por cena).
 Leia `docs/06_MOTOR_HIBRIDO.md` antes de usá-lo. O padrão segue 2D; use `producao: {motor: hibrido, fps: 60}` somente quando a cena exigir profundidade ou anatomia espacial, com página compatível. Teste o ambiente e o exemplo WebGL antes de prometer produção. Não publique nem gaste créditos sem aprovação. Esta base não inclui todo o motor documentado pelo Kiniss.
+
+## Narração e provedor de voz
+- O provedor e a voz de produções novas são decisão do projeto: leia as instruções dele e declare `voz.provedor` no roteiro.
+- `edge` ainda é o padrão do código, mas é um serviço não oficial: não o use para publicar sem decisão explícita do projeto.
+- `azure` está previsto em `engine/audio/tts.py` e **não está implementado**; não prometa narração por ele.
+- Provedor pago: só com autorização; credenciais fora do repositório; cache para não gerar duas vezes; registrar caracteres e
+  custo estimado por episódio; conferir termos de uso comercial e a exigência de avisar que a voz é sintética.
