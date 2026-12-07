@@ -1,0 +1,13 @@
+# saídas de render, vozes geradas e temporários
+saida/
+falas/
+__pycache__/
+*.pyc
+# modelos pesados, mídia e segredos nunca entram
+motor/vendor/whisper-*/
+*.mp4
+*.mov
+*.wav
+*.mp3
+.env
+.secrets/

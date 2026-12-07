@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin:0; padding:0; background:#000; overflow:hidden; }
+  #palco { position:relative; width:100vw; height:100vh; }
+  canvas#tela { display:block; width:100vw; height:100vh; }
+</style>
+<script type="importmap">{ "imports": { "three": "/motor/vendor/three/build/three.module.js", "three/addons/": "/motor/vendor/three/jsm/" } }</script>
+</head>
+<body>
+<div id="palco"><canvas id="tela"></canvas></div>
+<script type="module" src="cena.js"></script>
+</body>
+</html>
