@@ -8,7 +8,7 @@ export default async function (ctx) {
   ctx.subject("título", head.el);
   const cards = [["2D", "motion design", "var(--azul)"], ["3D", "personagem e luz", "var(--destaque)"], ["2D + 3D", "híbrido", "var(--verde)"]];
   const size = vertical ? { w: 600, h: 196 } : { w: 460, h: 320 };
-  const pos = vertical ? [[100, 580], [370, 810], [100, 1040]] : [[120, 440], [730, 560], [1340, 440]];
+  const pos = vertical ? [[90, 580], [320, 810], [90, 1040]] : [[120, 440], [730, 560], [1340, 440]];
   const layer = canvasSvg(ctx.root, W, H);
   const centers = pos.map(([x, y]) => [x + size.w / 2, y + size.h / 2]);
   const link = drawPath(layer, `M${centers[0]} Q${vertical ? [880, 710] : [640, 420]} ${centers[1]} Q${vertical ? [200, 1000] : [1280, 760]} ${centers[2]}`,

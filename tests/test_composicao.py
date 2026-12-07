@@ -172,6 +172,10 @@ def test_qa_de_enquadramento_detecta_falhas():
     assert qa.checar_enquadramento([_amostra(ok)])[:2] == ([], [])
     assert "fora do quadro" in qa.checar_enquadramento([_amostra({**ok, "x1": 1200})])[0][0]
     assert "legenda cobre" in qa.checar_enquadramento([_amostra(ok, [{"x0": 100, "y0": 700, "x1": 600, "y1": 800}])])[0][0]
+    # caso real do CI: a legenda invadia 40 px de uma caixa de 296 px (4,02% da área) e passava no limite antigo
+    caixa = {"x0": 302, "y0": 702, "x1": 598, "y1": 998}
+    assert "legenda cobre" in qa.checar_enquadramento([_amostra(caixa, [{"x0": 558, "y0": 880, "x1": 1362, "y1": 968}])])[0][0]
+    assert qa.checar_enquadramento([_amostra(caixa, [{"x0": 595, "y0": 880, "x1": 1362, "y1": 968}])])[0] == []   # dentro da tolerância
     assert "botões" in qa.checar_enquadramento([_amostra({"x0": 700, "y0": 1000, "x1": 1000, "y1": 1200})])[1][0]
 
 

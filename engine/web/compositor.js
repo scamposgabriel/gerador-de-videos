@@ -13,16 +13,24 @@ function layoutFor(plat) {
   const bottom = z.inferior_max || Math.round(H * 0.94);
   const side = Math.round(W * 0.05);
   const right = z.botoes_direita ? z.botoes_direita.x : W - side;
-  return { W, H, vertical, u: Math.min(W, H) / 1080, captionY: z.legenda_y || Math.round(H * 0.82),
+  const captionY = z.legenda_y || Math.round(H * 0.82);
+  return { W, H, vertical, u: Math.min(W, H) / 1080, captionY, contentBottom: captionY - 24,
     captionW: z.legenda_largura_max || Math.round(W * 0.8), buttons: z.botoes_direita || null,
     safe: { x: side, y: top, w: W - 2 * side, h: bottom - top }, safeRight: right, bottom, zones: z };
 }
 
+// Fonte padrão (Inter, SIL OFL) servida do node_modules: a largura do texto é a mesma em qualquer sistema.
+// Sem ela cada máquina usava a própria fonte e a legenda cobria objetos em umas e não em outras.
+const INTER = "/node_modules/@fontsource-variable/inter/files/inter-";
+const DEFAULT_FONT = [
+  ["latin", "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"],
+  ["latin-ext", "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"],
+];
+
 async function loadFont(brand) {
-  if (!brand.fonte_url) return;
-  const f = new FontFace("Marca", `url("${brand.fonte_url}")`, { weight: "400 800" });
-  await f.load();
-  document.fonts.add(f);
+  const faces = DEFAULT_FONT.map(([set, unicodeRange]) => new FontFace("Padrao", `url("${INTER}${set}-wght-normal.woff2")`, { weight: "100 900", unicodeRange }));
+  if (brand.fonte_url) faces.push(new FontFace("Marca", `url("${brand.fonte_url}")`, { weight: "400 800" }));
+  for (const f of faces) { await f.load(); document.fonts.add(f); }
 }
 
 function sceneContext(cena, root) {

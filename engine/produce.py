@@ -69,8 +69,8 @@ def preparar(pasta: Path, formato: str | None = None, modo: str = "producao", pa
     marca, marca_pasta = dados_marca(ep["briefing"]["marca"], projeto)
     prod["montagens"] = {"episode": pasta / "scenes", "assets": pasta / "assets", "engine": RAIZ / "engine",
                          "brand": marca_pasta.parent, "node_modules": RAIZ / "node_modules"}
-    if not (RAIZ / "node_modules" / "three").is_dir():
-        raise RuntimeError("Three.js não instalado: rode `npm ci` na raiz do motor")
+    if not all((RAIZ / "node_modules" / x).is_dir() for x in ("three", "@fontsource-variable/inter")):
+        raise RuntimeError("Three.js ou a fonte padrão não instalados: rode `npm ci` na raiz do motor")
     voz = tts.provedor(roteiro["voz"])
     pron = roteiro["voz"].get("pronuncia")
     falas = [{"id": c["id"], "narracao": tts.aplicar_pronuncia(c["narracao"], pron), "audio": c.get("audio")} for c in roteiro["cenas"]]

@@ -27,7 +27,7 @@ export function baseStyle(brand, layout) {
   el("style", "", `
   :root{--fundo:${c.fundo};--tinta:${c.tinta};--destaque:${c.destaque};--alerta:${c.alerta};--azul:${c.azul};--verde:${c.verde}}
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{width:${layout.W}px;height:${layout.H}px;overflow:hidden;background:#000;font-family:Marca,"Baloo 2",system-ui,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}
+  html,body{width:${layout.W}px;height:${layout.H}px;overflow:hidden;background:#000;font-family:Marca,Padrao,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}
   #palco,#cenas,#overlay,#capa,.cena{position:absolute;inset:0;overflow:hidden}
   #overlay{z-index:30;pointer-events:none}#capa{z-index:60;display:none}
   .cena canvas{position:absolute;left:0;top:0;width:100%;height:100%}

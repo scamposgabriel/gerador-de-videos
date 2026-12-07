@@ -54,8 +54,8 @@ def checar_enquadramento(amostras: list[dict], tolerancia: float = 4.0) -> tuple
                 for c in a.get("captions", []):
                     ix = min(r["x1"], c["x1"]) - max(r["x0"], c["x0"])
                     iy = min(r["y1"], c["y1"]) - max(r["y0"], c["y0"])
-                    area = max(1.0, (r["x1"] - r["x0"]) * (r["y1"] - r["y0"]))
-                    if ix > 0 and iy > 0 and ix * iy / area > 0.04:
+                    # sem limite por área: em objeto grande, uma fração pequena ainda é uma parte visivelmente coberta
+                    if ix > tolerancia and iy > tolerancia:
                         colisoes.setdefault(nome, []).append(s["t"])
     faixa = lambda ts: f"t = {min(ts):.2f} a {max(ts):.2f} s ({len(ts)} amostras)"
     problemas = [f"objeto principal fora do quadro: {n}, {faixa(t)}" for n, t in fora.items()]

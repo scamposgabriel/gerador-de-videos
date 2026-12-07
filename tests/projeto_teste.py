@@ -15,7 +15,9 @@ export default async function (ctx) {
   el("div", "position:absolute;inset:0;background:var(--fundo)", "", ctx.root);
   const head = title(ctx.root, "CENA " + ctx.cena.cena.toUpperCase(), { x: 40, y: 400, w: ctx.layout.W - 80, size: 110, t0: ctx.ini });
   const x = ctx.params.fora ? ctx.layout.W - 60 : 300;
-  const caixa = el("div", `position:absolute;left:${x}px;top:700px;width:300px;height:300px;background:var(--destaque)`, "", ctx.root);
+  // acima da legenda nos dois formatos; `sobLegenda` força o erro para testar o QA
+  const y = ctx.params.sobLegenda ? ctx.layout.captionY - 150 : Math.min(700, ctx.layout.contentBottom - 300);
+  const caixa = el("div", `position:absolute;left:${ctx.params.sobLegenda ? ctx.layout.W / 2 - 150 : x}px;top:${y}px;width:300px;height:300px;background:var(--destaque)`, "", ctx.root);
   ctx.subject("caixa", caixa);
   ctx.sfx(ctx.ini + 0.1, "pop");
   return { render(t) { head.update(t); caixa.style.transform = `rotate(${(t * 40) % 360}deg) scale(.7)`; } };

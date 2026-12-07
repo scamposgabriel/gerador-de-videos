@@ -103,7 +103,7 @@ quadros. Qualquer quadro precisa poder ser desenhado em qualquer ordem. Para ale
 | `ctx` | Conteúdo |
 |---|---|
 | `root`, `cena`, `params`, `brand` | elemento da cena, dados da linha do tempo, parâmetros, marca |
-| `layout` | `W`, `H`, `vertical`, `safe {x,y,w,h}`, `captionY`, `buttons` |
+| `layout` | `W`, `H`, `vertical`, `safe {x,y,w,h}`, `captionY`, `contentBottom` (fim da área livre acima da legenda), `buttons` |
 | `ini`, `fim`, `dur` | tempos da cena (segundos do vídeo) |
 | `cue(palavra, n, fração)` | instante em que a narração diz a palavra; sem ela, a fração da cena |
 | `mouth(t)` | forma da boca naquele instante |
@@ -112,6 +112,12 @@ quadros. Qualquer quadro precisa poder ser desenhado em qualquer ordem. Para ale
 | `asset(caminho)` | URL de um arquivo do episódio |
 
 Em cenas 3D, declare os objetos em `subjects(t)` com `screenRect(pontos, camera, W, H)`.
+
+**Legenda:** objetos declarados não podem ser tocados por ela (tolerância de 4 px). Posicione o conteúdo acima de
+`ctx.layout.contentBottom`; no horizontal a legenda fica bem mais alta que no vertical.
+
+**Fonte:** a marca pode trazer a própria (`fonte` em `marca.yaml`); sem ela usa-se a Inter instalada pelo `npm ci`.
+Não dependa de fontes do sistema: a largura do texto mudaria de uma máquina para outra.
 
 ## 6. Bibliotecas (`/engine/web/…`)
 

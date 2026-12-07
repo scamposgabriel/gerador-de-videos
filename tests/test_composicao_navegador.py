@@ -5,13 +5,16 @@ import subprocess
 import sys
 
 import pytest
+import yaml
+from playwright.async_api import async_playwright
 
 from engine import produce
 from engine.audio import asr
 from engine.qa import composition_qa as qa
+from engine.renderer import segments
 from engine.shared.paths import RAIZ, ffmpeg
 
-from projeto_teste import criar
+from projeto_teste import criar, voz_sintetica
 
 pytestmark = [pytest.mark.navegador,
               pytest.mark.skipif(not (RAIZ / "node_modules" / "three").is_dir(), reason="rode `npm ci` (Three.js ausente)")]
@@ -67,6 +70,45 @@ def test_producao_com_qa_e_formato_horizontal(tmp_path):
     assert (v["largura"], v["altura"]) == (960, 540)
     assert r["qa"]["visual"]["resultado"] == "APROVADO", r["qa"]["visual"]["problemas"]
     assert r["qa"]["artistico"]["resultado"] == "REVISÃO HUMANA PENDENTE"
+
+
+@pytest.mark.parametrize("formato", ["vertical_universal", "youtube_longo"])
+def test_qa_visual_reprova_objeto_sob_a_legenda(tmp_path, formato):
+    p = produce.preparar(criar(tmp_path, params={"sobLegenda": True}), formato)
+    problemas, _, _ = qa.checar_enquadramento(asyncio.run(qa._amostrar(p, 0.25)))
+    assert any("legenda cobre" in x for x in problemas)
+
+
+@pytest.mark.parametrize("formato", ["vertical_universal", "youtube_longo"])
+def test_cenas_do_teste_e_do_esqueleto_passam_nos_dois_formatos(tmp_path, formato):
+    from engine import scaffold
+    ep = tmp_path / "episodes" / "novo"
+    criar(tmp_path)
+    scaffold.novo(ep, "teste", "Título de um episódio com várias palavras")
+    voz_sintetica(ep / "assets" / "voz" / "01.wav", ["uma", "legenda", "bastante", "comprida", "extraordinariamente"])
+    rot = yaml.safe_load((ep / "scripts" / "roteiro.yaml").read_text(encoding="utf-8"))
+    rot["voz"] = {"provedor": "arquivo"}
+    for c in rot["cenas"]:
+        c["audio"] = "assets/voz/01.wav"
+        c["narracao"] = "uma legenda bastante comprida extraordinariamente"
+    (ep / "scripts" / "roteiro.yaml").write_text(yaml.safe_dump(rot, allow_unicode=True), encoding="utf-8")
+    for pasta in (ep, tmp_path / "episodes" / "t1"):
+        problemas, _, _ = qa.checar_enquadramento(asyncio.run(qa._amostrar(produce.preparar(pasta, formato), 0.25)))
+        assert problemas == []
+
+
+def test_texto_usa_a_fonte_embutida_e_nao_a_do_sistema(tmp_path):
+    p = produce.preparar(criar(tmp_path))
+
+    async def run():
+        async with async_playwright() as pw:
+            nav, _, pg, _ = await segments.abrir_pagina(pw, p["pasta"] / "scenes" / "storyboard.yaml", p["TL"], p["plat"], p["prod"])
+            r = await pg.evaluate("""() => [[...document.fonts].filter(f => f.family === 'Padrao' && f.status === 'loaded').length,
+                                          getComputedStyle(document.body).fontFamily]""")
+            await nav.close()
+            return r
+    carregadas, familia = asyncio.run(run())
+    assert carregadas == 2 and "system-ui" not in familia
 
 
 def test_qa_visual_reprova_objeto_fora_do_quadro(tmp_path):

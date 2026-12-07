@@ -19,6 +19,9 @@
 ### Corrigido (encontrado pelos testes deste ciclo, no modo novo)
 - O último quadro podia ser cortado ao juntar áudio e imagem quando a duração não era múltipla do quadro.
 - Contorno de texto em movimento mudava entre gravações iguais: a foto passou a esperar a pintura terminar.
+- Texto sem fonte de marca usava a fonte do sistema, então a legenda cobria objetos em um sistema e não em outro
+  (reprovação no CI Linux). Fonte padrão fixa (Inter, SIL OFL) e `layout.contentBottom` para as cenas.
+- O QA só reprovava legenda sobre objeto acima de 4% da área; agora reprova qualquer sobreposição além de 4 px.
 
 ### Sem mudança de comportamento
 - Motor clássico, perfil híbrido experimental, gravador de tutoriais e Creative Intelligence continuam como antes.

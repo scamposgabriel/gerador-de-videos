@@ -44,10 +44,10 @@ def impressao_digital(TL: dict, pasta_episodio: Path, marca: Path) -> dict:
     modulos = {c["modulo"] for c in TL["cenas"]}
     comuns = [p for p in _arquivos(cenas_dir) if p.relative_to(cenas_dir).as_posix() not in modulos and p.suffix not in (".yaml", ".yml", ".md")]
     assets = [p for p in _arquivos(pasta_episodio / "assets") if "narracao" not in p.parts and p.name != "assets.yaml"]
-    three = RAIZ / "node_modules" / "three" / "package.json"
+    pacotes = [RAIZ / "node_modules" / "three" / "package.json", RAIZ / "node_modules" / "@fontsource-variable" / "inter" / "package.json"]
     return {
         "motor": _hash_arquivos(_arquivos(RAIZ / "engine" / "web"), RAIZ),
-        "three": hashlib.sha256(three.read_bytes()).hexdigest() if three.exists() else "",
+        "pacotes": [hashlib.sha256(a.read_bytes()).hexdigest() if a.exists() else "" for a in pacotes],
         "comuns": _hash_arquivos(comuns, cenas_dir),
         "assets": _hash_arquivos(assets, pasta_episodio),
         "marca": _hash_arquivos(_arquivos(marca), marca),
