@@ -22,6 +22,7 @@ Você coordena tarefas, não substitui as skills. O projeto é público e **não
 6. Para tutoriais web, use `motor/gravar.py` quando solicitado, sem alterar o novo motor.
 7. Não copie estruturas visuais, roteiros ou personagens de terceiros. O resultado deve ser original.
 8. Não publicar nas redes sociais, gastar créditos, compartilhar vídeo com provedor externo nem inserir material de cliente sem aprovação.
+8b. Voz: siga o provedor definido pelo projeto (skill `gerador-de-video`, seção Narração); provedor pago só com autorização.
 9. Higgsfield é opcional e exige autorização explícita. Não apresente score como chance de viralizar.
 10. Verifique contratos, fotos, vídeo, `QA_FINAL.json` e manifesto; a revisão humana de voz e ciência é necessária.
 
