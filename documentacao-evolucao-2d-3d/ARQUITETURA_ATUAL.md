@@ -18,7 +18,7 @@ Um único programa orquestrador em Python (`motor/animar.py`) gera a narração,
 | `motor/vendor/whisper-small.en/` | modelo do reconhecedor de voz (~480 MB) | **novo** |
 | `ferramentas/` | `capa.py`, `verificar_textos.py`, `pesquisa_youtube.py` (originais); `thumb.py`, `folha_linhas.py`, `radar.py` (novos) | misto |
 | `videos/<nome>/` | um vídeo por pasta: `roteiro.py` + `pagina.html` (2D) ou `cena.js` (3D) | por vídeo |
-| `docs/` | `01`–`04` originais; `3d/` (5 documentos) e `DIRETRIZ-MUNGO-WHY.md` novos | misto |
+| `docs/` | `01`–`04` originais; `3d/` (5 documentos) e uma diretriz editorial privada, novos | misto |
 | `backups/` | cópias de segurança feitas durante o 3D (ver `HISTORICO_DE_MUDANCAS.md`) | novo |
 | `pesquisas/` | relatórios de pesquisa e roteiros (editorial, não é código do motor) | novo |
 
@@ -38,9 +38,9 @@ Um único programa orquestrador em Python (`motor/animar.py`) gera a narração,
 
 ### 4.1 Entrada: `roteiro.py` do vídeo
 Variáveis lidas por `animar.py` (`carregar_roteiro`, linhas 27-33) e `retencao.py`:
-- `CONFIG`: `tela` (padrão 1080×1920), `fps`, `voz`, `motor3d`, `trilha`, `trilha_estilo`, `crf`, `saida`, `intro`, `folga`, `fim`, `vol_musica`, `duck_musica`, etc. Exemplo real (`videos/melaco/roteiro.py`): `tela=(1920,1080)`, `fps=60`, `trilha_estilo="cinema"`, `crf=18`.
+- `CONFIG`: `tela` (padrão 1080×1920), `fps`, `voz`, `motor3d`, `trilha`, `trilha_estilo`, `crf`, `saida`, `intro`, `folga`, `fim`, `vol_musica`, `duck_musica`, etc. Exemplo real (`videos/longo3d-B/roteiro.py`): `tela=(1920,1080)`, `fps=60`, `trilha_estilo="cinema"`, `crf=18`.
 - `FALAS`: lista de falas (`id`, `cena`, `fala`, opcional `voz`).
-- No 3D: `LINHAS` (cena, quem fala, fala, folga) e `BATIDAS` (tipo da batida, imagem, efeito, câmera, transição) para o verificador de retenção; documentários longos usam `CAPITULOS` (em `melaco`, 10 capítulos) que o próprio `roteiro.py` expande em `FALAS`.
+- No 3D: `LINHAS` (cena, quem fala, fala, folga) e `BATIDAS` (tipo da batida, imagem, efeito, câmera, transição) para o verificador de retenção; documentários longos usam `CAPITULOS` (em `longo3d-B`, 10 capítulos) que o próprio `roteiro.py` expande em `FALAS`.
 
 ### 4.2 Linha do tempo (`TL`)
 `animar.py:42-60` (`linha_do_tempo`) soma as durações dos WAV: `intro → fala 1 → folga → fala 2 … → fim`. Cada cena recebe `{id, cena, ini, dur, fala, palavras[{t, d, w}]}`. No 3D, `amplitude_das_falas` (`animar.py:121-139`) acrescenta `amp`, `redondo` e `ampFps`. A linha do tempo é gravada em `%LOCALAPPDATA%\Temp\gerador_videos\<vídeo>\linha_do_tempo.json`.
@@ -59,7 +59,7 @@ videos/<ep>/cena.js
    ├─ episodio(TL, {...})           // motor3d/serie.js: tempo preso à narração, boca/gestos, atuação, finalizar()
    │     ├─ criarPipeline(...)      // base.js: render + AO + DOF + bloom + cor + desfoque de movimento
    │     ├─ criarDiretor(...)       // diretor.js: planos de câmera, foco, tremor
-   │     └─ criarHud(...)           // diretor.js: legenda palavra a palavra, carimbos, selo "Find Mungo"
+   │     └─ criarHud(...)           // diretor.js: legenda palavra a palavra, carimbos, selo de jogo recorrente
    ├─ mundo/atores/efeitos          // atores.js, mundo.js, campo.js, cidade.js, bichos.js, efeitos.js (+ módulos do episódio)
    └─ E.finalizar({planos, mundo, impactos, atores, carimbos, sons, secoes, ...})
          ├─ validar(...)            // antes de gravar: enquadramento, pés, legenda, teleporte
@@ -107,7 +107,7 @@ Limite declarado pelo próprio `qa3d.py:9`: graça, naturalidade da voz e emoç�
 ## 10. Fluxo de um episódio 3D (como se faz hoje)
 
 1. Pesquisa e roteiro aprovados (skills `pesquisa-viral` e `roteirista`; as skills **não** descrevem o modo 3D, ver limitações).
-2. Copiar uma pasta 3D existente (ex.: `videos/melaco`, `videos/geada`) e escrever `roteiro.py` (`CONFIG` com `motor3d=True`) e `cena.js` (mundo, atores, planos, sons).
+2. Copiar uma pasta 3D existente (ex.: `videos/longo3d-B`, `videos/short3d-04`) e escrever `roteiro.py` (`CONFIG` com `motor3d=True`) e `cena.js` (mundo, atores, planos, sons).
 3. `py motor/animar.py videos/<ep> --fotos t1,t2,...` e olhar os quadros; ler a validação impressa.
 4. `py motor/animar.py videos/<ep>` (curto) ou `--parte K/N` + `--montar N` (longo).
 5. `py motor/qa3d.py videos/<ep>` até APROVADO; `py ferramentas/thumb.py videos/<ep>` para miniaturas.

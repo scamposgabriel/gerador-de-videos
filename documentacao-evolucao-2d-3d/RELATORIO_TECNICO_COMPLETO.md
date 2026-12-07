@@ -48,7 +48,7 @@ Python, Playwright, Edge, edge-tts, NumPy, ffmpeg. Nada de WebGL, GPU ou Three.j
 ### 2.4 Limitações do 2D (como o próprio projeto as registrou: `docs/3d/1-diagnostico-e-benchmark.md:19-23`)
 - Cada quadro era uma página 2D fotografada: sem profundidade, luz, sombra, física ou câmera real.
 - O "movimento" vinha de escala, deslocamento e emoji caindo.
-- Boca sem ligação precisa com o áudio. Medido: nas páginas 2D a boca segue `falaAmp(t)`, que combina o **tempo das palavras** com um seno (`videos/sono/pagina.html:143-147`), não o áudio.
+- Boca sem ligação precisa com o áudio. Medido: nas páginas 2D a boca segue `falaAmp(t)`, que combina o **tempo das palavras** com um seno (`videos/short2d-08/pagina.html:143-147`), não o áudio.
 - QA só técnico: "APROVADO" não dizia nada sobre a animação.
 - Limite assumido em `docs/04:62-63`: ilustração desenhada em código fica "abaixo de foto/vídeo real".
 
@@ -56,14 +56,14 @@ Python, Playwright, Edge, edge-tts, NumPy, ffmpeg. Nada de WebGL, GPU ou Three.j
 
 Em ordem (detalhe em `HISTORICO_DE_MUDANCAS.md`):
 
-1. **21–30/11 (2D)**: vídeos em inglês e português; 60 q/s; coruja Mungo em SVG com antecipação, pulo, piscada e asas; `cameraSoco`; voz por fala; longos 16:9 em 2D (`metrico` 8:18, `gui` 7:34 com capítulos). A maior parte vive **nas páginas dos vídeos**, não no motor.
+1. **21–30/11 (2D)**: vídeos em inglês e português; 60 q/s; mascote próprio em SVG com antecipação, pulo, piscada e asas; `cameraSoco`; voz por fala; longos 16:9 em 2D (`longo2d-A` 8:18, `longo2d-B` 7:34 com capítulos). A maior parte vive **nas páginas dos vídeos**, não no motor.
 2. **5/12 (3D)**: motor 3D, sons de cinema, revisão de retenção, QA com nota, revisão de áudio com reconhecedor de voz, thumbnails 3D, diretriz do canal.
 3. **5–6/12**: vídeos longos em partes (`--parte`, `--montar`), vídeos 16:9 em 3D, QA de áudio ampliado.
 
 ## 4. A transição para o 3D
 
 ### 4.1 Decisão de projeto [Confirmado: `docs/3d/1`, `docs/3d/4`]
-Foi feito um **benchmark visual** com dois prints de referência (quadros parados) e um diagnóstico do motor 2D, e criado um piloto (`videos/baleia`) antes de qualquer lote. O relatório avisa que ritmo e som das referências "não puderam ser medidos".
+Foi feito um **benchmark visual** com dois prints de referência (quadros parados) e um diagnóstico do motor 2D, e criado um piloto (`videos/piloto3d`) antes de qualquer lote. O relatório avisa que ritmo e som das referências "não puderam ser medidos".
 
 ### 4.2 Como foi integrado sem quebrar o 2D [Confirmado: `animar.py`]
 - Interruptor `CONFIG["motor3d"]` (`animar.py:143`). Sem ele, o caminho antigo continua: `file://` e ausência de flags de GPU (`animar.py:146,155-157`).
@@ -78,13 +78,13 @@ Resumo por assunto (detalhes e linhas em `COMPARATIVO_2D_VS_3D.md`):
 | **Cenários** | Mundos por código: céu em shader, sol e sombras, neblina, praia e mar, cidade com torre, campo e fazenda, laboratório, tribunal, parque. Texturas procedurais em canvas (`texturaCanvas`, `base.js:62`). Nenhuma arte importada (`mundo.js:2`) |
 | **Perspectiva e profundidade** | Câmera de perspectiva Three.js; profundidade de campo e oclusão de ambiente por shaders próprios (`base.js:86-131`) |
 | **Iluminação e sombras** | Luz com sombras (`PCFShadowMap`), luz de contorno por material, reflexos de estúdio, sombra de contato nos pés (`base.js:36-48,76,81-83`; `atores.js:187`) |
-| **Personagens** | Boneco articulado e Mungo 3D; mãos com dedos, roupas, figurinos, rosto desenhado em textura (`atores.js`). **Sem esqueleto com pele** nem modelo importado (nenhuma ocorrência de `SkinnedMesh`, `GLTFLoader` etc.) |
+| **Personagens** | Boneco articulado e mascote 3D; mãos com dedos, roupas, figurinos, rosto desenhado em textura (`atores.js`). **Sem esqueleto com pele** nem modelo importado (nenhuma ocorrência de `SkinnedMesh`, `GLTFLoader` etc.) |
 | **Expressões e boca** | `EXPRESSOES` (`atores.js:9`); pálpebras, íris, microsacadas, piscada; boca pelo volume e pelo centroide espectral da voz |
 | **Movimento do corpo** | Poses fluidas com atraso entre juntas (`poseFluida`, `atores.js:164`), antecipação, gestos de ênfase em palavras fortes, respiração |
 | **Câmeras** | Trilhos Catmull-Rom, dolly, órbita, câmera na mão, tremor, foco por plano (`diretor.js:7-17`); cada episódio gera planos (`cena.js`) |
 | **Efeitos** | Explosão, fumaça, onda de choque, areia, destroços, faíscas, fedor, poeira, cacos, chuva, raio, ondas do mar (`efeitos.js`, `cidade.js`, `mundo.js`) |
 | **Física** | Simples e pré-calculada (gravidade, quique com perda, parada no chão) (`efeitos.js:61`). Sem motor de física de terceiros |
-| **Água/fluido** | Mar: plano de ondas com espuma (`mundo.js:56-120`). Onda de melaço: **modelo próprio por episódio** (`videos/melaco/enchente.js`) |
+| **Água/fluido** | Mar: plano de ondas com espuma (`mundo.js:56-120`). Onda de líquido viscoso: **modelo próprio por episódio** (`videos/longo3d-B/enchente.js`) |
 | **Som** | `sons_cine.py` (efeitos e trilha em seções), mixagem com `sidechaincompress` e `loudnorm`, QA de áudio |
 | **Formatos** | 9:16 e 16:9; detecção em `serie.js:8` (`horizontal = larg > alt`); legendas e carimbos adaptados |
 
@@ -116,17 +116,17 @@ Medidas por `ffprobe` e por `aprovacao.json`. **Nota qa3d mede defeitos técnico
 
 | Fase | Vídeo | Formato / duração / q/s | O que demonstra |
 |---|---|---|---|
-| 2D inicial (21/11) | `onibus`, `ok`, `sessenta`, `bissexto` | 9:16, 47–60 s, 30 q/s | motor original; personagem SVG; legenda por palavra |
-| 2D longo | `metrico` | 16:9, 8:18, 30 q/s | o 2D já fazia 16:9 longo; **sem** câmera por quadros-chave (0 ocorrências de `KCAM`/`camera` na página) |
-| 2D evoluído | `sono`, `blink`, `bocejo` | 9:16, 43–73 s, 60 q/s | coruja v2, `cameraSoco`, `impacto()`, voz por fala |
-| 2D longo evoluído | `gui` | 16:9, 7:34, 60 q/s | `CAPITULOS`, várias vozes; página de 131 KB |
-| **Piloto 3D** | `baleia` — *The Day Oregon Blew Up a Whale* | 9:16, 26,1 s, 60 q/s | primeiro uso do motor 3D: praia, mar, baleia, dinamite, explosão com destroços; qa3d 100; "Antes x Depois" lado a lado. Observação: `docs/3d/4` fala em 26,6 s (versão anterior à final); o MP4 final tem 26,08 s |
-| 3D | `emus` — *The War Australia Lost to Birds* | 9:16, 31,9 s | campo, emus, caminhão, metralhadora; qa3d 100 |
-| 3D | `zebra` | 9:16, 33,6 s | vaca com listras pintadas, moscas (`bichos.js`); qa3d 100 |
-| **Teste 16:9** | `maratona` — *1904 Marathon (16x9 test)* | 16:9, 40,7 s | primeiro teste de tela larga em 3D (o roteiro é cortado por `TESTE_ATE`); qa3d 100 |
-| **Longo 3D** | `torre` — *The Skyscraper* | 16:9, 6:21 | cidade, torre sobre pernas, chuva, raio; 141 linhas de `roteiro.py`; qa3d 96 |
-| 3D Shorts | `geada`, `muro`, `fedor` | 9:16, 36,8–39,3 s | série "True Disasters"; qa3d 100/95/100 |
-| **Longo 3D mais recente** | `melaco` — *The Molasses Flood* | 16:9, 8:06,8, 60 q/s | 10 capítulos, 81 falas, 2 vozes, quadro-negro animado, onda de melaço com modelo próprio, qa3d 100 |
+| 2D inicial (21/11) | `short2d-01`, `short2d-03`, `short2d-02`, `short2d-04` | 9:16, 47–60 s, 30 q/s | motor original; personagem SVG; legenda por palavra |
+| 2D longo | `longo2d-A` | 16:9, 8:18, 30 q/s | o 2D já fazia 16:9 longo; **sem** câmera por quadros-chave (0 ocorrências de `KCAM`/`camera` na página) |
+| 2D evoluído | `short2d-08`, `short2d-09`, `short2d-12` | 9:16, 43–73 s, 60 q/s | mascote v2, `cameraSoco`, `impacto()`, voz por fala |
+| 2D longo evoluído | `longo2d-B` | 16:9, 7:34, 60 q/s | `CAPITULOS`, várias vozes; página de 131 KB |
+| **Piloto 3D** | `piloto3d` | 9:16, 26,1 s, 60 q/s | primeiro uso do motor 3D: praia, mar, baleia, dinamite, explosão com destroços; qa3d 100; "Antes x Depois" lado a lado. Observação: `docs/3d/4` fala em 26,6 s (versão anterior à final); o MP4 final tem 26,08 s |
+| 3D | `short3d-02` | 9:16, 31,9 s | campo, emus, caminhão, metralhadora; qa3d 100 |
+| 3D | `short3d-03` | 9:16, 33,6 s | vaca com listras pintadas, moscas (`bichos.js`); qa3d 100 |
+| **Teste 16:9** | `teste16x9` | 16:9, 40,7 s | primeiro teste de tela larga em 3D (o roteiro é cortado por `TESTE_ATE`); qa3d 100 |
+| **Longo 3D** | `longo3d-A` | 16:9, 6:21 | cidade, torre sobre pernas, chuva, raio; 141 linhas de `roteiro.py`; qa3d 96 |
+| 3D Shorts | `short3d-04`, `short3d-05`, `short3d-06` | 9:16, 36,8–39,3 s | série temática; qa3d 100/95/100 |
+| **Longo 3D mais recente** | `longo3d-B` | 16:9, 8:06,8, 60 q/s | 10 capítulos, 81 falas, 2 vozes, quadro-negro animado, onda de líquido viscoso com modelo próprio, qa3d 100 |
 
 Diferenças visuais e técnicas **observáveis** entre 2D e 3D: ver `COMPARATIVO_2D_VS_3D.md`. O relatório do próprio projeto mede, num par comparável: maior trecho parado 1,43 s (Short 2D "bocejo") contra 0,10 s (piloto 3D), quadros quase parados 13,7 % contra 0,8 %.
 
@@ -152,11 +152,11 @@ Diferenças visuais e técnicas **observáveis** entre 2D e 3D: ver `COMPARATIVO
 | Perspectiva real, sombras, DOF, AO, desfoque de movimento | **Comprovada** (código + quadros gravados) | `base.js:73-182`; vídeos 3D |
 | Menos imagem parada e mais mudança por segundo | **Comprovada em um par** (2D "bocejo" × 3D "baleia") e em todas as notas qa3d dos 3D | `docs/3d/4`; `aprovacao.json` |
 | Narração inteligível na mixagem final | **Medida** (95–98,6 % reconhecido pelo faster-whisper em todos os 3D) | `audio.json` |
-| Voz acima da música e efeitos | **Medida** no `melaco`: mediana 33,4 dB, piores 10 % ≥ 22,2 dB | `audio.json` do `melaco` |
-| Vídeo longo em partes | **Comprovada**: `torre` (6:21) e `melaco` (8:06,8) renderizados e montados | `animar.py:283-293`; MP4 |
+| Voz acima da música e efeitos | **Medida** no `longo3d-B`: mediana 33,4 dB, piores 10 % ≥ 22,2 dB | `audio.json` do `longo3d-B` |
+| Vídeo longo em partes | **Comprovada**: `longo3d-A` (6:21) e `longo3d-B` (8:06,8) renderizados e montados | `animar.py:283-293`; MP4 |
 | Boca guiada pelo áudio | **Implementada** (RMS e centroide); eficácia visual depende de olho humano | `animar.py:121-139` |
 | Aumento de visualizações / retenção real | **Não comprovado**: nenhum dado de audiência foi analisado | — |
-| Capacidade de 7 Shorts e 7 horizontais por semana | **Não comprovada** (a própria diretriz diz isso: `docs/DIRETRIZ-MUNGO-WHY.md:22`) | — |
+| Capacidade de 7 Shorts e 7 horizontais por semana | **Não comprovada** (a própria diretriz editorial diz isso) | — |
 | Modelos "mais bonitos" que animação de estúdio | **Não é objetivo**: o estilo é "brinquedo" (`docs/3d/3:54`) | — |
 
 ## 10. Limitações e pendências (fatos do código e dos documentos)
@@ -173,12 +173,12 @@ Diferenças visuais e técnicas **observáveis** entre 2D e 3D: ver `COMPARATIVO
 **Não implementado / não encontrado**
 - Importação de modelos externos (glTF/FBX), animação por esqueleto, motor de física de terceiros.
 - Sincronia labial por fonema/visema.
-- Integração do modo 3D nas skills: as 3 `SKILL.md`, `README.md` e `CLAUDE.md` **não mencionam o motor 3D** (têm a data original de 21/11). A documentação 3D está em `docs/3d/` e `docs/DIRETRIZ-MUNGO-WHY.md`.
+- Integração do modo 3D nas skills: as 3 `SKILL.md`, `README.md` e `CLAUDE.md` **não mencionam o motor 3D** (têm a data original de 21/11). A documentação 3D está em `docs/3d/` e a diretriz editorial privada.
 - `faster-whisper` ausente do `requirements.txt`.
 - QA em lote dos vídeos 2D antigos com o `qa3d.py` (só um 2D foi comparado).
 
 **Experimental / específico de episódio**
-- `videos/melaco/enchente.js` (onda de melaço), `videos/torre/cenarios.js` e `videos/melaco/cenarios.js`: código de episódio, não parte do motor comum.
+- `videos/longo3d-B/enchente.js` (onda de líquido viscoso), `videos/longo3d-A/cenarios.js` e `videos/longo3d-B/cenarios.js`: código de episódio, não parte do motor comum.
 - Amostras de narrador (`videos/vozes-narrador/`).
 - O verificador de retenção e os pesos do `qa3d.py` foram definidos pelo autor do motor (`docs/3d/4:32`); são heurísticas, não ciência validada.
 
@@ -192,4 +192,4 @@ Diferenças visuais e técnicas **observáveis** entre 2D e 3D: ver `COMPARATIVO
 
 ## 12. Evidências citadas (índice)
 
-`README.md`, `docs/04_VIDEO_ANIMADO.md`, `docs/3d/1`–`5`, `docs/DIRETRIZ-MUNGO-WHY.md`, `.claude/skills/*/SKILL.md`, `motor/animar.py`, `motor/vozes.py`, `motor/qa3d.py`, `motor/qa_audio.py`, `motor/retencao.py`, `motor/sons_cine.py`, `motor/motor3d/*.js`, `videos/*/roteiro.py`, `videos/*/cena.js`, `videos/*/saida/aprovacao.json` e `audio.json`, `backups/*`, saídas MP4 medidas por `ffprobe`.
+`README.md`, `docs/04_VIDEO_ANIMADO.md`, `docs/3d/1`–`5`, a diretriz editorial privada, `.claude/skills/*/SKILL.md`, `motor/animar.py`, `motor/vozes.py`, `motor/qa3d.py`, `motor/qa_audio.py`, `motor/retencao.py`, `motor/sons_cine.py`, `motor/motor3d/*.js`, `videos/*/roteiro.py`, `videos/*/cena.js`, `videos/*/saida/aprovacao.json` e `audio.json`, `backups/*`, saídas MP4 medidas por `ffprobe`.
