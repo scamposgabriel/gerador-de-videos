@@ -1,0 +1,28 @@
+# Mudanças
+
+## 0.5.0 — 07/12/2026
+
+### Adicionado
+- Modo `composicao`: cada cena escolhe 2D, 3D ou híbrido, em um módulo JavaScript próprio.
+- Bibliotecas de animação, motion design, enquadramento, câmera, palco 3D (pós-processamento), partículas e assets GLB.
+- Personagens independentes de marca: fantoche 2D (poses, boca, piscada) e ator 3D (esqueleto, morph targets, clipes).
+- Robô de exemplo "Orbi", original, gerado por código, e a marca `brand/orbi`.
+- Narração: provedor para áudio próprio, pronúncia, visemas do português e fechamento da boca nas pausas.
+- Efeitos `riser`, `impacto`, `brilho`, `clique`, `ambiente`; mixagem com ducking e limitador.
+- Gravação em segmentos com cache por conteúdo, paralelismo, retomada e modos `preview`, `homologacao`, `producao`.
+- QA em dimensões separadas; aprovação artística sempre humana.
+- Plataforma `vertical_universal`; vídeo horizontal com layout próprio.
+- Comandos `novo`, `validar`, `storyboard`, `preview`, `cena`, `folha`, `retomar`, `status`, `exportar`, `testar`,
+  `camadas-boca`, `gerar-personagem3d`.
+- Skill `direcao-de-arte`, guia `docs/07_MODO_COMPOSICAO.md`, exemplo `episodes/exemplo-composicao`, testes Python e Node.
+
+### Corrigido (encontrado pelos testes deste ciclo, no modo novo)
+- O último quadro podia ser cortado ao juntar áudio e imagem quando a duração não era múltipla do quadro.
+- Contorno de texto em movimento mudava entre gravações iguais: a foto passou a esperar a pintura terminar.
+
+### Sem mudança de comportamento
+- Motor clássico, perfil híbrido experimental, gravador de tutoriais e Creative Intelligence continuam como antes.
+
+### Experimental ou pendente
+- Voz local Piper (não testada). Alinhamento forçado de fonemas (não existe). Windows no modo composição (não testado).
+- Biblioteca de música, física, cabelo/tecido, motion capture: não existem.

@@ -1,6 +1,6 @@
 ---
 name: roteirista
-description: Cria roteiro original e storyboard estruturados em YAML para vídeos animados 2D com gancho, narrativa, texto de capa, título, legendas e indicações visuais. Verifica afirmações factuais antes de narrar.
+description: Cria roteiro original e storyboard estruturados em YAML para vídeos animados 2D, 3D ou híbridos com gancho, narrativa, texto de capa, título, legendas e indicações visuais. Verifica afirmações factuais antes de narrar.
 ---
 
 # Roteirista — motor genérico
@@ -16,6 +16,11 @@ Produza pesquisa e roteiro originais, sem copiar referência. Entrada: briefing 
 6. Uma ideia por cena e texto grande; sincronizar animações com palavras-chave.
 7. Ajuste duração pela narrativa, não acelerando artificialmente a voz para forçar segundos.
 8. Mostre texto e proposta ao usuário para aprovação antes de gerar cenas e chamar API externa.
+
+## Modo composição
+Para cada cena indique `tecnica` (2d, 3d, hibrido) e **por que** ela explica melhor assim: 3D só quando profundidade,
+anatomia ou personagem articulado ajudam. Descreva em `visual` a ação, o enquadramento e a mudança que acontece na
+palavra-chave. Ritmo natural: 2,4 a 3,2 palavras por segundo. Contratos em `docs/07_MODO_COMPOSICAO.md`.
 
 ## Marcas
 `brand/lumi` é o exemplo genérico. `brand/lia` demonstra uma marca editorial diferente. Cada nova marca requer assets originais e declaração de direitos.

@@ -1,9 +1,15 @@
 ---
 name: gerador-de-video
-description: Produz vídeos animados 2D com o motor determinístico engine/: lê contratos YAML, prepara narração, renderiza H.264/AAC, capa e QA técnico. Use quando pedirem para fazer vídeo, renderizar episódio, gerar capa ou conferir MP4.
+description: Produz vídeos animados 2D, 3D ou híbridos com o motor determinístico engine/: lê contratos YAML, prepara narração, renderiza H.264/AAC, capa e QA técnico. Use quando pedirem para fazer vídeo, renderizar episódio, gerar capa ou conferir MP4.
 ---
 
-# Gerador de vídeo — engine v0.4
+# Gerador de vídeo — engine v0.5
+
+## Qual motor
+- Episódio com `scenes/pagina.html`: motor clássico, seção abaixo.
+- Cenas com técnica própria, personagem 3D, câmera, formato horizontal: **modo composição**, siga
+  `docs/07_MODO_COMPOSICAO.md` (contratos, API e limites). Comandos: `novo`, `validar`, `preview`, `folha`, `cena`,
+  `episodio`, `retomar`, `status`, `exportar`. Depois de gerar, passe pela skill `direcao-de-arte`.
 
 Leia `CLAUDE.md` e `docs/04_VIDEO_ANIMADO.md`. **O motor atual é `engine/`**. `motor/gravar.py` é um subsistema legado de tutoriais, não é o renderizador de Reels.
 
@@ -30,9 +36,9 @@ A skill Roteirista fornece texto e storyboard; a página HTML/JS implementa o vi
 6. Ouça com o usuário: o motor não certifica naturalidade da fala, ciência, humor nem retenção.
 7. Não publique automaticamente. Não use serviços pagos sem autorização.
 
-**Padrão:** animação 2D vetorial, 1080×1920, 30 FPS; voz Edge TTS (não oficial), efeitos originais, sem música por padrão. Personagens genéricos Lumi e Lia em SVG; não trazer Zé/cliente para repo público.
+**Padrão do motor clássico:** animação 2D vetorial, 1080×1920, 30 FPS; voz Edge TTS (não oficial), efeitos originais, sem música por padrão. Personagens genéricos Lumi e Lia em SVG; não trazer Zé/cliente para repo público.
 
-Para vídeo horizontal, validar plataforma e composição antes de afirmar compatibilidade. Não prometer 3D de produção sem validar o perfil experimental.
+Para vídeo horizontal use o modo composição (`--formato youtube_longo`) e confira os quadros: o layout precisa ser próprio, não recorte. Só prometa o que a tabela de `docs/07_MODO_COMPOSICAO.md` marca como pronto.
 
 As saídas `output/` ficam fora do Git; para demonstrar um MP4 público, gerar e publicar em Release somente com autorização.
 
