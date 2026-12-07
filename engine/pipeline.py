@@ -16,7 +16,8 @@ from .qa import manifest_qa, text_qa, video_qa
 from .renderer import render
 from .shared.config import ler_yaml, plataforma, producao
 from .shared.contracts import ContratoInvalido, cruzar_roteiro_storyboard, exigir
-from .shared.paths import BRAND, RAIZ, pasta_trabalho, relativo, sha256
+from .shared.paths import RAIZ, pasta_trabalho, relativo, sha256
+from .shared.project import marca_dir, projeto_de
 
 
 def carregar(pasta: Path) -> dict:
@@ -36,8 +37,8 @@ def carregar(pasta: Path) -> dict:
     return ep
 
 
-def dados_marca(nome: str) -> dict:
-    pasta = BRAND / nome
+def dados_marca(nome: str, projeto: Path = RAIZ) -> dict:
+    pasta = marca_dir(projeto, nome)
     m = ler_yaml(pasta / "marca.yaml")
     return {"nome": m["nome"], "cores": m.get("cores", {}), "fundo_claro": m.get("fundo_claro"), "fundo_escuro": m.get("fundo_escuro"),
             "poses_url": (pasta / m["poses_pasta"]).as_uri(), "prefixo_pose": m.get("prefixo_pose", ""), "extensao_pose": m.get("extensao_pose", "png"),
@@ -47,13 +48,15 @@ def dados_marca(nome: str) -> dict:
 def preparar(pasta: Path, refazer_vozes=False) -> tuple[dict, dict, dict, dict, dict]:
     ep = carregar(pasta)
     story, roteiro = ep["storyboard"], ep["roteiro"]
+    if (story.get("producao") or {}).get("motor") == "composicao":
+        raise ContratoInvalido("episódio no modo composicao: use engine.produce (o comando `episodio` já faz isso)")
     plat = plataforma(story["plataforma"])
     prod = producao(story.get("producao"))
     plat['fps'] = prod.get('fps', plat['fps'])
     voz = tts.provedor(roteiro["voz"])
     audios = voz.sintetizar([{"id": c["id"], "narracao": c["narracao"]} for c in roteiro["cenas"]],
                             pasta / "assets" / "narracao", refazer_vozes)
-    dados = {"plataforma": plat, "marca": dados_marca(ep["briefing"]["marca"]), "storyboard": story, "titulo": roteiro["titulo"]}
+    dados = {"plataforma": plat, "marca": dados_marca(ep["briefing"]["marca"], projeto_de(pasta)), "storyboard": story, "titulo": roteiro["titulo"]}
     pausas = {c["cena"]: c.get("pausa_depois_s", 0) for c in story["cenas"]}
     TL = timeline.construir(roteiro, audios, story["tempos"], dados, pausas)
     if prod['motor'] != '2d':
@@ -61,6 +64,11 @@ def preparar(pasta: Path, refazer_vozes=False) -> tuple[dict, dict, dict, dict, 
         for c in TL['cenas']:
             c['amp'], c['ampFps'] = envelope(audios[c['id']]['wav']), 60
     return ep, plat, prod, audios, TL
+
+
+def composicao(pasta: Path) -> bool:
+    story = ler_yaml(Path(pasta) / "scenes" / "storyboard.yaml")
+    return (story.get("producao") or {}).get("motor") == "composicao"
 
 
 def fotos(pasta: Path, instantes: list[float]) -> list[Path]:
