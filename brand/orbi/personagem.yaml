@@ -1,0 +1,4 @@
+# Contrato do personagem 3D: arquivo GLB local e, se preciso, os nomes de clipes/morph targets do modelo.
+modelo3d:
+  arquivo: modelo/orbi.glb
+  cabeca: cabeca
