@@ -85,3 +85,5 @@ Leia `docs/06_MOTOR_HIBRIDO.md` antes de usá-lo. O padrão segue 2D; use `produ
   custo estimado por episódio; conferir termos de uso comercial e a exigência de avisar que a voz é sintética.
 - Opções sem custo: `piper` (local, implementado) e `arquivo` (gravação própria); Kokoro não está implementado. A licença é
   de cada modelo e voz, inclusive da voz usada como base: leia a ficha antes de monetizar.
+- No Windows há também `windows` (vozes do sistema, offline). Os termos de uso comercial dessas vozes não foram verificados:
+  trate como voz de teste até conferir (`docs/10_LICENCAS_E_REQUISITOS.md`).
