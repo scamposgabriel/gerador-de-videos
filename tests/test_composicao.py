@@ -121,6 +121,15 @@ def test_pronuncia_so_muda_a_fala():
     assert tts.aplicar_pronuncia("Modelo 3D e 3Dx", {"3D": "três dê"}) == "Modelo três dê e 3Dx"
 
 
+def test_legenda_volta_a_grafia_original():
+    faladas = [{"t": 0.0, "d": 0.3, "w": "Modelo"}, {"t": 0.4, "d": 0.2, "w": "três"}, {"t": 0.7, "d": 0.2, "w": "dê."},
+               {"t": 1.0, "d": 0.2, "w": "três"}]
+    r = composition.grafia_original(faladas, {"3D": "três dê"}, "Modelo 3D. três")
+    assert [p["w"] for p in r] == ["Modelo", "3D", "três"]
+    assert r[1]["t"] == 0.4 and r[1]["d"] == 0.5
+    assert composition.grafia_original(faladas, None, "x") == faladas
+
+
 # ---------------------------------------------------------------- áudio
 def test_mixagem_respeita_pico_e_gera_trilhas(tmp_path):
     voz = tmp_path / "v.wav"

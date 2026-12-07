@@ -3,6 +3,7 @@
 Os dados de fala (palavras, visemas, amplitude) vão dentro de cada cena. Quando o storyboard fixa `duracao_s` e
 `ini_s`, a fala precisa caber: se não couber, é erro (nunca aceleramos a voz).
 """
+import re
 from pathlib import Path
 
 from .audio import visemes
@@ -36,6 +37,26 @@ def validar_cenas(storyboard: dict, pasta: Path) -> list[str]:
     return erros
 
 
+def _chave(palavra: str) -> str:
+    return "".join(ch for ch in palavra.lower() if ch.isalnum())
+
+
+def grafia_original(palavras: list[dict], tabela: dict | None, texto: str) -> list[dict]:
+    """A voz recebe a grafia de pronúncia; a legenda precisa da original. Junta as palavras faladas de cada troca em uma só."""
+    saida = list(palavras)
+    for de, para in (tabela or {}).items():
+        alvo = [k for k in map(_chave, str(para).split()) if k]
+        restam = len(re.findall(rf"(?<!\w){re.escape(de)}(?!\w)", texto))
+        i = 0
+        while alvo and restam and i + len(alvo) <= len(saida):
+            trecho = saida[i:i + len(alvo)]
+            if [_chave(p["w"]) for p in trecho] == alvo:
+                saida[i:i + len(alvo)] = [{"t": trecho[0]["t"], "d": round(trecho[-1]["t"] + trecho[-1]["d"] - trecho[0]["t"], 3), "w": de}]
+                restam -= 1
+            i += 1
+    return saida
+
+
 def construir(roteiro: dict, storyboard: dict, audios: dict, dados: dict) -> dict:
     sb = {c["cena"]: c for c in storyboard["cenas"]}
     cfg = storyboard.get("tempos", {})
@@ -53,7 +74,8 @@ def construir(roteiro: dict, storyboard: dict, audios: dict, dados: dict) -> dic
         cenas.append({
             "id": c["id"], "cena": c["cena"], "tecnica": s["tecnica"], "modulo": s["modulo"], "params": s.get("params", {}),
             "transicao": s.get("transicao"), "ini": round(ini, 3), "voz_ini": voz_ini, "dur": round(a["dur"], 3),
-            "fim_fala": round(fim_fala, 3), "pausa_depois": pausa, "fala": c["narracao"], "palavras": palavras,
+            "fim_fala": round(fim_fala, 3), "pausa_depois": pausa, "fala": c["narracao"],
+            "palavras": grafia_original(palavras, (roteiro.get("voz") or {}).get("pronuncia"), c["narracao"]),
             "texto_tela": c.get("texto_tela", []), "visemas": trilha, "amp": envelope(a["wav"]), "ampFps": 60,
             "lipsync": {**info, **visemes.metricas(trilha, a["wav"], voz_ini)},
         })
