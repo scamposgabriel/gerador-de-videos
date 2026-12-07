@@ -1,0 +1,10 @@
+episodio: exemplo-mixagem
+titulo: "O som muda o clima"
+# voz offline do Windows. Em outro sistema, use por exemplo {provedor: edge, nome: pt-BR-FranciscaNeural, idioma: pt-BR}
+voz: {provedor: windows, nome: Maria, idioma: pt, ritmo: "+8%"}
+cenas:
+  - {id: "01", cena: suspense, objetivo: "clima de mistério", narracao: "Escute: este fundo avisa que algo vem aí."}
+  - {id: "02", cena: contagem, objetivo: "urgência", narracao: "Agora o tempo está acabando, segundo a segundo."}
+  - {id: "03", cena: caos, objetivo: "confusão", narracao: "E de repente tudo sai do controle."}
+  - {id: "04", cena: silencio, objetivo: "pausa dramática", narracao: "Então vem o silêncio, e só sobra a voz."}
+  - {id: "05", cena: comico, objetivo: "alívio", narracao: "No fim, uma graça para aliviar o susto."}

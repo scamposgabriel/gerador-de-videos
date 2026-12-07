@@ -1,0 +1,9 @@
+episodio: exemplo-short-3d
+titulo: "A vaca que queria ser famosa"
+# voz offline do Windows. Em outro sistema, use por exemplo {provedor: edge, nome: pt-BR-FranciscaNeural, idioma: pt-BR}
+voz: {provedor: windows, nome: Maria, idioma: pt, ritmo: "+8%"}
+cenas:
+  - {id: "01", cena: sonho, objetivo: "gancho", quem: mascote, narracao: "Esta vaca decidiu que queria ser famosa."}
+  - {id: "02", cena: plano, objetivo: "o plano", quem: mascote, narracao: "Ela pensou muito e teve uma ideia ousada."}
+  - {id: "03", cena: tinta, objetivo: "a virada", quem: mascote, narracao: "Pintou listras no corpo inteiro, uma por uma."}
+  - {id: "04", cena: fama, objetivo: "recompensa", quem: mascote, narracao: "Hoje ela é famosa. Como zebra."}

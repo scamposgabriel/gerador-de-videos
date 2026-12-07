@@ -1,0 +1,8 @@
+episodio: exemplo-short-3d
+# história inventada: não há afirmação sobre o mundo real. O único fato é sobre o próprio motor.
+afirmacoes:
+  - id: A1
+    texto: "A história é ficção e os atores e o cenário são gerados por código."
+    status: verificado
+    fontes:
+      - {titulo: "engine/web/cinema3d", url: "https://github.com/scamposgabriel/gerador-de-videos"}

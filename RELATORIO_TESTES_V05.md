@@ -1,7 +1,6 @@
 # Relatório de testes — integração v0.5 (cinema 3D no modo composição)
 
-Estado em 07/12/2026, branch `feature/integracao-engine-v05`. Cobre a integração (checkpoint 4). Skills, agentes e os
-exemplos genéricos restantes ainda não foram feitos e não estão testados.
+Estado em 07/12/2026, branch `feature/integracao-engine-v05`. Cobre a integração, as skills e os exemplos genéricos.
 
 ## Ambiente medido
 
@@ -16,8 +15,13 @@ Comando: `python -m pytest tests creative-intelligence/tests -q -rs`
 |---|---|---|---|
 | Antes da integração (linha de base) | 87 | 2 | 0 |
 | Depois da integração | 100 | 2 | 0 |
+| Depois das skills e dos exemplos | 108 | 2 | 0 |
 
-A diferença são os testes de `tests/test_cinema3d.py`. Os testes que já existiam não foram alterados.
+A diferença são os testes de `tests/test_cinema3d.py` e `tests/test_exemplos.py`. Os testes que já existiam não foram
+alterados. Os contratos dos 7 episódios do repositório (antigos e novos) validam com o código atual.
+
+`tests/test_exemplos.py` troca a voz por um sinal sintético, desenha quadros de verdade no navegador e aplica o QA de
+enquadramento e de câmera; **não codifica o MP4**. Os MP4 foram gravados à parte, pelos comandos abaixo.
 
 | O que os testes novos conferem | Tipo |
 |---|---|
@@ -45,7 +49,26 @@ O QA artístico é sempre humano e **não foi feito**.
 Defeitos achados olhando os quadros, que o QA não apontou: letreiro sobre a cabeça no horizontal e título escuro em fundo
 escuro. Os dois foram corrigidos. O QA não confere letreiros contra rostos nem contraste.
 
+## Demais exemplos (render real, fora do pytest) — ver `docs/09_EXEMPLOS.md`
+
+| Exemplo | Resultado |
+|---|---|
+| `exemplo-short-2d` (16,1 s) | QA aprovado |
+| `exemplo-short-3d` (14,9 s) | QA aprovado; uma fala com 1,78 palavra/s |
+| `exemplo-mixagem` (20 s) | QA aprovado; voz 22 dB acima do fundo (mediana), 10,4 dB no percentil 10 |
+| QA com defeito provocado | reprovado como esperado, código de saída 1 |
+| `retomar` no Short 3D | 11 de 11 segmentos do cache, 0 quadros novos, 7 s |
+
+No Short 3D, o QA aprovou uma versão em que o mascote tampava a vaca no close; só apareceu olhando os quadros e foi
+corrigido.
+
+Velocidade em 2D (3 s de prévia, 90 quadros): perfil CPU 67 s; com `VIDEO_PERFIL_WEBGL=gpu`, 11 s.
+
 ## Não executados
+
+- Skills e `AGENTS.md` numa sessão nova do Claude Code ou do Codex: foram só revisados e o teste confere os atalhos.
+- Render de `exemplo-composicao`, `teste-mini-video` e `saneamento-10s` com a voz Edge (rede): só contratos validados;
+  o motor clássico é coberto pelo teste da prova de conceito.
 
 - `tests/js/libs.test.mjs`: precisa de Node, que não está instalado.
 - Linux e macOS: nada foi rodado neles.

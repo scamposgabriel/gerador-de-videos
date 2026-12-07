@@ -1,0 +1,2 @@
+itens:
+  - {caminho: episodes/exemplo-short-2d/scenes/passo.js, tipo: cena-2d, origem: "código original deste repositório", licenca: "licença deste repositório"}

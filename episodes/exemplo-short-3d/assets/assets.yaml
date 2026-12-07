@@ -1,0 +1,2 @@
+itens:
+  - {caminho: episodes/exemplo-short-3d/scenes/fazenda.js, tipo: cena-3d, origem: "código original deste repositório", licenca: "licença deste repositório"}

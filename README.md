@@ -8,7 +8,9 @@ Crie vídeos animados **originais** para Reels, Shorts e TikTok a partir de um b
 
 Cada cena escolhe a própria técnica; personagem 3D articulado (GLB), câmera que enquadra na área segura, boca
 sincronizada, gravação em segmentos com cache e retomada, e QA em várias dimensões. Vertical e horizontal nativos.
-Exemplo: `episodes/exemplo-composicao`. Guia e limites: [docs/07_MODO_COMPOSICAO.md](docs/07_MODO_COMPOSICAO.md).
+Também há o **cinema 3D**: um mundo contínuo com várias câmeras, atores e cenários gerados por código, voz offline do
+Windows e trilha sintetizada. Exemplos com comando e resultado esperado: [docs/09_EXEMPLOS.md](docs/09_EXEMPLOS.md).
+Guia e limites: [docs/07_MODO_COMPOSICAO.md](docs/07_MODO_COMPOSICAO.md).
 Instalação com Claude Code ou Codex: [docs/08_CLAUDE_CODE_E_CODEX.md](docs/08_CLAUDE_CODE_E_CODEX.md).
 
 ```bash
@@ -30,7 +32,8 @@ python -m engine episodio episodes/exemplo-composicao --formato youtube_longo
 
 Pré-requisitos: Python **3.11 a 3.14**, Git, FFmpeg/FFprobe, Node 18+ (só para 3D/composição), Claude Code ou Codex (opcionais). Windows usa Edge; Mac/Linux usam o Chromium do Playwright.
 
-Onde o modo composição foi testado: macOS (Apple Silicon) localmente; Linux só pelo CI. **Windows ainda não foi testado nesse modo.**
+Onde o modo composição foi testado: macOS (Apple Silicon) localmente; Linux só pelo CI; Windows 11 (Edge, RTX 2060) em
+07/12/2026, ver [RELATORIO_TESTES_V05.md](RELATORIO_TESTES_V05.md). O cinema 3D só foi testado no Windows com GPU.
 
 ```bash
 git clone https://github.com/scamposgabriel/gerador-de-videos.git
@@ -75,6 +78,7 @@ Abra `claude` dentro da pasta do repositório. Skills são encontradas pelo Clau
 | `/engenharia-reversa` | Analisa gancho, cortes, ritmo, cores e hipóteses transferíveis |
 | `/roteirista` | Pesquisa factual, roteiro e storyboard YAML |
 | `/gerador-de-video` | Renderiza e confere o vídeo e a capa com o motor `engine/` |
+| `/direcao-de-arte` | Planeja composição, câmera e luz e revisa os quadros renderizados |
 
 Para projetos completos: **"Use o agente diretor-audiovisual para produzir um Reels sobre [tema]"**. A aprovação do roteiro e do envio a serviços externos permanece humana.
 
@@ -126,4 +130,5 @@ Código sob [MIT](LICENSE). Contribuições: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 
 ## Motor híbrido experimental
-Leia `docs/06_MOTOR_HIBRIDO.md` antes de escolher 3D/híbrido. O padrão segue 2D; use `producao: {motor: hibrido, fps: 60}` somente quando a cena exigir profundidade ou anatomia espacial, com página compatível. Teste o ambiente e o exemplo WebGL antes de prometer produção. Não publique nem gaste créditos sem aprovação. Esta base não inclui todo o motor documentado pelo Kiniss.
+Isto vale só para o perfil experimental `motor: hibrido` (no modo composição a técnica é livre por cena).
+Leia `docs/06_MOTOR_HIBRIDO.md` antes de usá-lo. O padrão segue 2D; use `producao: {motor: hibrido, fps: 60}` somente quando a cena exigir profundidade ou anatomia espacial, com página compatível. Teste o ambiente e o exemplo WebGL antes de prometer produção. Não publique nem gaste créditos sem aprovação. Esta base não inclui todo o motor documentado pelo Kiniss.

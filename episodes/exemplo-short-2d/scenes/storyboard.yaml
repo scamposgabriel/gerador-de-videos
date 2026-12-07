@@ -1,0 +1,32 @@
+episodio: exemplo-short-2d
+plataforma: vertical_universal
+pagina: compositor
+producao: {motor: composicao, fps: 30}
+tempos: {intro_s: 0.15, folga_s: 0.25, fim_s: 0.8}
+audio: {musica: false, efeitos: true}
+cenas:
+  - cena: gancho
+    tecnica: 2d
+    modulo: passo.js
+    params: {marca_do_passo: "3", titulo: "Três passos\npara um vídeo"}
+    visual: ["número grande e título já no primeiro quadro"]
+  - cena: ideia
+    tecnica: 2d
+    modulo: passo.js
+    params: {marca_do_passo: "1", titulo: "Uma ideia só"}
+    transicao: {tipo: deslizar, dur: 0.35}
+    visual: ["número 1 e o título do passo"]
+  - cena: cena
+    tecnica: 2d
+    modulo: passo.js
+    params: {marca_do_passo: "2", titulo: "Um desenho claro"}
+    transicao: {tipo: deslizar, dur: 0.35}
+    visual: ["número 2 e o título do passo"]
+  - cena: revisao
+    tecnica: 2d
+    modulo: passo.js
+    params: {marca_do_passo: "3", titulo: "Assista e corrija"}
+    transicao: {tipo: deslizar, dur: 0.35}
+    visual: ["número 3 e o título do passo"]
+capa: {titulo: "Três passos para um vídeo", instante_s: 1.2}
+entrega: {video: "Exemplo - Short 2D.mp4", capa: "Exemplo - Short 2D - capa.png"}

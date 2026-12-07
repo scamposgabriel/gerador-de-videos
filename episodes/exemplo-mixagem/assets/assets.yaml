@@ -1,0 +1,2 @@
+itens:
+  - {caminho: episodes/exemplo-mixagem/scenes/clima.js, tipo: cena-2d, origem: "código original deste repositório", licenca: "licença deste repositório"}

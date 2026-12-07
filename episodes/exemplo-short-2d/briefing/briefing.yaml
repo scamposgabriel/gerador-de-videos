@@ -1,0 +1,11 @@
+id: exemplo-short-2d
+titulo: "Três passos para um vídeo"
+tema: "Short 2D no modo composicao e demonstração do QA automático"
+nicho: "exemplo do motor"
+publico: "quem vai usar o motor"
+objetivo: "mostrar um curto 2D com texto, destaque animado e objeto principal conferido pelo QA"
+idioma: pt-BR
+plataformas: [vertical_universal]
+duracao_alvo_s: [8, 18]
+marca: orbi
+musica_de_fundo: false

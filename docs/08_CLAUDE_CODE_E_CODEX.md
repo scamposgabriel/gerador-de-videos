@@ -3,7 +3,8 @@
 ## 1. Pré-requisitos
 
 Git, Python 3.11 a 3.14, Node 18 ou mais novo (testado com 22), FFmpeg e FFprobe no `PATH`, internet para gerar
-narração nova (Edge TTS). Testado: macOS Apple Silicon (local) e Ubuntu (CI). Windows não foi testado no modo composição.
+narração nova (Edge TTS). Testado: macOS Apple Silicon (local), Ubuntu (CI) e Windows 11 com Edge e RTX 2060
+(07/12/2026; os testes em JavaScript não rodaram no Windows por falta de Node).
 
 ## 2. Instalar
 
@@ -61,6 +62,15 @@ O Codex não usa `.claude/agents/`; peça: `Leia .claude/agents/diretor-audiovis
 
 **Não testado:** as skills e o `AGENTS.md` não foram executados em uma sessão real do Codex nem em uma sessão nova do
 Claude Code neste ciclo. Os comandos do motor foram testados diretamente.
+
+**O que é de quem** (o motor não depende de nenhum agente, modelo ou conta):
+
+| Camada | Onde | Vale para |
+|---|---|---|
+| Regras do projeto e contratos | `AGENTS.md`, `docs/`, contratos YAML, `python -m engine` | qualquer agente ou pessoa |
+| Skills (uma fonte só) | `.claude/skills/`; atalhos em `.agents/skills/` | Claude Code e Codex |
+| Específico do Claude Code | `CLAUDE.md`, `.claude/agents/` | Claude Code |
+| Integrações opcionais | Edge TTS (voz), YouTube Data API, Higgsfield, vidIQ | só quem configurar |
 
 ## 5. Com materiais próprios (marca privada)
 

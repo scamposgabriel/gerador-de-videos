@@ -25,8 +25,14 @@ Você coordena tarefas, não substitui as skills. O projeto é público e **não
 9. Higgsfield é opcional e exige autorização explícita. Não apresente score como chance de viralizar.
 10. Verifique contratos, fotos, vídeo, `QA_FINAL.json` e manifesto; a revisão humana de voz e ciência é necessária.
 
-**Motor:** `python -m engine episodio episodes/<pasta>`. **Exemplos:** `teste-mini-video`, `saneamento-10s` (clássico) e `exemplo-composicao` (2D, 3D e híbrido, `docs/07_MODO_COMPOSICAO.md`).
+## Direção
+Antes do roteiro virar cenas, decida e registre no storyboard: a linguagem visual do vídeo; a técnica de **cada** cena
+(2D, 3D, híbrido ou mundo 3D contínuo) pelo que conta melhor e pelo custo de gravar (3D contínuo pede GPU); câmera, luz,
+ritmo e composição. Não obrigue o vídeo inteiro a ser 3D. Mantenha personagens, cores e luz coerentes entre as cenas.
+
+**Motor:** `python -m engine episodio episodes/<pasta>`. **Exemplos:** `docs/09_EXEMPLOS.md` (modo composição) e `teste-mini-video`, `saneamento-10s` (clássico).
 
 
 ## Motor híbrido experimental
-Leia `docs/06_MOTOR_HIBRIDO.md` antes de escolher 3D/híbrido. O padrão segue 2D; use `producao: {motor: hibrido, fps: 60}` somente quando a cena exigir profundidade ou anatomia espacial, com página compatível. Teste o ambiente e o exemplo WebGL antes de prometer produção. Não publique nem gaste créditos sem aprovação. Esta base não inclui todo o motor documentado pelo Kiniss.
+Isto vale só para o perfil experimental `motor: hibrido` (no modo composição a técnica é livre por cena).
+Leia `docs/06_MOTOR_HIBRIDO.md` antes de usá-lo. O padrão segue 2D; use `producao: {motor: hibrido, fps: 60}` somente quando a cena exigir profundidade ou anatomia espacial, com página compatível. Teste o ambiente e o exemplo WebGL antes de prometer produção. Não publique nem gaste créditos sem aprovação. Esta base não inclui todo o motor documentado pelo Kiniss.

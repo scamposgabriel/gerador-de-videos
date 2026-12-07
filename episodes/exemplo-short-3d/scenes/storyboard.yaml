@@ -1,0 +1,13 @@
+episodio: exemplo-short-3d
+plataforma: vertical_universal
+pagina: compositor
+producao: {motor: composicao, fps: 30, perfil_webgl: gpu, faixas_paralelas: 2}
+tempos: {intro_s: 0.15, folga_s: 0.25, fim_s: 0.9}
+audio: {musica: false, efeitos: true, trilha: cinema}
+cenas:
+  - {cena: sonho, tecnica: 3d, modulo: fazenda.js, continua: true, visual: ["vaca e mascote no campo, câmera aproxima"]}
+  - {cena: plano, tecnica: 3d, modulo: fazenda.js, continua: true, visual: ["close da vaca pensando"]}
+  - {cena: tinta, tecnica: 3d, modulo: fazenda.js, continua: true, visual: ["listras aparecem no corpo, da cabeça à cauda"]}
+  - {cena: fama, tecnica: 3d, modulo: fazenda.js, continua: true, visual: ["vaca listrada e o mascote comemorando"]}
+capa: {titulo: "A vaca famosa", instante_s: 1.0}
+entrega: {video: "Exemplo - Short 3D.mp4", capa: "Exemplo - Short 3D - capa.png"}
