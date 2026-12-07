@@ -66,16 +66,16 @@ Arquivos em `motor/motor3d/` (linhas não vazias entre parênteses):
 | Módulo | Linhas | Função comprovada |
 |---|---|---|
 | `base.js` | 182 | matemática, ruído com semente (mulberry32), materiais com luz de contorno, **pipeline de render** (ver seção 6) |
-| `atores.js` | 399 | boneco articulado (`criarHumano`), Mungo (`criarMungo`), poses, expressões, rosto desenhado em textura de canvas, boca guiada pelo som |
+| `atores.js` | 399 | boneco articulado (`criarHumano`), mascote (`criarMascote`), poses, expressões, rosto desenhado em textura de canvas, boca guiada pelo som |
 | `mundo.js` | 269 | céu em shader, sol e sombras, neblina, praia e mar (plano com ondas), nuvens, gaivotas, baleia, carro, caixas de dinamite, detonador |
 | `efeitos.js` | 202 | explosão (bola de fogo por shader de ruído, fumaça, onda de choque, areia, destroços com física pré-calculada), faíscas, fedor, poeira, cacos |
 | `diretor.js` | 214 | planos de câmera (Catmull-Rom, dolly, órbita), legendas e carimbos (HUD HTML sobre o canvas), **validação** automática de cada plano |
-| `serie.js` | 68 | identidade da série e fechamento do episódio (marca, selo "Find Mungo", `render(t)`) |
+| `serie.js` | 68 | identidade da série e fechamento do episódio (marca, selo de jogo recorrente, `render(t)`) |
 | `campo.js` | 182 | chão, árvores, cerca, casa, torcida, faixa, carro de 1904, emu, metralhadora |
 | `cidade.js` | 88 | quarteirões, torre sobre pernas, igreja, chuva, raio |
 | `bichos.js` | 88 | vaca/zebra com listras, moscas |
 
-Específicos de episódio (não fazem parte do motor): `videos/melaco/enchente.js` (onda de melaço), `videos/melaco/cenarios.js`, `videos/torre/cenarios.js`.
+Específicos de episódio (não fazem parte do motor): `videos/longo3d-B/enchente.js` (onda de líquido viscoso), `videos/longo3d-B/cenarios.js`, `videos/longo3d-A/cenarios.js`.
 
 **Não encontrado no código** (busca textual em `motor/motor3d` e `videos/*/*.js`): `GLTFLoader`, `.glb`, `SkinnedMesh`, `AnimationMixer`, bibliotecas de física (`rapier`, `cannon`). Ou seja: nada de modelos importados, esqueleto com pele, captura de movimento ou motor de física de terceiros.
 

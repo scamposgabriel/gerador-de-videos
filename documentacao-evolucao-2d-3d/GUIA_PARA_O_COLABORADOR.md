@@ -7,7 +7,7 @@ Documento curto, para ler primeiro. Os detalhes estão nos outros seis arquivos 
 - O gerador original **continua funcionando igual**. O 3D é um *modo a mais*, ligado por `CONFIG["motor3d"] = True` no `roteiro.py` do vídeo (`motor/animar.py:143`). Sem isso, o caminho 2D antigo roda como antes.
 - A ideia central do seu projeto foi **mantida**: o relógio é do gravador. A página só precisa responder a `render(t)`; o Python fotografa cada quadro e entrega ao ffmpeg. Foi isso que permitiu trocar o desenho 2D (HTML/SVG) por desenho 3D (WebGL/Three.js) sem refazer o resto.
 - Os arquivos do pacote original **não foram editados** (mesma data e hash de 21/11/2026): as 3 `SKILL.md`, `CLAUDE.md`, `README.md`, `qa.py`, `trilha.py`, `gravar.py`, `camada.js`, etc. As exceções são `motor/animar.py` e `motor/vozes.py`, que foram evoluindo (o `animar.py` ganhou +133/−13 linhas só no 3D).
-- O 3D **ainda não está descrito nas `SKILL.md`**. Quem usa o projeto precisa ler `docs/3d/` e `docs/DIRETRIZ-MUNGO-WHY.md`.
+- O 3D **ainda não está descrito nas `SKILL.md`**. Quem usa o projeto precisa ler `docs/3d/` e a diretriz editorial privada.
 
 ## 2. O que mudou, em uma tabela
 
@@ -54,7 +54,7 @@ Isto é **sugestão de caminho**, não algo que foi feito nem foi testado nesta 
 - `requirements.txt` não lista `faster-whisper`; versões do README (Python 3.14, Playwright 1.62) diferem da máquina que fez o 3D (Python 3.12.10, Playwright 1.65.2).
 - O 3D exige GPU/WebGL e Windows com Edge. Vozes usam Edge TTS, serviço não oficial.
 - Nota alta no `qa3d.py` significa "sem defeitos técnicos medidos". **Não prova audiência.** Nenhum dado de público foi analisado.
-- Não existem: importação de modelos externos, esqueleto com pele, captura de movimento, sincronia por fonema, nem motor de física de terceiros. A onda de melaço é um modelo próprio, não simulação de fluido.
+- Não existem: importação de modelos externos, esqueleto com pele, captura de movimento, sincronia por fonema, nem motor de física de terceiros. A onda de líquido viscoso é um modelo próprio, não simulação de fluido.
 - Cada episódio 3D precisa do seu `cena.js`.
 
 ## 6. Mapa de leitura (ordem sugerida)
@@ -70,7 +70,7 @@ Isto é **sugestão de caminho**, não algo que foi feito nem foi testado nesta 
 
 Arquivos de saída já prontos (não precisa gerar nada):
 
-- Piloto curto: `videos/baleia/saida/` (26 s, 9:16).
-- Longo 16:9: `videos/melaco/saida/` (8:06) e `videos/torre/saida/` (6:21).
+- Piloto curto: `videos/piloto3d/saida/` (26 s, 9:16).
+- Longo 16:9: `videos/longo3d-B/saida/` (8:06) e `videos/longo3d-A/saida/` (6:21).
 - Relatórios de qualidade: `aprovacao.json` e `audio.json` em cada pasta `saida/`.
 - Comparação "antes × depois" do piloto: `docs/3d/4-relatorio-2026-12-05.md`.
