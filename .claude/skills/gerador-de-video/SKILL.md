@@ -1,6 +1,6 @@
 ---
 name: gerador-de-video
-description: Produz vídeos animados 2D, 3D ou híbridos com o motor determinístico engine/: lê contratos YAML, prepara narração, renderiza H.264/AAC, capa e QA técnico. Use quando pedirem para fazer vídeo, renderizar episódio, gerar capa ou conferir MP4.
+description: "Produz vídeos animados 2D, 3D ou híbridos com o motor determinístico engine/: lê contratos YAML, prepara narração, renderiza H.264/AAC, capa e QA técnico. Use quando pedirem para fazer vídeo, renderizar episódio, gerar capa ou conferir MP4."
 ---
 
 # Gerador de vídeo — engine v0.5

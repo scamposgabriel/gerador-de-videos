@@ -285,3 +285,15 @@ def test_exportar_recusa_arquivo_alterado_depois_do_qa(tmp_path):
     (ep / "output" / "v.mp4").write_bytes(b"outro")
     with pytest.raises(RuntimeError, match="mudou depois do QA"):
         exportar(ep, tmp_path / "entrega2")
+
+
+def test_codex_enxerga_as_mesmas_skills_do_claude():
+    """`.agents/skills` (Codex) é só um atalho para `.claude/skills`: mesmos nomes e descrições, sem regra própria."""
+    import yaml
+    origem = {p.parent.name: p for p in (RAIZ / ".claude" / "skills").glob("*/SKILL.md")}
+    atalhos = {p.parent.name: p for p in (RAIZ / ".agents" / "skills").glob("*/SKILL.md")}
+    assert origem.keys() == atalhos.keys()
+    for nome, arq in atalhos.items():
+        a, o = (yaml.safe_load(x.read_text(encoding="utf-8").split("---")[1]) for x in (arq, origem[nome]))
+        assert (a["name"], a["description"]) == (o["name"], o["description"]) and a["name"] == nome
+        assert f".claude/skills/{nome}/SKILL.md" in arq.read_text(encoding="utf-8")

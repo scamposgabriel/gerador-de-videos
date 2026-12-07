@@ -6,7 +6,7 @@ Leia `README.md` e `CLAUDE.md`. Este repositório é **público**.
 - Para vídeo animado use `engine/` e contratos YAML.
 - Não use personagens/arquivos do repositório privado do Zé.
 - Rode `python -m pytest tests`, `node --test tests/js/*.test.mjs`, `python -m pytest creative-intelligence/tests` e, com navegador, `python -m engine poc`.
-- As skills ficam em `.claude/skills/*/SKILL.md` e o agente em `.claude/agents/`. Codex e outros agentes: leia o `SKILL.md` da etapa como instrução; não há cópia separada.
+- As skills ficam em `.claude/skills/*/SKILL.md` (fonte única) e o agente em `.claude/agents/`. `.agents/skills/` são atalhos para o Codex descobrir as mesmas skills; edite só a fonte.
 - O QA técnico é distinto de revisão editorial e de uma pontuação preditiva.
 - Não faça publicação em redes sociais, gastos com API ou envio externo sem autorização.
 

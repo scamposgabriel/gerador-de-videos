@@ -9,6 +9,7 @@ Crie vídeos animados **originais** para Reels, Shorts e TikTok a partir de um b
 Cada cena escolhe a própria técnica; personagem 3D articulado (GLB), câmera que enquadra na área segura, boca
 sincronizada, gravação em segmentos com cache e retomada, e QA em várias dimensões. Vertical e horizontal nativos.
 Exemplo: `episodes/exemplo-composicao`. Guia e limites: [docs/07_MODO_COMPOSICAO.md](docs/07_MODO_COMPOSICAO.md).
+Instalação com Claude Code ou Codex: [docs/08_CLAUDE_CODE_E_CODEX.md](docs/08_CLAUDE_CODE_E_CODEX.md).
 
 ```bash
 npm ci --ignore-scripts
