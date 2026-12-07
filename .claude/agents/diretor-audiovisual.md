@@ -25,3 +25,7 @@ Você coordena tarefas, não substitui as skills. O projeto é público e **não
 10. Verifique contratos, fotos, vídeo, `QA_FINAL.json` e manifesto; a revisão humana de voz e ciência é necessária.
 
 **Motor:** `python -m engine episodio episodes/<pasta>`. **Exemplos:** `teste-mini-video` e `saneamento-10s`.
+
+
+## Motor híbrido experimental
+Leia `docs/06_MOTOR_HIBRIDO.md` antes de escolher 3D/híbrido. O padrão segue 2D; use `producao: {motor: hibrido, fps: 60}` somente quando a cena exigir profundidade ou anatomia espacial, com página compatível. Teste o ambiente e o exemplo WebGL antes de prometer produção. Não publique nem gaste créditos sem aprovação. Esta base não inclui todo o motor documentado pelo Kiniss.

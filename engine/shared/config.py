@@ -19,7 +19,18 @@ def mesclar(base: dict, extra: dict) -> dict:
 
 
 def producao(extra: dict | None = None) -> dict:
-    return mesclar(ler_yaml(CONFIG / "production.yaml"), extra or {})
+    extra = extra or {}
+    mode = extra.get("motor", "2d")
+    if mode not in ("2d", "3d", "hibrido"):
+        raise ValueError("motor deve ser 2d, 3d ou hibrido")
+    defaults = ler_yaml(CONFIG / "production.yaml")
+    if mode != "2d":
+        defaults.update(navegador_args=["--enable-webgl", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"], densidade=1, faixas_paralelas=1)
+    cfg = mesclar(defaults, extra)
+    cfg["motor"] = mode
+    if "fps" in cfg and (type(cfg["fps"]) is not int or cfg["fps"] not in (24, 30, 60)):
+        raise ValueError("fps deve ser 24, 30 ou 60")
+    return cfg
 
 
 def plataforma(nome: str) -> dict:

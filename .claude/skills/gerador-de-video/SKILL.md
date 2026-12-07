@@ -32,6 +32,10 @@ A skill Roteirista fornece texto e storyboard; a página HTML/JS implementa o vi
 
 **Padrão:** animação 2D vetorial, 1080×1920, 30 FPS; voz Edge TTS (não oficial), efeitos originais, sem música por padrão. Personagens genéricos Lumi e Lia em SVG; não trazer Zé/cliente para repo público.
 
-Para vídeo horizontal, validar plataforma e composição antes de afirmar compatibilidade. Não prometer 3D.
+Para vídeo horizontal, validar plataforma e composição antes de afirmar compatibilidade. Não prometer 3D de produção sem validar o perfil experimental.
 
 As saídas `output/` ficam fora do Git; para demonstrar um MP4 público, gerar e publicar em Release somente com autorização.
+
+
+## Motor híbrido experimental
+Leia `docs/06_MOTOR_HIBRIDO.md` antes de escolher 3D/híbrido. O padrão segue 2D; use `producao: {motor: hibrido, fps: 60}` somente quando a cena exigir profundidade ou anatomia espacial, com página compatível. Teste o ambiente e o exemplo WebGL antes de prometer produção. Não publique nem gaste créditos sem aprovação. Esta base não inclui todo o motor documentado pelo Kiniss.

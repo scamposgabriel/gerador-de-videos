@@ -1,0 +1,6 @@
+<!doctype html><html><meta charset="utf-8"><style>body{margin:0;background:#162b38}canvas{width:100vw;height:100vh;display:block}#flat{position:absolute;inset:0;background:#f7f5ec;display:grid;place-items:center;font:bold 10vw system-ui;color:#182e35}#flat[hidden]{display:none}</style><canvas></canvas><div id="flat" hidden>2D + 3D</div><script type="module">
+import {palco,ator3d,plano,esfera} from '/engine/renderer/stage3d.js';
+let stage,actor,ball;
+window.iniciar=()=>{stage=palco(document.querySelector('canvas'));actor=ator3d();stage.scene.add(actor.root);ball=esfera(.35,0xe14f42);stage.scene.add(ball);return []};
+window.render=t=>{const time=Math.max(0,t);document.querySelector('#flat').hidden=!(time>=1&&time<2);actor.atuar(time,.4+.3*Math.sin(time*8));ball.position.set(Math.sin(time*2)*1.2,2.7+.2*Math.cos(time*3),0);plano(stage.camera,[4,2.5,7],[2,2.2,6],time/4);stage.desenhar()};
+</script></html>

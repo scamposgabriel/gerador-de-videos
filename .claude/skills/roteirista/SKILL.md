@@ -20,7 +20,11 @@ Produza pesquisa e roteiro originais, sem copiar referência. Entrada: briefing 
 ## Marcas
 `brand/lumi` é o exemplo genérico. `brand/lia` demonstra uma marca editorial diferente. Cada nova marca requer assets originais e declaração de direitos.
 
-`engine/` renderiza cenas programáticas HTML/SVG/JS; não é um serviço de vídeo generativo ou motor 3D. Saídas em MP4 + PNG + QA.
+`engine/` renderiza cenas programáticas HTML/SVG/JS; não é um serviço de vídeo generativo; o perfil WebGL experimental é documentado separadamente. Saídas em MP4 + PNG + QA.
 
 ## Retorno
 Roteiro original, storyboard, justificativa do gancho, referências, título de capa, legenda e ressalvas técnicas/editoriais.
+
+
+## Motor híbrido experimental
+Leia `docs/06_MOTOR_HIBRIDO.md` antes de escolher 3D/híbrido. O padrão segue 2D; use `producao: {motor: hibrido, fps: 60}` somente quando a cena exigir profundidade ou anatomia espacial, com página compatível. Teste o ambiente e o exemplo WebGL antes de prometer produção. Não publique nem gaste créditos sem aprovação. Esta base não inclui todo o motor documentado pelo Kiniss.

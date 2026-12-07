@@ -104,3 +104,7 @@ O motor é agnóstico à marca: `brand/<nome>/marca.yaml`, poses SVG/PNG, cores 
 `py motor/gravar.py videos/<pasta>` utiliza Edge no Windows para gravar tutoriais de páginas. A nova CLI de animação não altera esse subsistema. Veja [documentação de tutoriais](docs/01_COMO_FAZER_UM_VIDEO.md).
 
 Código sob [MIT](LICENSE). Contribuições: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+
+## Motor híbrido experimental
+Leia `docs/06_MOTOR_HIBRIDO.md` antes de escolher 3D/híbrido. O padrão segue 2D; use `producao: {motor: hibrido, fps: 60}` somente quando a cena exigir profundidade ou anatomia espacial, com página compatível. Teste o ambiente e o exemplo WebGL antes de prometer produção. Não publique nem gaste créditos sem aprovação. Esta base não inclui todo o motor documentado pelo Kiniss.

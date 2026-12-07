@@ -25,3 +25,7 @@ Não envie dados privados para APIs; nenhuma chamada paga sem autorização.
 Não altere `motor/gravar.py` quando o pedido tratar de vídeo animado. Não reintroduza o motor legado `motor/animar.py`.
 Arquivos finais vão para `output/`; MP4s não são versionados. Relatórios e contratos são versionáveis após sanitização.
 Reveja licença do Edge TTS para uso comercial; mantenha voz atrás da interface.
+
+
+## Motor híbrido experimental
+Leia `docs/06_MOTOR_HIBRIDO.md` antes de escolher 3D/híbrido. O padrão segue 2D; use `producao: {motor: hibrido, fps: 60}` somente quando a cena exigir profundidade ou anatomia espacial, com página compatível. Teste o ambiente e o exemplo WebGL antes de prometer produção. Não publique nem gaste créditos sem aprovação. Esta base não inclui todo o motor documentado pelo Kiniss.

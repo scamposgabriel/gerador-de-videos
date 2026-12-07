@@ -6,6 +6,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 from ..renderer.browser import abrir
+from ..renderer.local_scene import abrir_cena
 
 JS = """(Z) => { const out = [];
   const vis = (e) => { let op = 1; for (let x = e; x && x.nodeType === 1; x = x.parentElement || x.parentNode) { const cs = getComputedStyle(x);
@@ -34,8 +35,9 @@ async def _rodar(pagina: Path, TL: dict, plat: dict, prod: dict, passo: float):
     res, n = [], 0
     async with async_playwright() as pw:
         nav, _ = await abrir(pw, prod.get("navegador", "auto"), prod.get("navegador_args"))
-        pg = await (await nav.new_context(viewport={"width": plat["largura"], "height": plat["altura"]}, device_scale_factor=1)).new_page()
-        await pg.goto(pagina.resolve().as_uri()); await pg.wait_for_load_state("networkidle")
+        ctx = await nav.new_context(viewport={"width": plat["largura"], "height": plat["altura"]}, device_scale_factor=1)
+        pg, url = await abrir_cena(ctx, pagina, prod)
+        await pg.goto(url); await pg.wait_for_load_state("networkidle")
         await pg.evaluate("TL => iniciar(TL)", TL)
         ts = [round(i * passo, 2) for i in range(int(TL["total"] / passo) + 1)] + [-1]
         for t in ts:

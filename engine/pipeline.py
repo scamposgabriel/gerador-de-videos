@@ -49,12 +49,17 @@ def preparar(pasta: Path, refazer_vozes=False) -> tuple[dict, dict, dict, dict, 
     story, roteiro = ep["storyboard"], ep["roteiro"]
     plat = plataforma(story["plataforma"])
     prod = producao(story.get("producao"))
+    plat['fps'] = prod.get('fps', plat['fps'])
     voz = tts.provedor(roteiro["voz"])
     audios = voz.sintetizar([{"id": c["id"], "narracao": c["narracao"]} for c in roteiro["cenas"]],
                             pasta / "assets" / "narracao", refazer_vozes)
     dados = {"plataforma": plat, "marca": dados_marca(ep["briefing"]["marca"]), "storyboard": story, "titulo": roteiro["titulo"]}
     pausas = {c["cena"]: c.get("pausa_depois_s", 0) for c in story["cenas"]}
     TL = timeline.construir(roteiro, audios, story["tempos"], dados, pausas)
+    if prod['motor'] != '2d':
+        from .audio.envelope import envelope
+        for c in TL['cenas']:
+            c['amp'], c['ampFps'] = envelope(audios[c['id']]['wav']), 60
     return ep, plat, prod, audios, TL
 
 
@@ -136,7 +141,7 @@ def finalizar(pasta, ep, plat, prod, TL, r, video, capa) -> dict:
         "episodio": brief["id"], "gerado_em": manifesto["gerado_em"], "resultado_tecnico": geral,
         "video": qv, "textos": qt, "manifesto": qm, "ritmo_da_fala": timeline.ritmo(TL["cenas"]),
         "render": {"navegador": r["navegador"], "faixas_paralelas": r["faixas"], "quadros": r["quadros"], "segundos": r["segundos"],
-                   "textos_pequenos": r["textos_pequenos"]},
+                   "textos_pequenos": r["textos_pequenos"], "motor": prod.get("motor", "2d")},
         "pesquisa": [{"id": a["id"], "status": a["status"]} for a in ep["pesquisa"]["afirmacoes"]],
         "nao_verificado_por_maquina": [
             "naturalidade e pronúncia da narração (exige ouvir)", "fidelidade científica final (exige revisão humana das fontes)",
