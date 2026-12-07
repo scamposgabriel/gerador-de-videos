@@ -11,7 +11,8 @@ Responda em português. Sucesso técnico não é qualidade artística. API e lim
 - Uma ideia por cena. O que a pessoa precisa **ver** para entender sem som?
 - Primeiro quadro: o fenômeno ou o desafio já visível, sem tela de abertura.
 - Hierarquia: um assunto principal grande; título curto; no máximo um apoio.
-- Técnica: 2D para ideia, texto e diagrama; 3D para forma, volume, anatomia; híbrido quando rótulos precisam apontar para o 3D.
+- Técnica livre em qualquer duração e plataforma. Ponto de partida: 2D para ideia, texto e diagrama; 3D para lugar, ação,
+  volume e anatomia; híbrido quando rótulos precisam apontar para o 3D.
 - Vertical e horizontal têm layouts próprios (`ctx.layout.vertical`). Respeite `ctx.layout.safe`, a faixa da legenda e a coluna de botões.
 
 ## 2. Movimento

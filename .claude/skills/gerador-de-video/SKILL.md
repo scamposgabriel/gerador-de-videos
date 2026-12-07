@@ -3,7 +3,24 @@ name: gerador-de-video
 description: "Produz vídeos animados 2D, 3D ou híbridos com o motor determinístico engine/: lê contratos YAML, prepara narração, renderiza H.264/AAC, capa e QA técnico. Use quando pedirem para fazer vídeo, renderizar episódio, gerar capa ou conferir MP4."
 ---
 
-# Gerador de vídeo — engine v0.5
+# Gerador de vídeo — engine v0.5.1
+
+## Processo (vale para qualquer marca)
+
+1. **Linguagem por formato, não por tecnologia.** Curto (Reels, TikTok, Shorts): gancho no primeiro quadro, ritmo,
+   interação ou experimento quando fizer sentido, explicação objetiva, recompensa rápida, convite a comentar.
+   Longo: história com pergunta, desenvolvimento, personagens agindo, revelações progressivas e conclusão; nunca um
+   curto esticado nem uma sequência de cartões.
+2. **Técnica livre.** 2D, 3D, híbrido, personagens, cenários, diagramas e efeitos podem ser usados em qualquer duração
+   ou plataforma. Escolha cena a cena pelo que conta melhor. A identidade vem da marca (`brand/<nome>`), não do motor.
+3. **Arte aprovada por prévia.** Antes do render completo de uma direção nova, entregue prévia curta (10 a 20 s,
+   `--ate`) e opções de capa e espere a aprovação. Depois de aprovada, só peça nova prévia se a direção mudar muito.
+4. **Um master por proporção.** Um único vertical serve às redes verticais; o horizontal é outro layout. Não copie o
+   MP4 por plataforma e não ponha marca d'água ou elementos de interface das redes; respeite as zonas seguras.
+5. **Texto por plataforma.** Legenda da postagem, título, descrição, hashtags (poucas e específicas) e chamada são
+   escritos para cada rede, em `publicacao/` dentro do episódio, junto de capa, `.srt`, fontes e relatório de QA.
+6. **Revisão humana obrigatória antes de publicar:** ouvir a narração, testar experimentos no aparelho, conferir fontes,
+   licenças (inclusive a da voz: não presuma uso comercial) e a arte. O motor e o agente nunca publicam.
 
 ## Qual motor
 - Episódio com `scenes/pagina.html`: motor clássico, seção abaixo.
@@ -44,4 +61,5 @@ As saídas `output/` ficam fora do Git; para demonstrar um MP4 público, gerar e
 
 
 ## Motor híbrido experimental
-Leia `docs/06_MOTOR_HIBRIDO.md` antes de escolher 3D/híbrido. O padrão segue 2D; use `producao: {motor: hibrido, fps: 60}` somente quando a cena exigir profundidade ou anatomia espacial, com página compatível. Teste o ambiente e o exemplo WebGL antes de prometer produção. Não publique nem gaste créditos sem aprovação. Esta base não inclui todo o motor documentado pelo Kiniss.
+Isto vale só para o perfil experimental `motor: hibrido` (no modo composição a técnica é livre por cena).
+Leia `docs/06_MOTOR_HIBRIDO.md` antes de usá-lo. O padrão segue 2D; use `producao: {motor: hibrido, fps: 60}` somente quando a cena exigir profundidade ou anatomia espacial, com página compatível. Teste o ambiente e o exemplo WebGL antes de prometer produção. Não publique nem gaste créditos sem aprovação. Esta base não inclui todo o motor documentado pelo Kiniss.
