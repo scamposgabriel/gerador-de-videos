@@ -5,7 +5,7 @@ import { clamp, ease, prog, norm } from "./lib/anim.js";
 import { wordTime, captionBlocks, mouthAt } from "./lib/speech.js";
 import { el, svg, baseStyle } from "./lib/d2.js";
 
-let TL, LAYOUT, EVENTS = [], SCENES = [], CAPS = [], lastT = 0, CAPTION_ACTIVE = "#FFD84A";
+let TL, LAYOUT, EVENTS = [], SCENES = [], CAPS = [], CAPA = null, lastT = 0, relogio = 0, CAPTION_ACTIVE = "#FFD84A";
 
 function layoutFor(plat) {
   const W = plat.largura, H = plat.altura, z = plat.zonas_seguras || {}, vertical = H > W;
@@ -123,6 +123,30 @@ function renderCaptions(t) {
   }
 }
 
+// O navegador mantém poucos contextos WebGL (cerca de 16) e descarta os mais antigos: com muitas cenas 3D os quadros
+// saíam brancos. Acima do limite, cada cena 3D é montada quando vai ser desenhada e liberada depois.
+const MAX_VIVAS_3D = 2;                              // basta para uma transição (duas cenas no quadro)
+const tem3d = (s) => s.root.querySelector("canvas[data-webgl]") != null;
+
+function liberar(s) {
+  for (const c of s.root.querySelectorAll("canvas[data-webgl]")) c.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext();
+  s.root.textContent = "";
+  s.api = null;
+}
+
+async function montar(s) {
+  const antes = EVENTS.length, display = s.root.style.display;
+  s.root.style.display = "block";
+  s.ctx = sceneContext(s.cena, s.root);
+  const mod = await import(`/episode/${s.cena.modulo}`);
+  s.api = await mod.default(s.ctx);
+  if (!s.api || typeof s.api.render !== "function") throw new Error(`o módulo ${s.cena.modulo} não devolveu render(t)`);
+  await Promise.all([...s.root.querySelectorAll("img")].map((im) => im.decode().catch(() => { throw new Error("imagem não carregou: " + im.src); })));
+  if (s.montada) EVENTS.length = antes;               // os efeitos sonoros já foram agendados na primeira montagem
+  s.montada = true;
+  s.root.style.display = display;
+}
+
 window.iniciar = async (tl) => {
   TL = tl;
   EVENTS = []; SCENES = []; CAPS = [];
@@ -136,13 +160,12 @@ window.iniciar = async (tl) => {
   const overlay = el("div", "", "", stage); overlay.id = "overlay";
   const cover = el("div", "", "", stage); cover.id = "capa";
 
+  let cenas3d = 0;
   for (const cena of tl.cenas) {
-    const root = el("div", "", "", layer, "cena");
-    const ctx = sceneContext(cena, root);
-    const mod = await import(`/episode/${cena.modulo}`);
-    const api = await mod.default(ctx);
-    if (!api || typeof api.render !== "function") throw new Error(`o módulo ${cena.modulo} não devolveu render(t)`);
-    SCENES.push({ cena, root, ctx, api, vis: 0 });
+    const s = { cena, root: el("div", "", "", layer, "cena"), ctx: null, api: null, vis: 0, montada: false, usada: 0 };
+    await montar(s);
+    if (tem3d(s)) { s.e3d = true; if (++cenas3d > MAX_VIVAS_3D) liberar(s); }
+    SCENES.push(s);
   }
   SCENES.forEach((s, i) => {
     const tr = transitionOf(i);
@@ -160,7 +183,18 @@ window.iniciar = async (tl) => {
   buildCaptions(overlay);
   if (tl.dados.storyboard?.capa?.modulo) {
     const mod = await import(`/episode/${tl.dados.storyboard.capa.modulo}`);
-    await mod.default(sceneContext({ ...tl.cenas[0], params: tl.dados.storyboard.capa }, cover));
+    const montarCapa = () => mod.default(sceneContext({ ...tl.cenas[0], params: tl.dados.storyboard.capa }, cover));
+    await montarCapa();
+    CAPA = null;
+    if (cover.querySelector("canvas[data-webgl]")) {      // capa 3D: libera a memória e remonta só quando for fotografada
+      liberar({ root: cover });
+      CAPA = async () => {
+        const antes = EVENTS.length;
+        await montarCapa();
+        EVENTS.length = antes;
+        await Promise.all([...cover.querySelectorAll("img")].map((im) => im.decode().catch(() => {})));
+      };
+    }
   }
   await document.fonts.ready;
   await Promise.all([...document.images].map((im) => im.decode().catch(() => { throw new Error("imagem não carregou: " + im.src); })));
@@ -184,7 +218,10 @@ async function draw(t) {
   cover.style.display = isCover ? "block" : "none";
   layer.style.display = isCover ? "none" : "";
   overlay.style.display = isCover ? "none" : "";
-  if (isCover) return;
+  if (isCover) {
+    if (CAPA && !cover.firstChild) await CAPA();
+    return;
+  }
   for (let i = 0; i < SCENES.length; i++) {
     const s = SCENES[i];
     const trIn = transitionOf(i), trOut = i + 1 < SCENES.length ? transitionOf(i + 1) : null;
@@ -199,8 +236,14 @@ async function draw(t) {
     if (trOut && trOut.dur && t >= s.cena.fim - trOut.dur / 2) { fx = TRANSITIONS[trOut.tipo](prog(t, s.cena.fim - trOut.dur / 2, trOut.dur), trOut.foco).out; s.vis = 0.5; }
     applyFx(s.root, fx);
     s.root.style.zIndex = String(i + 1);
+    if (!s.api) await montar(s);
+    s.usada = ++relogio;
     await s.api.render(t);
   }
+  // libera as cenas 3D usadas há mais tempo (nunca as que estão no quadro atual)
+  const vivas = SCENES.filter((s) => s.e3d && s.api);
+  vivas.sort((a, b) => b.usada - a.usada);
+  for (const s of vivas.slice(MAX_VIVAS_3D)) if (!s.vis) liberar(s);
   const badge = overlay._badge;
   if (badge) {
     const cur = SCENES.find((s) => t >= s.cena.ini && t < s.cena.fim);

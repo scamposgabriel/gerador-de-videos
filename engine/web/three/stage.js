@@ -94,6 +94,7 @@ const hex = (h) => { const n = parseInt(String(h).replace("#", ""), 16); return 
 
 export function createStage(root, { W, H, background = ["#101a3a", "#070b1c"], glow = null, scale = 1, shadows = true, samples = 4 } = {}) {
   const canvas = document.createElement("canvas");
+  canvas.dataset.webgl = "1";                           // o compositor usa a marca para liberar o contexto
   root.appendChild(canvas);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, preserveDrawingBuffer: true, premultipliedAlpha: true });
   const w = Math.round(W * scale), h = Math.round(H * scale);

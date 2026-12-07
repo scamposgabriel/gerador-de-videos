@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gerador-de-videos-deterministico"
-version = "0.5.0"
+version = "0.5.1"
 description = "Motor genérico para vídeos animados 2D, 3D e híbridos, com narração e QA"
 readme = "README.md"
 requires-python = ">=3.11,<3.15"

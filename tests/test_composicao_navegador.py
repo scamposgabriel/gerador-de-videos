@@ -145,3 +145,39 @@ def test_orbi_versionado_e_o_que_o_codigo_gera(tmp_path):
     novo = tmp_path / "orbi.glb"
     gerar(novo)
     assert novo.read_bytes() == (RAIZ / "brand" / "orbi" / "modelo" / "orbi.glb").read_bytes()
+
+
+MODULO_COR = """
+import { createStage } from "/engine/web/three/stage.js";
+export default async function (ctx) {
+  const stage = createStage(ctx.root, { W: ctx.layout.W, H: ctx.layout.H, background: [ctx.params.cor, ctx.params.cor], samples: 2 });
+  stage.setCamera({ pos: [0, 0, 5], target: [0, 0, 0], fov: 30 });
+  ctx.sfx(ctx.ini + 0.1, "pop");
+  return { render() { stage.render({ vignette: 0, bloom: 0, ao: 0 }); } };
+}
+"""
+
+
+def test_muitas_cenas_3d_nao_perdem_o_contexto(tmp_path):
+    """O navegador descarta contextos WebGL antigos (limite perto de 16): as primeiras cenas saíam em branco."""
+    ep = criar(tmp_path)
+    n = 20
+    cores = ["#c02020" if i % 2 == 0 else "#2020c0" for i in range(n)]
+    rot = yaml.safe_load((ep / "scripts" / "roteiro.yaml").read_text(encoding="utf-8"))
+    story = yaml.safe_load((ep / "scenes" / "storyboard.yaml").read_text(encoding="utf-8"))
+    rot["cenas"], story["cenas"] = [], []
+    for i, cor in enumerate(cores):
+        voz_sintetica(ep / "assets" / "voz" / f"{i:02d}.wav", ["um"])
+        rot["cenas"].append({"id": f"{i:02d}", "cena": f"c{i}", "objetivo": "teste", "narracao": "um", "audio": f"assets/voz/{i:02d}.wav"})
+        story["cenas"].append({"cena": f"c{i}", "tecnica": "3d", "modulo": "cor.js", "visual": ["x"], "params": {"cor": cor, "legendas": False}})
+    (ep / "scenes" / "cor.js").write_text(MODULO_COR, encoding="utf-8")
+    (ep / "scripts" / "roteiro.yaml").write_text(yaml.safe_dump(rot, allow_unicode=True), encoding="utf-8")
+    (ep / "scenes" / "storyboard.yaml").write_text(yaml.safe_dump(story, allow_unicode=True), encoding="utf-8")
+    tl = produce.preparar(ep)["TL"]
+    meio = [round((c["ini"] + c["fim"]) / 2, 2) for c in tl["cenas"]]
+    ordem = [0, 1, n - 1, n // 2, 0]
+    fotos = produce.fotos(ep, [meio[i] for i in ordem], destino=tmp_path / "q", escala=0.15)
+    for i, foto in zip(ordem, fotos):
+        r, _, b = subprocess.run([ffmpeg(), "-v", "error", "-i", str(foto), "-vf", "crop=1:1:iw/2:ih/2", "-f", "rawvideo",
+                                  "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout[:3]
+        assert (r > b + 60) if i % 2 == 0 else (b > r + 60), f"cena {i}: pixel central ({r}, ?, {b})"

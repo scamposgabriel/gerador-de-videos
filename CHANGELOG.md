@@ -1,5 +1,20 @@
 # Mudanças
 
+## 0.5.1 — 07/12/2026
+
+### Corrigido
+- Vídeos com muitas cenas 3D (cerca de 16 ou mais) saíam com as primeiras cenas em branco: o navegador descartava os
+  contextos WebGL mais antigos. Cenas 3D agora são montadas quando vão ser desenhadas e liberadas depois (também gasta
+  muito menos memória). Teste: `test_muitas_cenas_3d_nao_perdem_o_contexto`.
+
+### Documentação e skills
+- Processo de produção por formato (linguagem, técnica livre, prévias, master único, texto por plataforma, revisão
+  humana) nas skills usadas por Claude Code e Codex.
+
+### Limitações conhecidas
+- Render 3D em 1080p usa só a CPU: um vídeo de 7 min leva horas num computador de 8 GB.
+- O motor não exporta `.srt` (gere a partir de `output/linha_do_tempo.json`).
+
 ## 0.5.0 — 07/12/2026
 
 ### Adicionado

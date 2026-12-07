@@ -113,6 +113,12 @@ quadros. Qualquer quadro precisa poder ser desenhado em qualquer ordem. Para ale
 
 Em cenas 3D, declare os objetos em `subjects(t)` com `screenRect(pontos, camera, W, H)`.
 
+**Muitas cenas 3D:** o navegador mantém poucos contextos WebGL. O compositor mantém vivas só as duas cenas 3D usadas
+por último e monta de novo quando precisa (mais um motivo para `render(t)` depender só de `t`; a montagem também deve
+ser determinística). Os efeitos sonoros são colhidos na primeira montagem.
+
+**Capa por módulo (`capa.modulo`):** o compositor não chama `render` da capa; desenhe já na montagem.
+
 **Legenda:** objetos declarados não podem ser tocados por ela (tolerância de 4 px). Posicione o conteúdo acima de
 `ctx.layout.contentBottom`; no horizontal a legenda fica bem mais alta que no vertical.
 
