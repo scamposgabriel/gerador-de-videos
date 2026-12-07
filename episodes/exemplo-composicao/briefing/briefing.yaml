@@ -1,0 +1,11 @@
+id: exemplo-composicao
+titulo: "Uma técnica por cena"
+tema: "Demonstração do modo composicao (2D, 3D e híbrido no mesmo vídeo)"
+nicho: "exemplo do motor"
+publico: "quem vai usar o motor"
+objetivo: "mostrar motion design 2D, personagem 3D articulado e composição híbrida com a mesma narração"
+idioma: pt-BR
+plataformas: [vertical_universal, youtube_longo]
+duracao_alvo_s: [8, 14]
+marca: orbi
+musica_de_fundo: false

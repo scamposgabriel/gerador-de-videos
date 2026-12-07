@@ -17,6 +17,7 @@ from playwright.async_api import async_playwright
 
 from ..shared.paths import ffmpeg
 from .browser import abrir
+from .local_scene import abrir_cena
 
 TEXTOS_PEQUENOS = """() => { const out = []; for (const e of document.querySelectorAll("body *")) { if (["SCRIPT", "STYLE"].includes(e.tagName)) continue;
   const t = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent.trim()).join(" ").trim();
@@ -27,11 +28,11 @@ async def _pagina(pw, pagina: Path, TL: dict, plat: dict, prod: dict):
     nav, nome = await abrir(pw, prod.get("navegador", "auto"), prod.get("navegador_args"))
     ctx = await nav.new_context(viewport={"width": plat["largura"], "height": plat["altura"]},
                                 device_scale_factor=prod.get("densidade", plat.get("densidade", 2)))
-    pg = await ctx.new_page()
+    pg, url = await abrir_cena(ctx, pagina, prod)
     erros = []
     pg.on("pageerror", lambda e: erros.append(str(e)))
     pg.on("console", lambda m: print("  página:", m.text, flush=True) if m.type in ("error", "warning") else None)
-    await pg.goto(pagina.resolve().as_uri())
+    await pg.goto(url)
     await pg.wait_for_load_state("networkidle")
     eventos = await pg.evaluate("TL => iniciar(TL)", TL)
     if erros:
@@ -53,7 +54,7 @@ async def _faixa(pw, pagina, TL, plat, prod, n0, n1, arq, progresso, k):
     ff = _ffmpeg_segmento(arq, plat, prod)
     fps = plat["fps"]
     for i in range(n0, n1):
-        await pg.evaluate(f"render({i / fps:.6f})")
+        await pg.evaluate("t => render(t)", i / fps)
         img = await pg.screenshot(type="jpeg", quality=int(prod.get("jpeg_qualidade", 95)))
         await asyncio.to_thread(ff.stdin.write, img)
         progresso[k] = i - n0 + 1
@@ -76,7 +77,9 @@ async def _relatar(progresso, total, ini, parar):
 async def video(pagina: Path, TL: dict, plat: dict, prod: dict, saida: Path, trabalho: Path, de=0.0, ate=None, faixas=None) -> dict:
     """Grava o vídeo SEM áudio. Devolve {eventos (sons pedidos pela página), navegador, segundos, faixas}."""
     fps = plat["fps"]
-    n0, n1 = round(de * fps), math.ceil((ate if ate is not None else TL["total"]) * fps)
+    n0, n1 = round(de * fps), math.ceil(min(ate if ate is not None else TL["total"], TL["total"]) * fps)
+    if n0 < 0 or n1 <= n0:
+        raise ValueError('intervalo de render inválido')
     faixas = max(1, min(int(faixas or prod.get("faixas_paralelas", 1)), (n1 - n0) // fps or 1))
     passo = math.ceil((n1 - n0) / faixas)
     cortes = [(n0 + k * passo, min(n1, n0 + (k + 1) * passo)) for k in range(faixas)]

@@ -1,0 +1,7 @@
+episodio: exemplo-composicao
+titulo: "Uma técnica por cena"
+voz: {provedor: edge, nome: pt-BR-FranciscaNeural, ritmo: "+0%", idioma: pt-BR, pronuncia: {"3D": "três dê"}}
+cenas:
+  - {id: "01", cena: ideia, objetivo: "apresentar a ideia com motion design", narracao: "Aqui, cada cena escolhe a própria técnica."}
+  - {id: "02", cena: personagem, objetivo: "personagem 3D articulado falando", narracao: "Oi! Eu sou o Orbi. Tenho esqueleto, gestos e um rosto que fala."}
+  - {id: "03", cena: mistura, objetivo: "composição híbrida", narracao: "E a legenda, a câmera e o som acompanham cada palavra."}

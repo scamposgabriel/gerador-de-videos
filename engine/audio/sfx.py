@@ -113,8 +113,49 @@ def poof():
     return sopro + baque * 0.8
 
 
+def riser(dur=1.0):
+    """Subida de tensão: ruído que abre o filtro + tom ascendente. Use só antes de uma revelação."""
+    n = int(dur * TAXA); u = np.linspace(0, 1, n); t = _t(dur)[:n]
+    ruido = _passa_baixa(_ruido(n, 17), 200 + 5000 * u ** 2) * u ** 2
+    tom = np.sin(2 * np.pi * np.cumsum(180 + 520 * u ** 2) / TAXA) * u ** 3 * 0.25
+    return (ruido * 0.9 + tom) * np.clip((1 - u) / 0.04, 0, 1)
+
+
+def impacto():
+    """Baque grave com cauda curta, para uma revelação."""
+    t = _t(0.9); n = len(t)
+    sub = np.sin(2 * np.pi * np.cumsum(45 + 75 * np.exp(-t * 14)) / TAXA) * _env(n, 0.003, 0.28)
+    corpo = _passa_baixa(_ruido(n, 19), 700) * _env(n, 0.001, 0.09)
+    return sub * 0.95 + corpo * 0.7
+
+
+def brilho(nota=88):
+    """Cintilar curto: três parciais em sequência (destaque visual)."""
+    out = np.zeros(int(0.7 * TAXA))
+    for k, semi in enumerate((0, 4, 7)):
+        t = _t(0.45); i = int(k * 0.055 * TAXA)
+        s = np.sin(2 * np.pi * _hz(nota + semi) * t) * _env(len(t), 0.002, 0.11)
+        out[i:i + len(s)] += s * (0.5 - 0.08 * k)
+    return out
+
+
+def clique():
+    t = _t(0.035); n = len(t)
+    return (_passa_baixa(_ruido(n, 23), 5000) * 0.6 + np.sin(2 * np.pi * 1500 * t)) * _env(n, 0.0008, 0.006) * 0.7
+
+
+def ambiente(dur=4.0):
+    """Ambiência grave e discreta ("sala escura"), sem melodia: não é música."""
+    n = int(dur * TAXA); t = np.arange(n) / TAXA
+    ar = _passa_baixa(_ruido(n, 29), 420) * (1 + 0.25 * np.sin(2 * np.pi * 0.23 * t)) * 1.6
+    grave = np.sin(2 * np.pi * 55 * t) * 0.22 + np.sin(2 * np.pi * 82.5 * t + 1.1) * 0.12
+    env = np.clip(np.minimum(t / 0.6, (dur - t) / 0.4), 0, 1)
+    return (ar + grave) * env * 0.5
+
+
 SONS = {"whoosh": whoosh, "pop": pop, "plim": plim, "tique": tique, "passo": passo, "carimbo": carimbo,
-        "arrulho": arrulho, "tremor": tremor, "beep": beep, "poof": poof}
+        "arrulho": arrulho, "tremor": tremor, "beep": beep, "poof": poof, "riser": riser, "impacto": impacto,
+        "brilho": brilho, "clique": clique, "ambiente": ambiente}
 
 
 def _bruto(evento: dict) -> np.ndarray:
@@ -123,8 +164,11 @@ def _bruto(evento: dict) -> np.ndarray:
         raise KeyError(f"efeito desconhecido: {nome} (há: {', '.join(SONS)})")
     if nome == "plim":
         return plim(evento.get("nota") or 84)
-    if nome in ("whoosh", "tremor"):
-        return SONS[nome](evento.get("dur", 0.5 if nome == "whoosh" else 1.2))
+    padrao = {"whoosh": 0.5, "tremor": 1.2, "riser": 1.0, "ambiente": 4.0}
+    if nome in padrao:
+        return SONS[nome](evento.get("dur") or padrao[nome])
+    if nome == "brilho":
+        return brilho(evento.get("nota") or 88)
     if nome == "beep":
         return beep(evento.get("nota") or 81, evento.get("dur", 0.12))
     return SONS[nome]()

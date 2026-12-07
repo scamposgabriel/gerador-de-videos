@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gerador-de-videos-deterministico"
-version = "0.4.0"
-description = "Motor genérico para animação 2D, narração e QA de vídeos verticais"
+version = "0.5.1"
+description = "Motor genérico para vídeos animados 2D, 3D e híbridos, com narração e QA"
 readme = "README.md"
 requires-python = ">=3.11,<3.15"
 authors = [{ name = "Gabriel Campos" }]
@@ -19,15 +19,19 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<10"]
+asr = ["faster-whisper>=1.2,<2"]        # confere a fala e obtém tempos de áudio próprio (baixa um modelo no 1º uso)
+personagem = ["pillow>=11,<14"]         # só para `camadas-boca`
+piper = ["piper-tts>=1.3,<2"]           # experimental, não testado; GPL-3.0, usado como processo separado
 
 [project.scripts]
 gerar-video = "engine.cli:main"
 
 [tool.setuptools]
-packages = ["engine", "engine.shared", "engine.audio", "engine.animation", "engine.renderer", "engine.assets", "engine.qa"]
+packages = ["engine", "engine.shared", "engine.audio", "engine.animation", "engine.renderer", "engine.assets", "engine.qa", "engine.tools"]
 
 [tool.setuptools.package-data]
 "engine.renderer" = ["runtime.js"]
+"engine" = ["web/*.html", "web/*.js", "web/*/*.html", "web/*/*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

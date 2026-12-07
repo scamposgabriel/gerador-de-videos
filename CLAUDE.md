@@ -15,6 +15,7 @@ A narração Edge TTS exige internet no primeiro teste; não afirme que funciona
 - `engenharia-reversa`: mapear padrões criativos sem copiar os autores.
 - `roteirista`: roteiro e storyboard YAML (sem código de render).
 - `gerador-de-video`: renderizar via `python -m engine episodio <pasta>`, capa e QA.
+- `direcao-de-arte`: composição, movimento, câmera e revisão dos quadros antes de entregar.
 - Agente `diretor-audiovisual`: coordenar as etapas para pedidos completos.
 
 Em versões compatíveis do Claude Code, as skills podem ser chamadas com `/pesquisa-viral`, `/engenharia-reversa`, `/roteirista` e `/gerador-de-video` ou escolhidas automaticamente pela descrição. Não invente disponibilidade de MCP/vidIQ.
@@ -25,3 +26,13 @@ Não envie dados privados para APIs; nenhuma chamada paga sem autorização.
 Não altere `motor/gravar.py` quando o pedido tratar de vídeo animado. Não reintroduza o motor legado `motor/animar.py`.
 Arquivos finais vão para `output/`; MP4s não são versionados. Relatórios e contratos são versionáveis após sanitização.
 Reveja licença do Edge TTS para uso comercial; mantenha voz atrás da interface.
+
+
+## Motor híbrido experimental
+Leia `docs/06_MOTOR_HIBRIDO.md` antes de escolher 3D/híbrido. O padrão segue 2D; use `producao: {motor: hibrido, fps: 60}` somente quando a cena exigir profundidade ou anatomia espacial, com página compatível. Teste o ambiente e o exemplo WebGL antes de prometer produção. Não publique nem gaste créditos sem aprovação. Esta base não inclui todo o motor documentado pelo Kiniss.
+
+## Modo composição (v0.5)
+Para pedidos com personagem 3D, profundidade, câmera ou mistura de técnicas, use `producao: {motor: composicao}`.
+Fonte única: `docs/07_MODO_COMPOSICAO.md` (comandos, contratos, o que está pronto e o que é experimental).
+Fluxo mínimo: `novo` → `validar` → `preview` → `folha` (olhe os quadros e corrija) → `episodio` → ler `reports/QA_FINAL.json`
+→ revisão humana. QA automático nunca equivale a aprovação artística.

@@ -1,0 +1,24 @@
+episodio: exemplo-composicao
+plataforma: vertical_universal
+pagina: compositor
+producao: {motor: composicao, fps: 60}
+tempos: {intro_s: 0.2, folga_s: 0.35, fim_s: 0.8}
+audio: {musica: false, efeitos: true}
+legendas: {cores_palavras: {técnica: "#FF8A6E", Orbi: "#6BF0DD", palavra: "#6BF0DD"}}
+cenas:
+  - cena: ideia
+    tecnica: 2d
+    modulo: ideia.js
+    visual: ["três cartões ligados por um traço", "um destaque por técnica"]
+  - cena: personagem
+    tecnica: 3d
+    modulo: personagem.js
+    transicao: {tipo: zoom, dur: 0.5, foco: [0.5, 0.45]}
+    visual: ["Orbi acena, fala e mostra o rosto", "câmera aproxima"]
+  - cena: mistura
+    tecnica: hibrido
+    modulo: mistura.js
+    transicao: {tipo: deslizar, dur: 0.45}
+    visual: ["Orbi 3D aponta para um painel 2D com a onda da própria fala"]
+capa: {titulo: "Uma técnica por cena", instante_s: 1.6}
+entrega: {video: "Exemplo - Composicao.mp4", capa: "Exemplo - Composicao - capa.png"}

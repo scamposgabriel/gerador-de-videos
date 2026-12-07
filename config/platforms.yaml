@@ -38,3 +38,17 @@ plataformas:
     densidade: 1.5
     testado: false
     zonas_seguras: {legenda_y: 880, legenda_largura_max: 1500}
+  vertical_universal:
+    descricao: Master vertical único para Reels, Shorts e TikTok (interseção das áreas seguras das três)
+    largura: 1080
+    altura: 1920
+    fps: 30
+    densidade: 2
+    testado: true
+    atende: [reels, shorts, tiktok]
+    zonas_seguras:
+      titulo_y: [180, 440]
+      legenda_y: 1300
+      legenda_largura_max: 840
+      inferior_max: 1500
+      botoes_direita: {x: 930, y: [950, 1750]}

@@ -19,15 +19,16 @@ ESQUEMAS = {
     },
     "roteiro": {
         "episodio": str, "titulo": str,
-        "voz": {"provedor": str, "nome": str, "ritmo?": str, "respiro_ms?": int},
-        "cenas": [{"id": str, "cena": str, "objetivo": str, "narracao": str, "texto_tela?": [str]}],
+        "voz": {"provedor": str, "nome?": str, "ritmo?": str, "respiro_ms?": int, "idioma?": str, "pronuncia?": dict},
+        "cenas": [{"id": str, "cena": str, "objetivo": str, "narracao": str, "texto_tela?": [str], "audio?": str}],
     },
     "storyboard": {
         "episodio": str, "plataforma": str, "pagina": str,
         "tempos": {"intro_s": NUM, "folga_s": NUM, "fim_s": NUM},
         "audio": {"musica": bool, "efeitos": bool},
         "cenas": [{"cena": str, "visual": [str], "gatilhos?": [{"palavra": str, "acao": str}], "pausa_depois_s?": NUM}],
-        "capa": {"titulo": str},
+        "capa": {"titulo": str, "modulo?": str},
+        "producao?": dict, "duracao_s?": NUM, "legendas?": dict,
         "entrega": {"video": str, "capa": str},
         "pausas_intencionais?": [{"de": NUM, "ate": NUM, "motivo": str}],
     },
@@ -101,6 +102,8 @@ def validar(nome: str, dados) -> list[str]:
         if nome == "briefing" and len(dados["duracao_alvo_s"]) != 2:
             erros.append("briefing.duracao_alvo_s: use [mínimo, máximo]")
         if nome == "roteiro":
+            if dados["voz"]["provedor"] in ("edge", "piper") and not dados["voz"].get("nome"):
+                erros.append("roteiro.voz.nome: obrigatório para este provedor")
             ids = [c["id"] for c in dados["cenas"]]
             if len(set(ids)) != len(ids):
                 erros.append("roteiro.cenas: ids repetidos")

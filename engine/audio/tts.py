@@ -10,8 +10,10 @@ O resultado fica em cache: só gera de novo o que mudou (texto, voz, ritmo ou re
 import asyncio
 import hashlib
 import json
+import os
 import re
 import subprocess
+import sys
 import wave
 from pathlib import Path
 
@@ -133,10 +135,98 @@ class AzureTTS(ProvedorVoz):
         raise NotImplementedError("provedor 'azure' ainda não implementado — use 'edge' ou implemente aqui (ver docs/DECISOES.md)")
 
 
+class Arquivo(ProvedorVoz):
+    """Narração gravada fora do motor. No roteiro: voz: {provedor: arquivo} e, em cada cena, `audio: assets/voz/01.wav`.
+
+    O tempo das palavras vem de `<audio>.palavras.json` (se existir) ou do reconhecimento de fala local (faster-whisper,
+    extra opcional `asr`), alinhado ao texto do roteiro.
+    """
+    nome = "arquivo"
+
+    def __init__(self, idioma: str = "pt"):
+        self.idioma = idioma
+
+    def sintetizar(self, falas, pasta, refazer=False):
+        pasta.mkdir(parents=True, exist_ok=True)
+        base = pasta.parent.parent
+        out = {}
+        for f in falas:
+            if not f.get("audio"):
+                raise ValueError(f"cena {f['id']}: voz 'arquivo' exige o campo 'audio' no roteiro")
+            origem = (base / f["audio"]).resolve()
+            if not origem.is_file():
+                raise FileNotFoundError(f"áudio da cena {f['id']} não encontrado: {f['audio']}")
+            chave = hashlib.sha256(origem.read_bytes() + f["narracao"].encode()).hexdigest()[:16]
+            wav, pj = pasta / f"{f['id']}.wav", pasta / f"{f['id']}.palavras.json"
+            marca = pasta / f"{f['id']}.chave"
+            if refazer or not (wav.exists() and pj.exists() and marca.exists() and marca.read_text() == chave):
+                _gravar_wav(wav, _ler_pcm(origem))
+                lateral = origem.with_suffix(".palavras.json")
+                if lateral.is_file():
+                    palavras = json.loads(lateral.read_text(encoding="utf-8"))
+                else:
+                    from .asr import alinhar
+                    palavras = alinhar(wav, f["narracao"], self.idioma)
+                pj.write_text(json.dumps(palavras, ensure_ascii=False), encoding="utf-8")
+                marca.write_text(chave)
+            out[f["id"]] = {"wav": wav, "palavras": json.loads(pj.read_text(encoding="utf-8")), "dur": duracao(wav)}
+        return out
+
+
+class PiperTTS(ProvedorVoz):
+    """Voz neural LOCAL (extra opcional `piper`; piper-tts é GPL-3.0 e roda como processo separado).
+    No roteiro: voz: {provedor: piper, nome: pt_BR-faber-medium}. O modelo .onnx fica em VIDEO_VOZES (fora do Git).
+    O Piper não informa o tempo das palavras: ele é obtido por reconhecimento de fala local (extra `asr`)."""
+    nome = "piper"
+
+    def __init__(self, voz: str, ritmo: str = "+0%", respiro_ms: int = 220, idioma: str = "pt"):
+        self.voz, self.respiro_ms, self.idioma = voz, respiro_ms, idioma
+        self.escala = 1.0 / (1.0 + float(str(ritmo or "0").replace("%", "")) / 100)
+
+    def sintetizar(self, falas, pasta, refazer=False):
+        pasta.mkdir(parents=True, exist_ok=True)
+        modelos = Path(os.environ.get("VIDEO_VOZES") or Path.home() / ".cache" / "gerador-videos" / "vozes")
+        modelo = modelos / f"{self.voz}.onnx"
+        if not modelo.is_file():
+            raise FileNotFoundError(f"modelo Piper ausente: {modelo} — baixe com: python -m piper.download_voices {self.voz} --data-dir {modelos}")
+        out = {}
+        for f in falas:
+            chave = hashlib.sha256(f"piper|{self.voz}|{self.escala}|{self.respiro_ms}|{f['narracao']}".encode()).hexdigest()[:16]
+            wav, pj, marca = pasta / f"{f['id']}.wav", pasta / f"{f['id']}.palavras.json", pasta / f"{f['id']}.chave"
+            if refazer or not (wav.exists() and pj.exists() and marca.exists() and marca.read_text() == chave):
+                partes = []
+                for i, frase in enumerate(frases(f["narracao"])):
+                    tmp = pasta / f"{f['id']}_{i:02d}.piper.wav"
+                    subprocess.run([sys.executable, "-m", "piper", "-m", str(modelo), "-f", str(tmp), "--length-scale", f"{self.escala:.3f}"],
+                                   input=frase, text=True, check=True, capture_output=True)
+                    x, _ = _aparar(_ler_pcm(tmp))
+                    tmp.unlink(missing_ok=True)
+                    if i:
+                        partes.append(np.zeros(int(self.respiro_ms / 1000 * TAXA), dtype=np.float32))
+                    partes.append(x)
+                _gravar_wav(wav, np.concatenate(partes))
+                from .asr import alinhar
+                pj.write_text(json.dumps(alinhar(wav, f["narracao"], self.idioma), ensure_ascii=False), encoding="utf-8")
+                marca.write_text(chave)
+            out[f["id"]] = {"wav": wav, "palavras": json.loads(pj.read_text(encoding="utf-8")), "dur": duracao(wav)}
+        return out
+
+
+def aplicar_pronuncia(texto: str, tabela: dict | None) -> str:
+    """Troca grafias só na FALA enviada à voz (a legenda mantém o texto original). Ex.: {"NASA": "nasa"}."""
+    for de, para in (tabela or {}).items():
+        texto = re.sub(rf"(?<!\w){re.escape(de)}(?!\w)", para, texto)
+    return texto
+
+
 def provedor(cfg_voz: dict) -> ProvedorVoz:
     p = cfg_voz.get("provedor", "edge")
     if p == "edge":
         return EdgeTTS(cfg_voz["nome"], cfg_voz.get("ritmo", "+0%"), int(cfg_voz.get("respiro_ms", 280)))
+    if p == "arquivo":
+        return Arquivo(cfg_voz.get("idioma", "pt"))
+    if p == "piper":
+        return PiperTTS(cfg_voz["nome"], cfg_voz.get("ritmo", "+0%"), int(cfg_voz.get("respiro_ms", 220)), cfg_voz.get("idioma", "pt"))
     if p == "azure":
         return AzureTTS()
     raise ValueError(f"provedor de voz desconhecido: {p}")

@@ -1,0 +1,7 @@
+episodio: exemplo-composicao
+afirmacoes:
+  - id: A1
+    texto: "No modo composicao cada cena declara a própria técnica; legendas e efeitos usam o tempo das palavras."
+    status: verificado
+    fontes:
+      - {titulo: "Código deste repositório (engine/composition.py e engine/web/compositor.js)", url: "https://github.com/scamposgabriel/gerador-de-videos"}

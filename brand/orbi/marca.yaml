@@ -1,0 +1,11 @@
+# Marca genérica de exemplo do repositório: o robô "Orbi" (original, gerado por código em engine/web/tools/orbi.js).
+nome: "Orbi — exemplo"
+cores:
+  fundo: "#1E2A52"
+  tinta: "#101935"
+  destaque: "#F26B4E"
+  alerta: "#F26B4E"
+  azul: "#4C8DFF"
+  verde: "#2FD3B5"
+fundo_claro: "#32437F"
+fundo_escuro: "#0B1126"

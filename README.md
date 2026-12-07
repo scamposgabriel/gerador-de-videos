@@ -4,18 +4,33 @@ Crie vídeos animados **originais** para Reels, Shorts e TikTok a partir de um b
 
 **Projeto público e genérico:** inclui o mascote original Lumi e o exemplo educativo "Saneamento em 10 segundos" com Lia e Gotinha. Não inclui imagens, roteiros nem projetos privados do Explica Aí, Zé!.
 
-## O que mudou nesta versão
+## Novo na v0.5: modo composição (2D, 3D e híbrido)
+
+Cada cena escolhe a própria técnica; personagem 3D articulado (GLB), câmera que enquadra na área segura, boca
+sincronizada, gravação em segmentos com cache e retomada, e QA em várias dimensões. Vertical e horizontal nativos.
+Exemplo: `episodes/exemplo-composicao`. Guia e limites: [docs/07_MODO_COMPOSICAO.md](docs/07_MODO_COMPOSICAO.md).
+Instalação com Claude Code ou Codex: [docs/08_CLAUDE_CODE_E_CODEX.md](docs/08_CLAUDE_CODE_E_CODEX.md).
+
+```bash
+npm ci --ignore-scripts
+python -m engine episodio episodes/exemplo-composicao
+python -m engine episodio episodes/exemplo-composicao --formato youtube_longo
+```
+
+## O que mudou na v0.4
 
 - `engine/` é o motor animado principal: 30 quadros/s calculados com `render(t)`, faixas paralelas, sincronização com fala e QA.
 - `brand/` guarda identidades e poses **SVG editáveis** de Lumi e Lia, sem assets privados.
 - `episodes/` possui dois projetos de exemplo (capa e MP4 são **gerados** localmente, não vêm prontos no Git).
 - `creative-intelligence/` permanece a biblioteca de engenharia reversa de referências e predição opcional da Higgsfield.
 - `motor/gravar.py` continua para tutoriais; o antigo `motor/animar.py` foi substituído pelo motor `engine/`.
-- Nenhuma plataforma ou visual 3D é promessa de funcionamento sem teste. A produção padrão é **2D vetorial**.
+- Nenhuma plataforma ou visual 3D é promessa de funcionamento sem teste. O motor clássico produz **2D vetorial**.
 
 ## Instalação
 
-Pré-requisitos: Python **3.11 a 3.14**, Git, FFmpeg/FFprobe, Claude Code (opcional). Windows usa Edge; Mac/Linux usam o Chromium do Playwright.
+Pré-requisitos: Python **3.11 a 3.14**, Git, FFmpeg/FFprobe, Node 18+ (só para 3D/composição), Claude Code ou Codex (opcionais). Windows usa Edge; Mac/Linux usam o Chromium do Playwright.
+
+Onde o modo composição foi testado: macOS (Apple Silicon) localmente; Linux só pelo CI. **Windows ainda não foi testado nesse modo.**
 
 ```bash
 git clone https://github.com/scamposgabriel/gerador-de-videos.git
@@ -76,8 +91,12 @@ python -m engine qa "episodes/teste-mini-video/output/Teste Mini Video - Lumi.mp
 python -m engine ci verificar
 python -m engine ci analisar seu-video.mp4 --saida pesquisas/ci/exemplo
 python -m pytest tests
+node --test tests/js/*.test.mjs
 python -m pytest creative-intelligence/tests
 ```
+
+Episódios no modo composição também aceitam `novo`, `validar`, `storyboard`, `preview`, `cena`, `folha`, `retomar`,
+`status` e `exportar`; `python -m engine testar` roda os testes e `python -m engine --help` lista tudo.
 
 A biblioteca `Creative Intelligence` não é necessária para renderizar. A integração real com Higgsfield exige CLI instalada, autenticação, autorização de envio e créditos; **não** executa chamadas pagas automaticamente. Consulte [o guia](docs/05_CREATIVE_INTELLIGENCE.md).
 
@@ -94,7 +113,7 @@ O motor é agnóstico à marca: `brand/<nome>/marca.yaml`, poses SVG/PNG, cores 
 ## Observações e limites
 
 - **Voz:** biblioteca `edge-tts` utiliza um serviço não oficial. Pode funcionar hoje, mas não tem SLA e os direitos comerciais devem ser avaliados antes de monetização. Um provedor oficial de voz poderá substituir a interface de áudio futuramente.
-- **Reels/Shorts/TikTok:** há presets de resolução e áreas seguras; conferir a exportação e o resultado em cada plataforma. **YouTube longo** ainda requer validação específica.
+- **Reels/Shorts/TikTok:** há presets de resolução e áreas seguras (estimativas, não regras oficiais); confira o resultado no aplicativo. **YouTube horizontal** é gerado no modo composição, com layout próprio; no motor clássico ainda requer validação.
 - **Qualidade:** QA técnico não substitui ouvir a voz, verificar fontes e aprovar a narrativa.
 - **Licenças:** cada asset de episódio declara origem e licença. Não envie arquivos de terceiros sem direitos.
 - **GitHub:** código, storyboards e assets originais versionados; MP4s, cache de voz e temporários ficam fora do histórico.
@@ -104,3 +123,7 @@ O motor é agnóstico à marca: `brand/<nome>/marca.yaml`, poses SVG/PNG, cores 
 `py motor/gravar.py videos/<pasta>` utiliza Edge no Windows para gravar tutoriais de páginas. A nova CLI de animação não altera esse subsistema. Veja [documentação de tutoriais](docs/01_COMO_FAZER_UM_VIDEO.md).
 
 Código sob [MIT](LICENSE). Contribuições: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+
+## Motor híbrido experimental
+Leia `docs/06_MOTOR_HIBRIDO.md` antes de escolher 3D/híbrido. O padrão segue 2D; use `producao: {motor: hibrido, fps: 60}` somente quando a cena exigir profundidade ou anatomia espacial, com página compatível. Teste o ambiente e o exemplo WebGL antes de prometer produção. Não publique nem gaste créditos sem aprovação. Esta base não inclui todo o motor documentado pelo Kiniss.

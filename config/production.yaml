@@ -19,3 +19,8 @@ qa:
   lufs_tolerancia: 1.5
   pico_max_dbfs: -0.5
   dif_duracao_max_s: 0.1
+# Perfis de render (use com --modo). Só mudam o que está listado; o resto vem do padrão e do storyboard.
+modos:
+  preview:      {escala: 0.5, fps: 30, preset: ultrafast, crf: 26, jpeg_qualidade: 80, segmento_s: 1.0}
+  homologacao:  {escala: 1.0, preset: medium, crf: 18, jpeg_qualidade: 93, segmento_s: 1.0}
+  producao:     {escala: 1.0, preset: slow, crf: 16, jpeg_qualidade: 96, segmento_s: 2.0}

@@ -1,0 +1,5 @@
+itens:
+  - {caminho: brand/orbi/modelo/orbi.glb, tipo: modelo-3d, origem: "gerado por código deste repositório (engine/web/tools/orbi.js)", licenca: "licença deste repositório"}
+  - {caminho: episodes/exemplo-composicao/scenes/ideia.js, tipo: cena-2d, origem: "código original deste repositório", licenca: "licença deste repositório"}
+  - {caminho: episodes/exemplo-composicao/scenes/personagem.js, tipo: cena-3d, origem: "código original deste repositório", licenca: "licença deste repositório"}
+  - {caminho: episodes/exemplo-composicao/scenes/mistura.js, tipo: cena-hibrida, origem: "código original deste repositório", licenca: "licença deste repositório"}

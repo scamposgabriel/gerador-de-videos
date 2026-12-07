@@ -1,0 +1,144 @@
+{
+ "id_episodio": "exemplo-composicao",
+ "tema": "Demonstração do modo composicao (2D, 3D e híbrido no mesmo vídeo)",
+ "idioma": "pt-BR",
+ "plataforma": "vertical_universal",
+ "atende": [
+  "reels",
+  "shorts",
+  "tiktok"
+ ],
+ "variante": null,
+ "dimensoes": {
+  "largura": 1080,
+  "altura": 1920
+ },
+ "fps": 60,
+ "duracao_s": 12.25,
+ "arquivos": [
+  {
+   "caminho": "episodes/exemplo-composicao/output/Exemplo - Composicao.mp4",
+   "tipo": "video-final",
+   "sha256": "ec66612d969ad6872c342d02528d626ebd757f48cc9eca0a9b91b1910bc7ba57",
+   "origem": "renderizado por este motor (v0.5.0)",
+   "licenca": "propriedade do autor do episódio"
+  },
+  {
+   "caminho": "episodes/exemplo-composicao/output/Exemplo - Composicao - capa.png",
+   "tipo": "capa",
+   "sha256": "c76eb695de8c85ec55d243e1b6281d23888359a87a059c38ed5c889b1ea78795",
+   "origem": "renderizado por este motor (v0.5.0)",
+   "licenca": "propriedade do autor do episódio"
+  },
+  {
+   "caminho": "brand/orbi/modelo/orbi.glb",
+   "tipo": "modelo-3d",
+   "sha256": "244e6d6fa5a053f2c078c0b96f4b66a999e6f7c7d71a8ffcc9e29d69be5b65df",
+   "origem": "gerado por código deste repositório (engine/web/tools/orbi.js)",
+   "licenca": "licença deste repositório"
+  },
+  {
+   "caminho": "episodes/exemplo-composicao/scenes/ideia.js",
+   "tipo": "cena-2d",
+   "sha256": "f4b08167b076e4840e8dca0ac5579ab768686cf3fff9cdf2c55bdd58050c5d9c",
+   "origem": "código original deste repositório",
+   "licenca": "licença deste repositório"
+  },
+  {
+   "caminho": "episodes/exemplo-composicao/scenes/personagem.js",
+   "tipo": "cena-3d",
+   "sha256": "a474c6494e48c2d47b9f6c4478a705f7fbfb316d967246cd3ec54a6128ddf171",
+   "origem": "código original deste repositório",
+   "licenca": "licença deste repositório"
+  },
+  {
+   "caminho": "episodes/exemplo-composicao/scenes/mistura.js",
+   "tipo": "cena-hibrida",
+   "sha256": "b065bd4328b951187bff54f39ff6cbfee0d09981de7baf5249641d00fb4da36f",
+   "origem": "código original deste repositório",
+   "licenca": "licença deste repositório"
+  }
+ ],
+ "cenas": [
+  {
+   "cena": "ideia",
+   "tecnica": "2d",
+   "ini": 0.0,
+   "fim": 3.113,
+   "lipsync": {
+    "nivel": "visemas (grafema→visema em pt-BR, tempo por palavra)",
+    "palavras": 7,
+    "palavras_ancoradas_no_audio": 6,
+    "visemas": 35,
+    "quadros": 154,
+    "correlacao_abertura_energia": 0.309,
+    "fechada_no_silencio_pct": 100.0,
+    "aberta_na_voz_forte_pct": 93.7
+   }
+  },
+  {
+   "cena": "personagem",
+   "tecnica": "3d",
+   "ini": 3.113,
+   "fim": 7.966,
+   "lipsync": {
+    "nivel": "visemas (grafema→visema em pt-BR, tempo por palavra)",
+    "palavras": 13,
+    "palavras_ancoradas_no_audio": 11,
+    "visemas": 49,
+    "quadros": 258,
+    "correlacao_abertura_energia": 0.335,
+    "fechada_no_silencio_pct": 100.0,
+    "aberta_na_voz_forte_pct": 88.0
+   }
+  },
+  {
+   "cena": "mistura",
+   "tecnica": "hibrido",
+   "ini": 7.966,
+   "fim": 12.245,
+   "lipsync": {
+    "nivel": "visemas (grafema→visema em pt-BR, tempo por palavra)",
+    "palavras": 11,
+    "palavras_ancoradas_no_audio": 10,
+    "visemas": 39,
+    "quadros": 196,
+    "correlacao_abertura_energia": 0.321,
+    "fechada_no_silencio_pct": null,
+    "aberta_na_voz_forte_pct": 95.5
+   }
+  }
+ ],
+ "provedores": [
+  {
+   "etapa": "narracao",
+   "provedor": "Microsoft Edge TTS via edge-tts",
+   "modelo": "pt-BR-FranciscaNeural",
+   "observacao": "serviço não oficial, sem SLA; o texto da fala é enviado à Microsoft"
+  },
+  {
+   "etapa": "efeitos",
+   "provedor": "sintetizados pelo motor",
+   "modelo": "numpy",
+   "observacao": "sem amostras de terceiros"
+  },
+  {
+   "etapa": "render",
+   "provedor": "Playwright + chromium 159.0.8154.6 + Three.js + FFmpeg",
+   "modelo": "motor v0.5.0",
+   "observacao": "WebGL: ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  }
+ ],
+ "custos_externos": [
+  {
+   "servico": "nenhum serviço pago usado",
+   "valor": "0"
+  }
+ ],
+ "status": {
+  "producao": "renderizado",
+  "qa": "técnico aprovado; artístico: revisão humana pendente"
+ },
+ "gerado_em": "2026-12-07T01:26:48-03:00",
+ "versao_motor": "0.5.0"
+}
