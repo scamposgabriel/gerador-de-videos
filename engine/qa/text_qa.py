@@ -27,7 +27,7 @@ JS = """(Z) => { const out = [];
   } return out; }"""
 
 
-async def _rodar(pagina: Path, TL: dict, plat: dict, prod: dict, passo: float):
+async def _rodar(pagina: Path, TL: dict, plat: dict, prod: dict, passo: float, ignorar=()):
     z = plat.get("zonas_seguras", {}) or {}
     bot = z.get("botoes_direita") or {}
     Z = {"W": plat["largura"], "H": plat["altura"], "inf": z.get("inferior_max"), "bx": bot.get("x"),
@@ -39,7 +39,8 @@ async def _rodar(pagina: Path, TL: dict, plat: dict, prod: dict, passo: float):
         pg, url = await abrir_cena(ctx, pagina, prod)
         await pg.goto(url); await pg.wait_for_load_state("networkidle")
         await pg.evaluate("TL => iniciar(TL)", TL)
-        ts = [round(i * passo, 2) for i in range(int(TL["total"] / passo) + 1)] + [-1]
+        ts = [round(i * passo, 2) for i in range(int(TL["total"] / passo) + 1)]
+        ts = [x for x in ts if not any(a <= x <= b for a, b in ignorar)] + [-1]
         for t in ts:
             await pg.evaluate(f"render({t})"); n += 1
             res += [dict(t=t, **x) for x in await pg.evaluate(JS, Z)]
@@ -47,9 +48,9 @@ async def _rodar(pagina: Path, TL: dict, plat: dict, prod: dict, passo: float):
     return res, n
 
 
-def verificar(pagina: Path, TL: dict, plat: dict, prod: dict, passo=0.25, toleradas: list[dict] = ()) -> dict:
+def verificar(pagina: Path, TL: dict, plat: dict, prod: dict, passo=0.25, toleradas: list[dict] = (), ignorar: list[tuple] = ()) -> dict:
     """toleradas: [{texto, problema, de, ate, motivo}] — ocorrências conferidas à mão e aceitas (ex.: zoom proposital)."""
-    res, n = asyncio.run(_rodar(pagina, TL, plat, prod, passo))
+    res, n = asyncio.run(_rodar(pagina, TL, plat, prod, passo, ignorar))
     grupos = {}
     for o in res:
         for p in o["problemas"]:
