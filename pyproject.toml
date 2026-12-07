@@ -32,6 +32,7 @@ packages = ["engine", "engine.shared", "engine.audio", "engine.animation", "engi
 [tool.setuptools.package-data]
 "engine.renderer" = ["runtime.js"]
 "engine" = ["web/*.html", "web/*.js", "web/*/*.html", "web/*/*.js"]
+"engine.audio" = ["tts_windows.ps1"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

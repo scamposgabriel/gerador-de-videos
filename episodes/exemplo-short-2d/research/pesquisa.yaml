@@ -1,0 +1,7 @@
+episodio: exemplo-short-2d
+afirmacoes:
+  - id: A1
+    texto: "O motor confere se o objeto principal declarado pela cena aparece inteiro no quadro."
+    status: verificado
+    fontes:
+      - {titulo: "engine/qa/composition_qa.py (checar_enquadramento)", url: "https://github.com/scamposgabriel/gerador-de-videos"}

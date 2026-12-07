@@ -1,0 +1,15 @@
+episodio: exemplo-mixagem
+plataforma: vertical_universal
+pagina: compositor
+producao: {motor: composicao, fps: 30}
+tempos: {intro_s: 0.2, folga_s: 0.45, fim_s: 1.0}
+# a narração é a faixa principal; trilha e efeitos abaixam sozinhos enquanto há voz (ducking)
+audio: {musica: false, efeitos: true, trilha: cinema}
+cenas:
+  - {cena: suspense, tecnica: 2d, modulo: clima.js, params: {modo: suspense, nome: "Suspense", efeito: subida, cor: "#3b2f7a"}, visual: ["nome do clima e barras lentas"]}
+  - {cena: contagem, tecnica: 2d, modulo: clima.js, params: {modo: contagem, nome: "Contagem", efeito: tambor, cor: "#9a5b12"}, visual: ["nome do clima e barras marcadas"]}
+  - {cena: caos, tecnica: 2d, modulo: clima.js, params: {modo: caos, nome: "Caos", efeito: explosao, cor: "#8f1f1f"}, visual: ["nome do clima e barras rápidas"]}
+  - {cena: silencio, tecnica: 2d, modulo: clima.js, params: {modo: silencio, nome: "Silêncio", efeito: vidro, cor: "#1f3550"}, visual: ["nome do clima e barras quase paradas"]}
+  - {cena: comico, tecnica: 2d, modulo: clima.js, params: {modo: comico, nome: "Cômico", efeito: womp, cor: "#1d7a5a"}, visual: ["nome do clima e barras saltitantes"]}
+capa: {titulo: "O som muda o clima", instante_s: 1.2}
+entrega: {video: "Exemplo - Mixagem.mp4", capa: "Exemplo - Mixagem - capa.png"}

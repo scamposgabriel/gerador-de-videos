@@ -12,7 +12,7 @@ from pathlib import Path
 
 from . import __version__, composition
 from .assets import registry
-from .audio import mix, mix_tracks, sfx, tts
+from .audio import mix, mix_tracks, sfx, sfx_cinema, tts
 from .pipeline import carregar
 from .qa import composition_qa, manifest_qa
 from .renderer import segments
@@ -71,10 +71,7 @@ def preparar(pasta: Path, formato: str | None = None, modo: str = "producao", pa
                          "brand": marca_pasta.parent, "node_modules": RAIZ / "node_modules"}
     if not all((RAIZ / "node_modules" / x).is_dir() for x in ("three", "@fontsource-variable/inter")):
         raise RuntimeError("Three.js ou a fonte padrão não instalados: rode `npm ci` na raiz do motor")
-    voz = tts.provedor(roteiro["voz"])
-    pron = roteiro["voz"].get("pronuncia")
-    falas = [{"id": c["id"], "narracao": tts.aplicar_pronuncia(c["narracao"], pron), "audio": c.get("audio")} for c in roteiro["cenas"]]
-    audios = voz.sintetizar(falas, pasta / "assets" / "narracao", refazer_vozes)
+    audios = tts.sintetizar_cenas(roteiro["voz"], roteiro["cenas"], pasta / "assets" / "narracao", refazer_vozes)
     if params:                                  # variantes (ex.: com/sem camada de boca) sem duplicar o episódio
         for c in story["cenas"]:
             c["params"] = {**c.get("params", {}), **params}
@@ -101,17 +98,25 @@ def _faixas_de_audio(p: dict, eventos: list[dict], trab: Path) -> dict:
     voz = trab / "narracao.wav"
     mix.narracao([{**c, "ini": c["voz_ini"]} for c in TL["cenas"]], p["audios"], TL["total"], voz)
     cfg = story.get("audio", {})
-    efx = amb = None
+    efx = amb = mus = None
+    # "__musica" não é um efeito: são as seções de trilha que as cenas 3D pedem (usadas só com audio.trilha: cinema)
+    secoes = [s for e in eventos if e["som"] == "__musica" for s in e["secoes"]]
+    eventos = [e for e in eventos if e["som"] != "__musica"]
     if cfg.get("efeitos"):
         efx = trab / "efeitos.wav"
         sfx.faixa([e for e in eventos if e["t"] < TL["total"]], TL["total"], efx)
+    if cfg.get("trilha") == "cinema":
+        mus = trab / "trilha.wav"
+        sfx_cinema.trilha(secoes or [[0, TL["total"], "suspense"]], TL["total"], mus)
     if cfg.get("ambiencia"):
         amb = trab / "ambiencia.wav"
         sfx.faixa([{"t": a["de"], "som": "ambiente", "dur": a["ate"] - a["de"], "vol": a.get("vol", 1.0)} for a in cfg["ambiencia"]],
                   TL["total"], amb)
     final = trab / "mix.wav"
     a = p["prod"]["audio"]
-    info = mix_tracks.mixar(voz, final, TL["total"], efeitos=efx, ambiencia=amb, ganhos=cfg.get("ganhos"),
+    # a trilha sintetizada já sai baixa (-23 dB RMS): o ganho padrão da faixa de música (-16 dB) a deixaria inaudível
+    ganhos = {"musica": -6.0, **(cfg.get("ganhos") or {})} if mus else cfg.get("ganhos")
+    info = mix_tracks.mixar(voz, final, TL["total"], efeitos=efx, ambiencia=amb, musica=mus, ganhos=ganhos,
                             lufs=a["lufs_alvo"], pico=a["pico_max_dbfs"])
     return {"mix": final, "voz": info["stem_voz"], "fundo": info["stem_fundo"], "info": info}
 
@@ -256,17 +261,61 @@ def folha(pasta: Path, formato: str | None = None, quadros: int = 12, colunas: i
     return destino
 
 
+PROVEDORES_DE_VOZ = {
+    "edge": ("Microsoft Edge TTS via edge-tts", "serviço não oficial, sem SLA; o texto da fala é enviado à Microsoft"),
+    "piper": ("Piper TTS local (piper-tts, GPL-3.0)", "voz sintetizada na própria máquina"),
+    "windows": ("voz do Windows (offline)", "voz sintetizada na própria máquina; tempo das palavras ESTIMADO"),
+    "arquivo": ("narração importada", "áudio fornecido no episódio"),
+}
+
+
+def _versao(pacote_json: Path) -> str | None:
+    return json.loads(pacote_json.read_text(encoding="utf-8")).get("version") if pacote_json.is_file() else None
+
+
+def _descricao_da_producao(p: dict, r: dict, qa: dict) -> dict:
+    """O que foi produzido e como: modo, formato, cenas, câmera, luz, som, voz, parâmetros e checagens."""
+    ep, plat, prod, TL = p["ep"], p["plat"], p["prod"], p["TL"]
+    story, voz = ep["storyboard"], ep["roteiro"]["voz"]
+    cfg_audio = story.get("audio", {})
+    vozes = {c["id"]: {**voz, **(c.get("voz") or {})} for c in ep["roteiro"]["cenas"]}
+    cameras = qa.get("visual", {}).get("cameras", [])
+    return {
+        "modo": p["modo"], "motor": "composicao",
+        "orientacao": "vertical" if plat["altura"] > plat["largura"] else "horizontal" if plat["largura"] > plat["altura"] else "quadrado",
+        "resolucao": [plat["largura"], plat["altura"]], "fps": plat["fps"], "duracao_s": TL["total"],
+        "tipos_de_cena": sorted({c["tecnica"] for c in TL["cenas"]}),
+        "recursos_visuais": sorted({c["modulo"] for c in TL["cenas"]}),
+        "personagens": sorted({c["quem"] for c in TL["cenas"] if c.get("quem")}),
+        "mundos_3d": [{"cenas": x["cenas"], "motor": x.get("motor"), "planos_de_camera": len(x.get("planos", [])),
+                       "luzes": x.get("luzes", []), "atores": x.get("atores", [])} for x in cameras],
+        "audio": {"efeitos": bool(cfg_audio.get("efeitos")), "sons_usados": sorted({e["som"] for e in r.get("eventos", []) if e["som"] != "__musica"}),
+                  "trilha": cfg_audio.get("trilha") or None, "ambiencia": bool(cfg_audio.get("ambiencia"))},
+        "narracao": [{"cena": c["cena"], "provedor": vozes[c["id"]]["provedor"], "voz": vozes[c["id"]].get("nome"),
+                      "tempo_das_palavras": "estimado" if c.get("palavras_estimadas") else "medido ou alinhado"} for c in TL["cenas"]],
+        "sincronia_labial": "visemas por grafema (pt-BR); ver cenas[].lipsync",
+        "render": {"faixas_paralelas": r.get("faixas"), "perfil_webgl": prod.get("perfil_webgl"), "preset": prod.get("preset"),
+                   "crf": prod.get("crf"), "escala": prod.get("escala"), "densidade": prod.get("densidade"), "webgl": r.get("webgl")},
+        "dependencias": {"three": _versao(RAIZ / "node_modules" / "three" / "package.json"),
+                         "inter": _versao(RAIZ / "node_modules" / "@fontsource-variable" / "inter" / "package.json"),
+                         "navegador": r.get("navegador")},
+        "checagens_de_qa": sorted(k for k in qa if k != "manifesto"),
+    }
+
+
 def _manifesto(p: dict, r: dict, video: Path, capa: Path, qa: dict, variante: str | None) -> dict:
     ep, plat, proj = p["ep"], p["plat"], p["projeto"]
-    brief, story, voz = ep["briefing"], ep["storyboard"], ep["roteiro"]["voz"]
+    brief, voz = ep["briefing"], ep["roteiro"]["voz"]
     arquivos, erros = registry.entradas(ep["assets"]["itens"], raiz=proj)
     gerados = [{"caminho": relativo_ao(proj, a), "tipo": t, "sha256": sha256(a), "origem": f"renderizado por este motor (v{__version__})",
                 "licenca": "propriedade do autor do episódio"} for a, t in ((video, "video-final"), (capa, "capa"))]
-    provedores = {
-        "edge": ("Microsoft Edge TTS via edge-tts", "serviço não oficial, sem SLA; o texto da fala é enviado à Microsoft"),
-        "piper": ("Piper TTS local (piper-tts, GPL-3.0)", "voz sintetizada na própria máquina"),
-        "arquivo": ("narração importada", "áudio fornecido no episódio"),
-    }.get(voz["provedor"], (voz["provedor"], ""))
+    usadas = []
+    for c in ep["roteiro"]["cenas"]:
+        v = {**voz, **(c.get("voz") or {})}
+        if (v["provedor"], v.get("nome", "-")) not in usadas:
+            usadas.append((v["provedor"], v.get("nome", "-")))
+    narracao = [{"etapa": "narracao", "provedor": PROVEDORES_DE_VOZ.get(prov, (prov, ""))[0], "modelo": nome,
+                 "observacao": PROVEDORES_DE_VOZ.get(prov, (prov, ""))[1]} for prov, nome in usadas]
     return {
         "id_episodio": brief["id"], "tema": brief["tema"], "idioma": brief["idioma"], "plataforma": plat["nome"],
         "atende": plat.get("atende", [plat["nome"]]), "variante": variante,
@@ -274,8 +323,9 @@ def _manifesto(p: dict, r: dict, video: Path, capa: Path, qa: dict, variante: st
         "duracao_s": qa["tecnico"]["medidas"].get("duracao_s", p["TL"]["total"]),
         "arquivos": gerados + arquivos,
         "cenas": [{"cena": c["cena"], "tecnica": c["tecnica"], "ini": c["ini"], "fim": c["fim"], "lipsync": c["lipsync"]} for c in p["TL"]["cenas"]],
+        "descricao_producao": _descricao_da_producao(p, r, qa),
         "provedores": [
-            {"etapa": "narracao", "provedor": provedores[0], "modelo": voz.get("nome", "-"), "observacao": provedores[1]},
+            *narracao,
             {"etapa": "efeitos", "provedor": "sintetizados pelo motor", "modelo": "numpy", "observacao": "sem amostras de terceiros"},
             {"etapa": "render", "provedor": f"Playwright + {r.get('navegador')} + Three.js + FFmpeg", "modelo": f"motor v{__version__}",
              "observacao": f"WebGL: {r.get('webgl')}"},

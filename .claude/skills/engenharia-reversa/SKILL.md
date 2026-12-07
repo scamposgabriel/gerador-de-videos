@@ -37,6 +37,10 @@ Olhe os quadros de referência (abertura 0/1/3 s, cortes, meio, fim). As medidas
 Cada item é `fato_observado`, `metrica_verificada` ou `hipotese`. Sem acesso ao vídeo (só título/descrição/transcrição colada),
 diga isso: a confiança cai para baixa. "PREENCHER" bloqueia o brief até ser trocado.
 
+Decomponha também cena a cena: tempo de início, o que está em quadro, composição, movimento de câmera, efeitos, texto e
+som. Traduza em **especificação original** para o nosso motor (por cena: 2D, 3D ou híbrido, ação, câmera, ritmo), sem
+repetir a sequência de planos, os personagens ou a arte da referência.
+
 ## 4. Brief
 `ci brief --referencia ... --observacoes ... --analise ... --saida pesquisas/ci/<id>` → `CREATIVE_INTELLIGENCE_BRIEF.md` + JSON.
 Entregue ao `roteirista`: 3 ganchos originais, progressão, demonstrações visuais, ritmo, riscos de originalidade e estratégia.

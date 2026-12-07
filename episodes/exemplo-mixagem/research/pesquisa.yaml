@@ -1,0 +1,7 @@
+episodio: exemplo-mixagem
+afirmacoes:
+  - id: A1
+    texto: "A trilha tem cinco climas sintetizados por código: suspense, contagem, silêncio, caos e cômico."
+    status: verificado
+    fontes:
+      - {titulo: "engine/audio/sfx_cinema.py (MODOS_TRILHA)", url: "https://github.com/scamposgabriel/gerador-de-videos"}

@@ -27,6 +27,19 @@ description: "Produz vídeos animados 2D, 3D ou híbridos com o motor determiní
 - Cenas com técnica própria, personagem 3D, câmera, formato horizontal: **modo composição**, siga
   `docs/07_MODO_COMPOSICAO.md` (contratos, API e limites). Comandos: `novo`, `validar`, `preview`, `folha`, `cena`,
   `episodio`, `retomar`, `status`, `exportar`. Depois de gerar, passe pela skill `direcao-de-arte`.
+- História em que cenário e atores continuam entre as falas, com várias câmeras: **cinema 3D** dentro do modo composição
+  (`continua: true`, seção 10 do mesmo guia; peça GPU com `perfil_webgl: gpu`). Não é preciso que o vídeo todo seja 3D.
+- Pontos de partida prontos para copiar: `docs/09_EXEMPLOS.md`.
+
+## Áudio no modo composição
+- Voz por episódio ou por cena (`voz` no roteiro). `windows` é offline, só no Windows, com tempos de palavra estimados.
+- Efeitos: `ctx.sfx`. Trilha sintetizada em climas: `audio.trilha: cinema` (`episodes/exemplo-mixagem`).
+- O reconhecedor de fala (`.[asr]`) baixa um modelo de cerca de 460 MB sozinho no primeiro uso: **peça permissão antes**
+  ou rode com `HF_HUB_OFFLINE=1`.
+
+## Relatório final (sempre)
+Diga o que foi gravado e onde, o resultado de cada QA com os avisos, o que **não** foi verificado e o que falta de revisão
+humana. Não declare pronto o que só existe como arquivo: grave e olhe os quadros.
 
 Leia `CLAUDE.md` e `docs/04_VIDEO_ANIMADO.md`. **O motor atual é `engine/`**. `motor/gravar.py` é um subsistema legado de tutoriais, não é o renderizador de Reels.
 
@@ -72,3 +85,5 @@ Leia `docs/06_MOTOR_HIBRIDO.md` antes de usá-lo. O padrão segue 2D; use `produ
   custo estimado por episódio; conferir termos de uso comercial e a exigência de avisar que a voz é sintética.
 - Opções sem custo: `piper` (local, implementado) e `arquivo` (gravação própria); Kokoro não está implementado. A licença é
   de cada modelo e voz, inclusive da voz usada como base: leia a ficha antes de monetizar.
+- No Windows há também `windows` (vozes do sistema, offline). Os termos de uso comercial dessas vozes não foram verificados:
+  trate como voz de teste até conferir (`docs/10_LICENCAS_E_REQUISITOS.md`).

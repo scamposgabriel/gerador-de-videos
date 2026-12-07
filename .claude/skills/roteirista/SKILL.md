@@ -22,6 +22,9 @@ Para cada cena indique `tecnica` (2d, 3d, hibrido) pelo que conta melhor aquela 
 limitam a técnica: o que muda entre curto e longo é a linguagem (abaixo). Descreva em `visual` a ação, o enquadramento e a mudança que acontece na
 palavra-chave. Ritmo natural: 2,4 a 3,2 palavras por segundo. Contratos em `docs/07_MODO_COMPOSICAO.md`.
 
+Quando há personagens: indique quem fala em cada cena (`quem`) e, se quiser, ritmo ou voz própria (`voz`). Cenas seguidas
+no mesmo lugar, em 3D, podem formar um mundo contínuo (`continua: true` no mesmo módulo, só com corte entre elas).
+
 ## Curto ou longo
 - **Curto:** gancho imediato, curiosidade, interação quando fizer sentido, explicação objetiva, recompensa rápida e
   convite a comentar. Uma ideia.

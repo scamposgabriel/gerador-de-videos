@@ -8,6 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
+from . import sfx_cinema
+
 TAXA = 48000
 
 
@@ -156,6 +158,7 @@ def ambiente(dur=4.0):
 SONS = {"whoosh": whoosh, "pop": pop, "plim": plim, "tique": tique, "passo": passo, "carimbo": carimbo,
         "arrulho": arrulho, "tremor": tremor, "beep": beep, "poof": poof, "riser": riser, "impacto": impacto,
         "brilho": brilho, "clique": clique, "ambiente": ambiente}
+SONS.update({nome: f for nome, f in sfx_cinema.SONS.items() if nome not in SONS})   # só acrescenta, nunca substitui
 
 
 def _bruto(evento: dict) -> np.ndarray:
@@ -164,7 +167,7 @@ def _bruto(evento: dict) -> np.ndarray:
         raise KeyError(f"efeito desconhecido: {nome} (há: {', '.join(SONS)})")
     if nome == "plim":
         return plim(evento.get("nota") or 84)
-    padrao = {"whoosh": 0.5, "tremor": 1.2, "riser": 1.0, "ambiente": 4.0}
+    padrao = {"whoosh": 0.5, "tremor": 1.2, "riser": 1.0, "ambiente": 4.0, **sfx_cinema.DURACOES}
     if nome in padrao:
         return SONS[nome](evento.get("dur") or padrao[nome])
     if nome == "brilho":

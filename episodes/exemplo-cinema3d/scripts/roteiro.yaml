@@ -1,0 +1,10 @@
+episodio: exemplo-cinema3d
+titulo: "2D e 3D no mesmo vídeo"
+# voz offline do Windows: sem internet e sem chave, para teste. Para publicar, troque por uma voz melhor.
+voz: {provedor: windows, nome: Maria, idioma: pt}
+cenas:
+  - {id: "01", cena: abertura, objetivo: "gancho", narracao: "Dá para juntar duas técnicas num vídeo só?"}
+  - {id: "02", cena: campo, objetivo: "mostrar o mundo 3D", narracao: "Este campo é um mundo em três D, montado por código."}
+  - {id: "03", cena: pessoa, objetivo: "personagem fala", quem: pes, voz: {ritmo: "+8%"}, narracao: "Eu falo, e a minha boca segue o som da voz."}
+  - {id: "04", cena: mascote, objetivo: "segundo personagem", quem: mascote, voz: {ritmo: "-5%"}, narracao: "E eu sou um mascote genérico. Troque-me pelo seu!"}
+  - {id: "05", cena: fecho, objetivo: "fechamento", narracao: "Tudo segue a mesma linha do tempo."}

@@ -72,8 +72,27 @@ async def _amostrar(p: dict, passo: float):
         for i in range(int(p["TL"]["total"] / passo)):
             await pg.evaluate("t => window.render(t)", i * passo + 0.01)
             out.append(await pg.evaluate("window.__qa()"))
+        if out:                                       # relatórios de câmera das cenas 3D (vão junto da 1ª amostra)
+            out[0]["cameras"] = await pg.evaluate("window.__relatorios ? window.__relatorios() : []")
         await nav.close()
     return out
+
+
+PLANO_LONGO_S = 6.0
+
+
+def checar_cameras(relatorios: list[dict]) -> tuple[list[str], list[str]]:
+    """Validação de câmera feita pelo motor cinema 3D. Câmera dentro do chão reprova; o resto é aviso para olhar.
+    Plano muito longo é HEURÍSTICA de ritmo, nunca reprova. Função pura."""
+    problemas, avisos = [], []
+    for r in relatorios:
+        for v in r.get("validacao", []):
+            onde = f"{r['cenas'][0]}, plano '{v['plano']}' (t = {r['ini'] + v['de']:.2f} a {r['ini'] + v['ate']:.2f} s)"
+            for x in v.get("problemas", []):
+                (problemas if x == "câmera dentro do chão" else avisos).append(f"câmera: {x} em {onde}")
+            if v["ate"] - v["de"] > PLANO_LONGO_S:
+                avisos.append(f"ritmo: plano de {v['ate'] - v['de']:.1f} s sem corte em {onde}")
+    return problemas, avisos
 
 
 def medir_quadros(video: Path, fps_amostra: float = 4.0, largura: int = 270) -> dict:
@@ -217,6 +236,9 @@ def verificar(p: dict, video: Path, render_info: dict, audio: dict, passo: float
     print("  QA visual...", flush=True)
     amostras = asyncio.run(_amostrar(p, passo))
     pv, av, mv = checar_enquadramento(amostras)
+    cameras = amostras[0].get("cameras", []) if amostras else []
+    pc, ac = checar_cameras(cameras)
+    pv, av = pv + pc, av + ac
     transicoes = janelas_de_transicao(TL)
     qt = text_qa.verificar(p["pasta"] / "scenes" / "storyboard.yaml", TL, plat, prod, passo=passo,
                            toleradas=story.get("textos_tolerados", []), ignorar=transicoes)
@@ -239,7 +261,7 @@ def verificar(p: dict, video: Path, render_info: dict, audio: dict, passo: float
               "identidade do canal e qualidade artística geral", "leitura no celular, com a interface real de cada app"]
     return {
         "tecnico": _res(qv["problemas"], qv["avisos"], medidas=qv["medidas"]),
-        "visual": _res(pv, av, enquadramento=mv, textos=qt["ocorrencias"], quadros=quadros),
+        "visual": _res(pv, av, enquadramento=mv, textos=qt["ocorrencias"], quadros=quadros, cameras=cameras),
         "audio": _res(pa + pf, aa + af, medidas=ma, fala=mf, lipsync=lips),
         "editorial": _res(pe, ae, medidas=me),
         "retencao": checar_retencao(TL),

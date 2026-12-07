@@ -1,0 +1,11 @@
+id: exemplo-mixagem
+titulo: "O som muda o clima"
+tema: "Mixagem cinematográfica: narração, efeitos e trilha em seções"
+nicho: "exemplo do motor"
+publico: "quem vai usar o motor"
+objetivo: "ouvir cada clima da trilha sintetizada por baixo da narração, com efeitos nos cortes"
+idioma: pt-BR
+plataformas: [vertical_universal]
+duracao_alvo_s: [10, 24]
+marca: orbi
+musica_de_fundo: false

@@ -22,6 +22,14 @@ Responda em português. Sucesso técnico não é qualidade artística. API e lim
 - Quando a pessoa precisa olhar fixo ou ler, **deixe parado de propósito** e declare a pausa.
 - Um personagem não é esfera com olhos: use um modelo articulado ou a arte 2D oficial da marca. Não invente identidade.
 
+## Cinema 3D (mundo contínuo)
+- Decida por cena; use mundo contínuo só quando lugar e atores precisam permanecer entre as falas.
+- Um plano por ideia, com corte antes de 6 s. Alterne geral, médio e close; declare `sujeitos` em todo plano, senão o QA
+  não confere nada.
+- Luz: um sol coerente no mundo inteiro (`criarCeu`); mude a hora do dia só quando a história muda.
+- Coerência: mesmos atores, figurino e cores do começo ao fim; legenda e selo são os do compositor.
+- Tire da frente quem não é o assunto do close (troque a posição no corte) e confira letreiros contra rostos.
+
 ## 3. Revisão obrigatória (repita até não ter o que corrigir)
 1. `python -m engine folha <pasta> --quadros 12` (e com `--formato youtube_longo`).
 2. Olhe as imagens: texto cortado ou pequeno; assunto minúsculo; vazio sem função; sobreposição; contraste; mão ou

@@ -13,5 +13,9 @@ description: Pesquisa temas e referências de vídeos de alto desempenho, identi
 6. Encaminhe os melhores exemplos à skill `engenharia-reversa` (apenas conteúdo legitimamente acessível).
 7. Entregue 5–10 ideias originais, com pergunta/gancho, demonstração visual possível, evidências, limitações e fontes.
 8. Distingua demanda, viralidade e RPM (receita por mil views). Nenhuma é garantia de sucesso.
+9. Em cada referência registre o formato e a estrutura: o que aparece no primeiro quadro, a primeira frase, quando vem a
+   recompensa e como termina. Padrão que se repete em canais diferentes vale mais que um caso isolado.
+10. Retenção de vídeo alheio não é pública: trate o que a explicaria como **hipótese** e diga em que se baseia. A
+    recomendação final cita a evidência de cada ideia e como testá-la nos nossos vídeos.
 
 Não copie roteiros, títulos marcantes, ilustrações ou identidades de outros criadores.

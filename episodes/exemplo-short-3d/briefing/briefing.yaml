@@ -1,0 +1,11 @@
+id: exemplo-short-3d
+titulo: "A vaca que queria ser famosa"
+tema: "Short 3D de história fictícia num mundo contínuo"
+nicho: "exemplo do motor"
+publico: "quem vai usar o motor"
+objetivo: "mostrar um curto inteiramente em 3D, com várias câmeras, atores procedurais e gravação por partes"
+idioma: pt-BR
+plataformas: [vertical_universal]
+duracao_alvo_s: [10, 20]
+marca: orbi
+musica_de_fundo: false

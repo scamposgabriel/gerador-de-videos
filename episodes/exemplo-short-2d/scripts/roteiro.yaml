@@ -1,0 +1,9 @@
+episodio: exemplo-short-2d
+titulo: "Três passos para um vídeo"
+# voz offline do Windows. Em outro sistema, use por exemplo {provedor: edge, nome: pt-BR-FranciscaNeural, idioma: pt-BR}
+voz: {provedor: windows, nome: Maria, idioma: pt, ritmo: "+8%"}
+cenas:
+  - {id: "01", cena: gancho, objetivo: "gancho", narracao: "Todo vídeo bom passa por três passos."}
+  - {id: "02", cena: ideia, objetivo: "primeiro passo", narracao: "Primeiro, escolha uma ideia só e diga qual é."}
+  - {id: "03", cena: cena, objetivo: "segundo passo", narracao: "Depois, mostre essa ideia com um desenho claro."}
+  - {id: "04", cena: revisao, objetivo: "terceiro passo", narracao: "Por fim, assista tudo e corrija o que ficou ruim."}
