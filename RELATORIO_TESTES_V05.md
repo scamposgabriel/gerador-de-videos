@@ -72,6 +72,8 @@ Velocidade em 2D (3 s de prévia, 90 quadros): perfil CPU 67 s; com `VIDEO_PERFI
 
 - `tests/js/libs.test.mjs`: precisa de Node, que não está instalado.
 - Linux e macOS: nada foi rodado neles.
+- CI do GitHub: não rodou. O gatilho atual não alcança esta branch (`feature/…`) nem um PR contra a branch híbrida, e o
+  workflow lista arquivos específicos, sem os testes de navegador novos.
 - Perfil CPU (SwiftShader) com o motor cinema 3D.
 - Voz Edge TTS por cena com rede.
 - Vídeo longo (minutos) com o motor cinema 3D.
