@@ -1,4 +1,4 @@
-name: Testes do Motor 2D
+name: Testes do Motor 2D e Hibrido
 on:
   push:
     branches: [main, "feat/**"]
@@ -27,6 +27,20 @@ jobs:
         run: python -m pytest -q tests/test_ator.py
       - name: Renderização dos exemplos no navegador (sem TTS)
         run: python -m pytest -q tests/test_examples_browser.py
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Dependencia Three.js
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Teste de navegador hibrido
+        run: python -m pytest -q tests/test_hybrid.py
+      - name: Render de homologacao hibrido (10 segundos)
+        run: python scripts/homologar_hibrido.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: homologacao-hibrida
+          path: homologacao-output/
+          if-no-files-found: warn
       - name: Creative Intelligence
         run: python -m pytest -q creative-intelligence/tests
       - name: POC de 4 segundos (determinismo e sincronia)
