@@ -126,6 +126,8 @@ O motor é agnóstico à marca: `brand/<nome>/marca.yaml`, poses SVG/PNG, cores 
 
 `py motor/gravar.py videos/<pasta>` utiliza Edge no Windows para gravar tutoriais de páginas. A nova CLI de animação não altera esse subsistema. Veja [documentação de tutoriais](docs/01_COMO_FAZER_UM_VIDEO.md).
 
+Licenças das dependências e requisitos de máquina: [docs/10_LICENCAS_E_REQUISITOS.md](docs/10_LICENCAS_E_REQUISITOS.md).
+
 Código sob [MIT](LICENSE). Contribuições: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 
